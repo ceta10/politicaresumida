@@ -1,569 +1,319 @@
 [
  {
-  "pais": "España",
-  "o": "der",
-  "m": "Vozpópuli",
-  "t": "El PP señala al PSOE este 25N frente al Parador de Teruel: \"Han comprometido la seguridad de las mujeres\"",
-  "u": "https://www.vozpopuli.com/espana/politica/el-pp-senala-al-psoe-este-25n-frente-al-parador-de-teruel-han-comprometido-la-seguridad-de-las-mujeres.html",
-  "f": "2026-11-25",
-  "extracto": "En el Día contra la violencia hacia las mujeres, el PP hizo un acto frente al Parador de Teruel para acusar al PSOE de haber comprometido la seguridad de las mujeres.",
-  "tipo": "noticia"
+  "id": "es-20261126-1",
+  "noticia": "El Tribunal Supremo rechazó el último recurso de la Abogacía del Estado y dejó firme, a tres días de las elecciones, la suspensión del voto de unos 163.000 nacionalizados por la 'ley de nietos', incluidos los que residen en España; solo podrán votar 901 que acreditaron ser descendientes de exiliados.",
+  "por_que_importa": "Es una derrota judicial definitiva del Gobierno sobre el censo del 29N, impulsada por Vox e Iustitia Europa, que alimenta la batalla sobre la limpieza del voto exterior.",
+  "coberturas": [
+   {
+    "m": "Vozpópuli",
+    "o": "der",
+    "t": "El Supremo tumba el último intento del Gobierno para permitir el voto a los nacionalizados por la 'ley de nietos'",
+    "u": "https://www.vozpopuli.com/tribunales/el-supremo-tumba-el-ultimo-intento-del-gobierno-para-permitir-el-voto-a-los-nacionalizados-por-la-ley-de-nietos.html",
+    "f": "2026-11-26",
+    "extracto": "La Sección Cuarta de lo Contencioso rechaza el recurso contra la resolución del 20 de noviembre que deja sin voto a 163.355 nacionalizados; al menos 11.283 están en el censo de residentes en España. Sin recurso posible. El tribunal reprocha al Estado 'errores o inexactitudes' en las listas."
+   },
+   {
+    "m": "elDiario.es",
+    "o": "izq",
+    "t": "El Supremo confirma a tres días de las elecciones que 163.000 nacionalizados por la ley de nietos no podrán votar",
+    "u": "https://www.eldiario.es/politica/supremo-confirma-tres-dias-elecciones-163-000-nacionalizados-ley-nietos-no-podran-votar_1_13696267.html",
+    "f": "2026-11-26",
+    "extracto": "Solo 901 podrán votar el domingo, los que presentaron certificación consular de descender de perseguidos por la Guerra Civil o el franquismo. La suspensión nació en octubre a pedido de Iustitia Europa y Vox; la magistrada Alicia Millán volvió a emitir voto particular."
+   },
+   {
+    "m": "Estrella Digital",
+    "o": "centro",
+    "t": "Ley de nietos: el Supremo confirma que los nacionalizados que viven en España tampoco podrán votar el 29-N",
+    "u": "https://www.estrelladigital.es/espana/tribunales/supremo-rechaza-recurso-abogacia-ley-nietos-nacionalizados-espana-sin-voto-29n/20261126164512453949.html",
+    "f": "2026-11-26",
+    "extracto": "Decisión 5 a 1. Las mesas no podrán introducir esas papeletas en la urna y deberán guardarlas en el expediente. Los 189.678 hijos de esos nacionalizados sí pueden votar. El fondo del recurso de Vox se resolverá después de las elecciones."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "der",
-  "m": "Vozpópuli",
-  "t": "Los ataques del sanchismo a Felipe González rompen la “campaña de la remontada” y abren una guerra en el PSOE",
-  "u": "https://www.vozpopuli.com/espana/politica/los-ataques-del-sanchismo-a-felipe-gonzalez-rompen-la-campana-de-la-remontada-y-abren-una-guerra-en-el-psoe.html",
-  "f": "2026-11-25",
-  "extracto": "Según el medio, las críticas del entorno de Sánchez a Felipe González abrieron una pelea interna en el PSOE en plena campaña.",
-  "tipo": "noticia",
-  "f_dudosa": true
+  "id": "es-20261126-2",
+  "noticia": "Desde Bruselas, Carles Puigdemont anunció que regresará a Cataluña el 12 de diciembre, tras la aplicación de la amnistía por el Supremo, 'sin pedir permiso ni perdón', con un acto en el Parlament y una nueva estrategia independentista a presentar el 17 de diciembre.",
+  "por_que_importa": "La vuelta del líder de Junts, anunciada a cuatro días del 29N y sin descartar un referéndum, reabre el debate sobre la amnistía y condiciona las alianzas del próximo Gobierno.",
+  "coberturas": [
+   {
+    "m": "Vozpópuli",
+    "o": "der",
+    "t": "Puigdemont anuncia su regreso a Barcelona el 12 de diciembre con un mensaje triunfalista: \"España ha fracasado\"",
+    "u": "https://www.vozpopuli.com/espana/cataluna/puigdemont-anuncia-su-regreso-a-barcelona-el-12-de-diciembre-con-el-mensaje-de-que-espana-ha-fracasado.html",
+    "f": "2026-11-25",
+    "extracto": "Volará directo al Parlament el sábado 12 de diciembre para un homenaje; tres días después asistirá a un pleno y luego dejará el escaño. Habló de la 'voracidad represora del Estado español' y sobre un referéndum dijo que 'no descarta nada'."
+   },
+   {
+    "m": "elDiario.es",
+    "o": "izq",
+    "t": "Puigdemont anuncia que volverá el 12 de diciembre a Catalunya \"sin pedir perdón ni renunciar a nada\"",
+    "u": "https://eldiario.es/catalunya/puigdemont-anuncia-volvera-12-diciembre-catalunya-pedir-perdon-renunciar_1_13691159.html",
+    "f": "2026-11-25",
+    "extracto": "Eligió la fecha pensando en los resultados del 29N y posibles negociaciones. Verá a Illa 'si tiene interés' y a Sánchez o Feijóo solo para hablar del conflicto, 'no para fotos oportunistas'; no descarta hablar con Aliança Catalana. Conferencia el 17 de diciembre."
+   },
+   {
+    "m": "Euronews",
+    "o": "centro",
+    "t": "Puigdemont anuncia que regresará a España el 12 de diciembre \"sin pedir perdón ni permiso\"",
+    "u": "https://es.euronews.com/2026/11/25/puigdemont-regresara-espana-12-diciembre-sin-pedir-perdon-ni-permiso",
+    "f": "2026-11-25",
+    "extracto": "Primera rueda de prensa tras el archivo de su causa por el Supremo el 23 de noviembre (también Comín y Puig). Dijo que España 'ha fracasado' en encarcelarlo; en El Mundo calificó a Sánchez de 'amoral'."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "der",
-  "m": "Vozpópuli",
-  "t": "La sospecha de fraude fuerza a PP y Vox a crear de urgencia una comisión que supervise el voto exterior",
-  "u": "https://vozpopuli.com/espana/politica/la-sospecha-de-fraude-fuerza-a-pp-y-vox-a-crear-de-urgencia-una-comision-que-supervise-el-voto-exterior.html",
-  "f": "2026-11-25",
-  "extracto": "PP y Vox arman una comisión para vigilar el voto desde el exterior ante sospechas de fraude.",
-  "tipo": "noticia",
-  "f_dudosa": true
+  "id": "es-20261126-3",
+  "noticia": "Canarias vive una crisis migratoria récord: cerca de 2.000 personas llegaron a El Hierro en un solo día, el Gobierno canario declaró la emergencia en la isla, Clavijo pidió una reunión urgente a Von der Leyen y la ministra Sira Rego viajó a la isla.",
+  "por_que_importa": "La inmigración es uno de los ejes de la campaña y el récord de llegadas en la recta final presiona al Gobierno de Sánchez y da munición a PP y Vox.",
+  "coberturas": [
+   {
+    "m": "Infobae (EFE)",
+    "o": "centro",
+    "t": "Clavijo pide una reunión urgente con Von der Leyen por crisis migratoria \"sin precedentes\"",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/25/clavijo-pide-una-reunion-urgente-con-von-der-leyen-por-crisis-migratoria-sin-precedentes/",
+    "f": "2026-11-25",
+    "extracto": "Más de 16.000 llegadas en noviembre, el mes con más presión en la ruta atlántica en 32 años. Clavijo: 'Canarias necesita una respuesta europea a la altura de una crisis europea'; recursos 'claramente insuficientes'."
+   },
+   {
+    "m": "Infobae (Europa Press)",
+    "o": "centro",
+    "t": "Canarias registró hasta el lunes más de 12.000 llegadas de migrantes en noviembre y suma 3.200 en lo que va de semana",
+    "u": "https://www.infobae.com/america/agencias/2026/11/26/canarias-registro-hasta-el-lunes-mas-de-12000-llegadas-de-migrantes-en-noviembre-y-suma-3200-en-lo-que-va-de-semana/",
+    "f": "2026-11-26",
+    "extracto": "12.967 llegadas hasta el 23 de noviembre en 130 cayucos; 3.325 menores no acompañados, 427% sobre la capacidad. Envío de 30-40 efectivos de la UME. La portavoz Elma Saiz pidió calma; Torres reclamó que Frontex actúe en origen."
+   },
+   {
+    "m": "Diario Siglo XXI (Europa Press)",
+    "o": "centro",
+    "t": "Rego viaja hoy a El Hierro para abordar la situación de los menores migrantes tras las últimas llegadas irregulares",
+    "u": "https://www.diariosigloxxi.com/texto-ep/mostrar/20261126080628/rego-viaja-hoy-hierro-abordar-situacion-menores-migrantes-ultimas-llegadas-irregulares",
+    "f": "2026-11-26",
+    "extracto": "El martes llegaron más de 1.900 personas en 14 cayucos en 24 horas, nuevo récord, más de 120 menores. Clavijo habló de situación 'tristemente histórica' y reprochó al Gobierno no explicar qué pasa en los países de origen."
+   },
+   {
+    "m": "El Nacional (Venezuela)",
+    "o": "centro",
+    "t": "Cerca de 2.000 migrantes arriban en un solo día a la isla española de El Hierro y fuerzan la declaración de emergencia",
+    "u": "https://www.elnacional.com/2026/11/unos-2-000-migrantes-arriban-en-un-solo-dia-a-la-isla-espanola-de-el-hierro-y-fuerzan-la-declaracion-de-emergencia/",
+    "f": "2026-11-25",
+    "extracto": "Isla de unos 12.000 habitantes; Clavijo pidió a Robles movilizar a las Fuerzas Armadas. En 2026 van 24.364 llegadas frente a 14.690 en el mismo periodo de 2025. Sánchez dijo coordinar controles con Senegal y Gambia."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "der",
-  "m": "ESdiario",
-  "t": "Feijóo moviliza 10.000 personas en Madrid y sentencia a 'Kim Jong-un Sánchez' junto a Ayuso y Cayetana Álvarez de Toledo: \"Esta vez sí\"",
-  "u": "https://www.esdiario.com/nacional/261125/203984/feijoo-moviliza-10-000-personas-madrid-sentencia-kim-jong-sanchez-ayuso-cayetana-alvarez-toledo-vez.html",
-  "f": "2026-11-25",
-  "extracto": "ESdiario cifra en 10.000 los asistentes al acto de Feijóo en Madrid con Ayuso y Álvarez de Toledo, donde se comparó a Sánchez con Kim Jong-un.",
-  "tipo": "noticia"
+  "id": "es-20261126-4",
+  "noticia": "Los líderes de la eurozona eligieron por unanimidad al español Pablo Hernández de Cos para suceder a Lagarde al frente del BCE, en una cumbre a la que Sánchez no asistió por la campaña y en la que delegó su voto en Macron.",
+  "por_que_importa": "Es el primer español al frente del BCE; Sánchez lo capitaliza en plena campaña como prueba de liderazgo europeo y Feijóo lo felicita, mientras la derecha le reprocha haber faltado a la cumbre del presupuesto.",
+  "coberturas": [
+   {
+    "m": "elDiario.es",
+    "o": "izq",
+    "t": "El español Pablo Hernández de Cos, elegido presidente del BCE",
+    "u": "https://www.eldiario.es/economia/lideres-europeos-eligen-espanol-pablo-hernandez-cos-presidente-bce_1_13694914.html",
+    "f": "2026-11-26",
+    "extracto": "Los 21 países del euro lo eligieron frente al neerlandés Klaas Knot; asumirá el 7 de febrero de 2027. Sánchez no fue a Bruselas y delegó su voto en Macron. Acuerdo francoalemán: Brunnermeier economista jefe y Laurence Boone operaciones de mercado."
+   },
+   {
+    "m": "The Objective",
+    "o": "der",
+    "t": "Sánchez destaca el liderazgo de España en Europa con la elección de Hernández de Cos",
+    "u": "https://theobjective.com/espana/politica/2026-11-26/sanchez-destaca-liderazgo-espana-europa-eleccion-hernandez-de-cos/",
+    "f": "2026-11-26",
+    "extracto": "Sánchez en redes: España 'lidera en Europa como nunca lo había hecho'. Economía habló de 'excelente noticia para España'. Aprobación final en la cumbre del 18-19 de diciembre."
+   },
+   {
+    "m": "Infobae (EFE)",
+    "o": "centro",
+    "t": "Feijóo felicita a Hernández de Cos y Sánchez reivindica el liderazgo de España",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/26/feijoo-felicita-a-hernandez-de-cos-y-sanchez-reivindica-el-liderazgo-de-espana/",
+    "f": "2026-11-26",
+    "extracto": "Feijóo: 'premio a una gran trayectoria. Le deseo muchos éxitos'. El ministro Carlos Cuerpo también celebró la designación."
+   },
+   {
+    "m": "El Debate",
+    "o": "der",
+    "t": "Sánchez no acudirá a la cumbre europea para negociar el presupuesto y delega su representación en Macron",
+    "u": "https://www.eldebate.com/espana/20261125/sanchez-no-acudira-cumbre-europea-negociar-presupuesto-delega-representacion-macron_484921.html",
+    "f": "2026-11-25",
+    "extracto": "Cumbre extraordinaria convocada por António Costa para avanzar en el próximo presupuesto de la UE. Ningún ministro puede sustituirlo, por eso delega en otro jefe de Gobierno; antes lo hizo con Costa y Scholz."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "der",
-  "m": "The Objective",
-  "t": "Sánchez matiza ante Plex sus críticas a los Lamborghini y defiende su política de vivienda",
-  "u": "https://theobjective.com/espana/politica/2026-11-25/sanchez-plex-palabras-lamborghini-critica-fugas-andorra/",
-  "f": "2026-11-25",
-  "extracto": "En la entrevista con el youtuber Plex, Sánchez matizó sus críticas a los Lamborghini, habló de las fugas a Andorra y defendió su política de vivienda.",
-  "tipo": "noticia"
+  "id": "es-20261126-5",
+  "noticia": "La Diputación Permanente del Congreso convalidó otros cinco decretos del Gobierno aprobados en campaña, entre ellos la subida del 4,5% a unos tres millones de empleados públicos y la exención del SMI en el IRPF, con Vox ausente y el PP denunciando un uso 'predemocrático' de los decretos.",
+  "por_que_importa": "Sánchez deja atadas medidas sociales y fiscales de alto coste antes de pasar a funciones, lo que condiciona al próximo Gobierno y se ha convertido en arma de campaña.",
+  "coberturas": [
+   {
+    "m": "Infobae (Europa Press)",
+    "o": "centro",
+    "t": "El Congreso convalida otros cinco decretos sociales aprobados por el Gobierno, con la ausencia de Vox",
+    "u": "https://www.infobae.com/america/agencias/2026/11/26/el-congreso-convalida-otros-cinco-decretos-sociales-aprobados-por-el-gobierno-con-la-ausencia-de-vox/",
+    "f": "2026-11-26",
+    "extracto": "Decretos: subida salarial a funcionarios, exención del SMI, transparencia de condiciones laborales, mercado de derechos de emisión e incentivos fiscales a la I+D+i. Apoyo del bloque de izquierdas y del PP salvo en dos; Vox se ausentó y habló de 'fraude electoralista'."
+   },
+   {
+    "m": "Moncloa.com",
+    "o": "izq",
+    "t": "La Diputación Permanente convalida cinco decretos sociales con el 4,5% de subida a tres millones de funcionarios",
+    "u": "https://www.moncloa.com/2026/11/26/decretos-diputacion-permanente-funcionarios-3475249",
+    "f": "2026-11-26",
+    "extracto": "Se suman a otros siete decretos convalidados la semana anterior. El Gobierno defiende su potestad legislativa; el PP los tacha de electoralistas y Podemos apoyó los objetivos marcando distancia."
+   },
+   {
+    "m": "The Objective",
+    "o": "der",
+    "t": "El PP tacha de «predemocrático» que Sánchez apruebe medidas por decreto en campaña",
+    "u": "https://theobjective.com/espana/politica/2026-11-25/pp-predemocratico-sanchez-decreto-campana/",
+    "f": "2026-11-25",
+    "extracto": "Borja Sémper critica que el Consejo de Ministros apruebe medidas (ampliación de permisos de nacimiento y duelo, entre otras) en plena campaña y condicione al próximo Gobierno."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "der",
-  "m": "The Objective",
-  "t": "El PP tacha de «predemocrático» que Sánchez apruebe medidas por decreto en campaña",
-  "u": "https://theobjective.com/espana/politica/2026-11-25/pp-predemocratico-sanchez-decreto-campana/",
-  "f": "2026-11-25",
-  "extracto": "El PP calificó de predemocrático que el Gobierno apruebe medidas por decreto durante la campaña.",
-  "tipo": "noticia"
+  "id": "es-20261126-6",
+  "noticia": "Grande-Marlaska negó como 'absolutamente falso' que mandos de la Guardia Civil retocaran el informe sobre la entrada masiva en Ceuta para borrar referencias a Marruecos, mientras Sánchez, en TVE, insistió en que 'no hay elementos ciertos' para culpar a Rabat.",
+  "por_que_importa": "La crisis de Ceuta y la relación con Marruecos son un flanco de la campaña del Gobierno, con una investigación abierta en la Audiencia Nacional.",
+  "coberturas": [
+   {
+    "m": "ESdiario",
+    "o": "der",
+    "t": "Marlaska niega que se depurara el informe de Ceuta para eliminar las referencias a Marruecos",
+    "u": "https://www.esdiario.com/nacional/261125/203955/marlaska-niega-depurara-informe-ceuta-eliminar-referencias-marruecos.html",
+    "f": "2026-11-25",
+    "extracto": "Según El Español, los cambios siguieron a una reunión de mandos de la Guardia Civil con cuatro representantes de la inteligencia marroquí. Marlaska acusó al PP de su 'policía patriótica'."
+   },
+   {
+    "m": "Infobae (EFE)",
+    "o": "centro",
+    "t": "Marlaska dice que es \"falso\" que la Guardia Civil retocase el informe de entrada en Ceuta",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/25/marlaska-dice-que-es-falso-que-la-guardia-civil-retocase-el-informe-de-entrada-en-ceuta/",
+    "f": "2026-11-25",
+    "extracto": "Desde Ourense, Marlaska dijo que las fuerzas trabajan 'bajo parámetros de absoluta neutralidad' y que la cooperación con países africanos evitó el 40% de las salidas irregulares."
+   },
+   {
+    "m": "ESdiario",
+    "o": "der",
+    "t": "Sánchez evita responsabilizar a Marruecos de la crisis de Ceuta ante Intxaurrondo: \"No hay elementos ciertos\"",
+    "u": "https://www.esdiario.com/nacional/261125/203917/sanchez-evita-responsabilizar-marruecos-crisis-ceuta-intxaurrondo-hay-elementos.html",
+    "f": "2026-11-25",
+    "extracto": "En la entrevista con Silvia Intxaurrondo en TVE, Sánchez evitó atribuir a Marruecos la crisis de Ceuta."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "der",
-  "m": "The Objective",
-  "t": "Sánchez asegura que PP y Vox no aceptarán el resultado electoral si no suman mayoría",
-  "u": "https://theobjective.com/espana/politica/2026-11-24/sanchez-pp-vox-resultado-electoral-mayoria/",
-  "f": "2026-11-24",
-  "extracto": "Sánchez afirmó que PP y Vox no aceptarán el resultado del 29-N si no alcanzan la mayoría.",
-  "tipo": "noticia"
+  "id": "es-20261126-7",
+  "noticia": "El Gobierno de Ayuso anunció que recurrirá ante el Tribunal Constitucional el decreto ley estatal de vivienda por invadir competencias autonómicas, y dijo esperar que el Gobierno salido del 29N lo derogue junto a la Ley de Vivienda.",
+  "por_que_importa": "La vivienda es el principal problema para muchos votantes y el choque Madrid-Moncloa anticipa la batalla por el modelo de alquiler tras las elecciones.",
+  "coberturas": [
+   {
+    "m": "The Objective",
+    "o": "der",
+    "t": "Madrid recurrirá ante el Constitucional el decreto del Gobierno sobre vivienda",
+    "u": "https://theobjective.com/espana/tribunales/2026-11-25/madrid-constitucional-decreto-gobierno-vivienda/",
+    "f": "2026-11-25",
+    "extracto": "Recurso contra el Real Decreto-ley 29/2026; el consejero Miguel Ángel García Martín objeta que obliga a las administraciones a asumir deudas de inquilinos vulnerables y lo llama 'la puntilla' para el mercado del alquiler."
+   },
+   {
+    "m": "Infobae (EFE)",
+    "o": "centro",
+    "t": "Madrid recurrirá al TC el decreto de vivienda por \"invadir competencias autonómicas\"",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/25/madrid-recurrira-al-tc-el-decreto-de-vivienda-por-invadir-competencias-autonomicas/",
+    "f": "2026-11-25",
+    "extracto": "El decreto, vigente desde el 8 de octubre y convalidado por la Diputación Permanente el 12 de noviembre, permite prorrogar dos años los contratos que vencen antes de 2029 y topa las subidas anuales hasta fines de 2027."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "der",
-  "m": "Libertad Digital",
-  "t": "Sánchez se da por ganador y asegura que podrá gobernar sin PNV ni Junts",
-  "u": "https://www.libertaddigital.com/espana/politica/2026-11-25/sanchez-se-da-por-ganador-y-asegura-que-podra-gobernar-sin-pnv-ni-junts-7496991/",
-  "f": "2026-11-25",
-  "extracto": "Sánchez se mostró ganador y dijo que podrá gobernar sin necesitar al PNV ni a Junts.",
-  "tipo": "noticia"
+  "id": "es-20261126-8",
+  "noticia": "El debate de TV3 entre los candidatos catalanes al Congreso (PSC, ERC, Junts, Comuns, PP y Vox) terminó en bronca, con un duro choque entre Rufián y Nogueras por la amnistía y la vivienda y acusaciones de racismo a García Albiol.",
+  "por_que_importa": "Cataluña es clave para la suma de Sánchez y el debate muestra la pugna ERC-Junts por el mérito de la amnistía y la disposición del PP a pactar con Vox.",
+  "coberturas": [
+   {
+    "m": "Crónica Global",
+    "o": "der",
+    "t": "Los candidatos catalanes se pasan a la bronca en el debate de TV3 a cuatro días del 29N",
+    "u": "https://cronicaglobal.elespanol.com/politica/20261126/candidatos-catalanes-pasan-bronca-debate-tv3-dias/1003742815219_0.html",
+    "f": "2026-11-26",
+    "extracto": "Participaron Hereu, Urtasun, Rufián, Albiol, Nogueras y Aizcorbe. Nogueras acusó a ERC de apoyar al PSOE 'a cambio de nada'; Rufián acusó a Junts de copiar a Orriols. Albiol sugirió que con 140-145 escaños el PP no necesitaría a otros en el Gobierno."
+   },
+   {
+    "m": "El Constitucional",
+    "o": "centro",
+    "t": "El debate electoral ante el 29N de 3Cat enfrenta a las izquierdas con PP y Vox por vivienda e inmigración, y deja un duro choque entre ERC y Junts por la amnistía",
+    "u": "https://www.elconstitucional.es/es/comunidades/catalunya/debate-electoral-29n-3cat-enfrenta-izquierdas-con-pp-vox-por-vivienda-inmigracion-deja-duro-choque-entre-erc-junts-por-amnistia_10665_102.html",
+    "f": "2026-11-26",
+    "extracto": "Rufián se atribuyó la vuelta de Puigdemont y dijo que en Junts hay gente 'durmiendo en su casa gracias a nosotros'; Nogueras respondió que se debe al propio Puigdemont. Los sondeos sitúan primero al PSC en Cataluña."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "der",
-  "m": "Libertad Digital",
-  "t": "Alerta judicial con las urnas de cartón: \"Sánchez está generando el caos para impugnar las elecciones si pierde\"",
-  "u": "https://libertaddigital.com/espana/2026-11-25/alerta-judicial-con-las-urnas-de-carton-sanchez-esta-generando-el-caos-para-impugnar-las-elecciones-si-pierde-7496650",
-  "f": "2026-11-25",
-  "extracto": "Fuentes judiciales citadas por el medio alertan por el uso de urnas de cartón y acusan a Sánchez de generar caos para poder impugnar si pierde.",
-  "tipo": "noticia"
+  "id": "es-20261126-9",
+  "noticia": "El 25N contra la violencia machista se convirtió en un acto de campaña: Begoña Gómez y ministros del PSOE encabezaron una marcha en Madrid y Colau y Montero otra, en una jornada marcada por un nuevo feminicidio en Bullas (Murcia).",
+  "por_que_importa": "El voto femenino es un objetivo central del PSOE y de la izquierda en la recta final, y la división de las marchas refleja la fractura del feminismo y de la izquierda.",
+  "coberturas": [
+   {
+    "m": "El Independiente",
+    "o": "centro",
+    "t": "Begoña Gómez encabeza la marcha del 25N en Madrid junto a ministros y dirigentes del PSOE en plena pugna por el voto femenino",
+    "u": "https://www.elindependiente.com/espana/2026/11/25/begona-gomez-encabeza-la-marcha-del-25n-en-madrid-junto-a-ministros-y-dirigentes-del-psoe-en-plena-pugna-por-el-voto-femenino/",
+    "f": "2026-11-25",
+    "extracto": "Con Sara Aagesen, Óscar López, Rebeca Torró y Carmen Calvo tras la pancarta 'La fuerza de las mujeres'. Torró pidió a las mujeres votar 'en defensa propia'. Colau y Montero marcharon con la Comisión 8M."
+   },
+   {
+    "m": "Público",
+    "o": "izq",
+    "t": "Las reivindicaciones feministas toman la campaña electoral en un 25N marcado por otro feminicidio",
+    "u": "https://publico.es/politica/reivindicaciones-feministas-toman-campana-electoral-25n-marcado-feminicidio.html",
+    "f": "2026-11-25",
+    "extracto": "Asesinada una mujer de 32 años en Bullas. Feijóo prometió auditar las pulseras antimaltrato; Montero pidió 1.000 millones contra la violencia machista; Colau: 'La única cifra con la que nos conformamos es la de cero mujeres asesinadas'."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "der",
-  "m": "El Español",
-  "t": "La Caja Mágica de Feijóo, entre Ayuso y Cayetana: \"Echaremos a los delincuentes de las calles... y también del Gobierno\"",
-  "u": "https://www.elespanol.com/espana/politica/20261125/caja-magica-feijoo-ayuso-cayetana-echaremos-delincuentes-calles-gobierno/1003744472446_0.html",
-  "f": "2026-11-25",
-  "extracto": "En el acto de la Caja Mágica, con Ayuso y Álvarez de Toledo, Feijóo prometió echar a los delincuentes de las calles y del Gobierno.",
-  "tipo": "noticia"
+  "id": "es-20261126-10",
+  "noticia": "Unos 80 excargos de Podemos y de antiguas confluencias, entre ellos Manuela Carmena, Carolina Bescansa, Ramón Espinar y Alberto Garzón, firmaron un manifiesto de apoyo al Frente Amplio de Colau, e Irene Montero lo minimizó diciendo que 'son de Sumar desde hace años'.",
+  "por_que_importa": "La izquierda a la izquierda del PSOE llega dividida al 29N y la fuga de figuras históricas hacia Colau puede decidir restos de escaños clave para la suma progresista.",
+  "coberturas": [
+   {
+    "m": "Infobae (EFE)",
+    "o": "centro",
+    "t": "Montero subestima el apoyo de excargos de Podemos a Colau: Son de Sumar desde hace años",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/26/montero-subestima-el-apoyo-de-excargos-de-podemos-a-colau-son-de-sumar-desde-hace-anos/",
+    "f": "2026-11-26",
+    "extracto": "Montero: 'Esas personas son ya desde hace muchos años miembros de Sumar, miembros de Más País' y 'No sé dónde está la noticia'. Criticó que el debate a cuatro deje fuera 'la voz de muchísima gente'."
+   },
+   {
+    "m": "Infobae (EFE)",
+    "o": "centro",
+    "t": "Los principales partidos queman sus últimos cartuchos para el 29N en el debate a cuatro",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/26/los-principales-partidos-queman-sus-ultimos-cartuchos-para-el-29n-en-el-debate-a-cuatro/",
+    "f": "2026-11-26",
+    "extracto": "Recoge el manifiesto de unos 80 excargos (Carmena, Garzón) a favor de Colau; Bustinduy dijo que Colau 'va a marcar la diferencia' en el debate; Tellado pidió dar a Sánchez 'el mayor castigo posible'."
+   }
+  ]
  },
  {
-  "pais": "España",
-  "o": "izq",
-  "m": "elDiario.es",
-  "t": "Feijóo, junto a Ayuso en un acto que no logran llenar en Madrid: “Si realmente eres socialista préstanos el voto para limpiar el PSOE”",
-  "u": "https://www.eldiario.es/politica/feijoo-ayuso-acto-no-logran-llenar-madrid-si-realmente-socialista-prestanos-voto-limpiar-psoe_1_13694058.html",
-  "f": "2026-11-25",
-  "extracto": "Según elDiario.es, Feijóo y Ayuso no llenaron su acto en Madrid; Feijóo pidió a votantes socialistas que le presten el voto para limpiar el PSOE.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "elDiario.es",
-  "t": "El PP recurre a las putas en el día de la violencia machista",
-  "u": "https://eldiario.es/politica/pp-recurre-putas-dia-violencia-machista_129_13692947.html",
-  "f": "2026-11-25",
-  "extracto": "Columna que critica el mensaje del PP sobre prostitución en el 25N.",
-  "tipo": "opinion"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "Público",
-  "t": "Feijóo y Ayuso no logran llenar la Caja Mágica de Madrid a cuatro días de las elecciones",
-  "u": "https://www.publico.es/politica/feijoo-ayuso-logran-llenar-caja-magica-madrid-cuatro-dias-elecciones.html",
-  "f": "2026-11-25",
-  "extracto": "Público informa que el acto de Feijóo y Ayuso en la Caja Mágica no se llenó, a cuatro días de votar.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "Público",
-  "t": "Sánchez, sobre los 'youtubers': \"Si el triunfo y el éxito lo logran en España, es bueno quedarse aquí y pagar impuestos\"",
-  "u": "https://www.publico.es/politica/sanchez-sobre-youtubers-triunfo-exito-logran-espana-bueno-quedarse-aqui-pagar-impuestos.html",
-  "f": "2026-11-25",
-  "extracto": "Sánchez dijo que los youtubers que triunfan en España deberían quedarse y pagar impuestos aquí.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "Público",
-  "t": "Feijóo siembra dudas sobre un fraude electoral sin aportar ningún tipo de prueba",
-  "u": "https://www.publico.es/politica/feijoo-siembra-dudas-sobre-fraude-electoral-aportar-tipo-prueba.html",
-  "f": "2026-11-25",
-  "extracto": "Público acusa a Feijóo de insinuar un fraude electoral sin pruebas.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "infoLibre",
-  "t": "Vamos a ganar seguro, pero si no ganamos es porque la izquierda ha hecho trampa",
-  "u": "https://www.infolibre.es/medios/ganar-seguro-si-no-ganamos-izquierda-hecho-trampa_1_2241238.html",
-  "f": "2026-11-25",
-  "extracto": "Pieza de la sección de medios sobre el discurso de la derecha que anticipa denuncias de trampa si pierde.",
-  "tipo": "opinion",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "infoLibre",
-  "t": "Abascal estalla contra el PP por el voto útil: “Ya no les importa tanto echar a Sánchez”",
-  "u": "https://www.infolibre.es/politica/abascal-estalla-pp-voto-util-no-les-importa-echar-sanchez_1_2240677.html",
-  "f": "2026-11-24",
-  "extracto": "Abascal criticó la apelación del PP al voto útil y dijo que ya no le importa tanto echar a Sánchez.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "CTXT",
-  "t": "¡A las urnas, como si no hubiera un mañana!",
-  "u": "https://ctxt.es/es/20261101/Firmas/55830/editorial-votar-voto-estrategico-llamamiento-elecciones-todos-a-votar.htm",
-  "f": "2026-11-25",
-  "extracto": "Editorial de CTXT que llama a votar y plantea el voto estratégico.",
-  "tipo": "opinion",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "CTXT",
-  "t": "“Los que deben ser borrados”",
-  "u": "https://ctxt.es/es/20261101/Firmas/55834/gerardo-tece-elecciones-podemos-irene-montero-votamos-que-no-es-poco.htm",
-  "f": "2026-11-25",
-  "extracto": "Columna de Gerardo Tecé sobre Podemos e Irene Montero en la campaña.",
-  "tipo": "opinion",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "The Objective",
-  "t": "RTVE y otras 13 cadenas emitirán este jueves el debate electoral a cuatro",
-  "u": "https://theobjective.com/medios/2026-11-25/rtve-13-cadenas-jueves-debate-electoral/",
-  "f": "2026-11-25",
-  "extracto": "RTVE y otras 13 cadenas transmitirán el jueves 26 el debate a cuatro entre los principales candidatos.",
-  "tipo": "servicio"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "ESdiario",
-  "t": "Así buscará Feijóo rematar a Sánchez en el 'derbi de las izquierdas': desde el PP lanzan una advertencia clara y adelantan que hará con Abascal",
-  "u": "https://www.esdiario.com/nacional/261125/203982/feijoo-buscara-rematar-sanchez-derbi-izquierdas-lanza-advertencia-clara-avisa-hara-abascal.html",
-  "f": "2026-11-25",
-  "extracto": "El PP anticipa la estrategia de Feijóo para el debate a cuatro: ir contra Sánchez y definir qué hará frente a Abascal.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "elDiario.es",
-  "t": "Feijóo y Abascal asisten a su primer debate en tándem para llegar juntos a la Moncloa frente a Sánchez y Colau",
-  "u": "https://www.eldiario.es/politica/feijoo-abascal-asisten-primer-debate-tandem-llegar-moncloa-frente-sanchez-colau_1_13693175.html",
-  "f": "2026-11-26",
-  "extracto": "elDiario.es presenta el debate a cuatro como el primero en que Feijóo y Abascal van en tándem frente a Sánchez y Colau.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "elDiario.es",
-  "t": "Sánchez insufla optimismo a la campaña con un baño de masas en Barcelona: “Feijóo y Abascal no llegarán a la Moncloa”",
-  "u": "https://www.eldiario.es/catalunya/sanchez-insufla-optimismo-campana-bano-masas-barcelona-feijoo-abascal-no-llegaran-moncloa_1_13690297.html",
-  "f": "2026-11-24",
-  "extracto": "En un acto multitudinario en Barcelona, Sánchez aseguró que Feijóo y Abascal no llegarán a la Moncloa.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "Público",
-  "t": "Contención, confrontación y reedición del 'cara a cara': las estrategias de PSOE, Frente Amplio y PP ante el debate a cuatro",
-  "u": "https://www.publico.es/politica/contencion-confrontacion-reedicion-cara-cara-estrategias-psoe-frente-amplio-pp-debate-cuatro.html",
-  "f": "2026-11-25",
-  "extracto": "Público repasa con qué estrategia llegan PSOE, Frente Amplio y PP al debate a cuatro.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "Vozpópuli",
-  "t": "Elecciones generales, en directo: Sánchez, Feijóo, Abascal y Colau se miden esta noche en el debate a cuatro antes del 29N",
-  "u": "https://www.vozpopuli.com/espana/politica/elecciones-generales-en-directo-sanchez-feijoo-abascal-y-colau-se-miden-esta-noche-en-el-debate-a-cuatro-antes-del-29n.html",
-  "f": "2026-11-26",
-  "extracto": "Cobertura minuto a minuto de la jornada del jueves, con el debate a cuatro entre Sánchez, Feijóo, Abascal y Colau como eje, a tres días de las generales.",
-  "tipo": "en_vivo"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "Vozpópuli",
-  "t": "Feijóo tratará de afianzar el voto útil entre socialistas desencantados y esquivará los choques con Vox",
-  "u": "https://www.vozpopuli.com/espana/politica/feijoo-tratara-de-afianzar-el-voto-util-entre-socialistas-desencantados-y-esquivara-los-choques-con-vox.html",
-  "f": "2026-11-26",
-  "f_dudosa": true,
-  "extracto": "Según Vozpópuli, Feijóo buscará en el debate captar a votantes socialistas desencantados y evitará enfrentarse con Vox.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "Vozpópuli",
-  "t": "La campaña encara su recta final: Sánchez apela a una remontada gracias a los jóvenes y las mujeres",
-  "u": "https://www.vozpopuli.com/espana/politica/la-campana-encara-su-recta-final-sanchez-apela-a-una-remontada-gracias-a-los-jovenes-y-las-mujeres.html",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "En la última etapa de campaña, Sánchez confía en una remontada apoyada en el voto joven y femenino.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "ESdiario",
-  "t": "José Pablo López ‘trampea’ el debate a 4 en TVE como ‘último servicio’ a Pedro Sánchez",
-  "u": "https://esdiario.com/chismografo/medios/261125/203888/jose-pablo-lopez-trampea-debate-tve-ultimo-servicio-sanchez.html",
-  "f": "2026-11-25",
-  "extracto": "ESdiario acusa al presidente de RTVE, José Pablo López, de manipular la organización del debate a cuatro en favor de Sánchez.",
-  "tipo": "opinion"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "ESdiario",
-  "t": "El fantasma del pucherazo sobrevuela un 29N marcado por la desconfianza: Feijóo y Abascal alertan, Sánchez contraataca",
-  "u": "https://www.esdiario.com/nacional/261124/203868/fantasma-pucherazo-sobrevuela-29n-marcado-desconfianza-feijoo-abascal-alertan-sanchez-contraataca.html",
-  "f": "2026-11-24",
-  "extracto": "Feijóo y Abascal advierten sobre posibles irregularidades en el voto del 29N y Sánchez responde a esas acusaciones.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "The Objective",
-  "t": "Vox alerta al PP sobre «la trampa» del voto útil: «Puede confundir y hacer perder 16 escaños»",
-  "u": "https://theobjective.com/espana/politica/2026-11-26/vox-pp-trampa-voto-util/",
-  "f": "2026-11-26",
-  "extracto": "Vox advierte al PP de que la apelación al voto útil puede confundir al electorado de derecha y costarle 16 escaños al bloque.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "The Objective",
-  "t": "Feijóo afronta el debate con «tranquilidad» y dispuesto a ganar «el derbi de las izquierdas»",
-  "u": "https://theobjective.com/espana/politica/2026-11-25/feijoo-debate-derbi-izquierdas/",
-  "f": "2026-11-25",
-  "extracto": "Feijóo dice llegar tranquilo al debate a cuatro y plantea la pelea entre Sánchez y Colau como un 'derbi de las izquierdas'.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "The Objective",
-  "t": "Sánchez repetirá la estrategia del cara a cara con Feijóo en el último debate electoral",
-  "u": "https://theobjective.com/espana/politica/2026-11-24/sanchez-estrategia-feijoo-debate/",
-  "f": "2026-11-24",
-  "extracto": "Según The Objective, Sánchez repetirá en el debate a cuatro el planteamiento que usó en el cara a cara con Feijóo.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "The Objective",
-  "t": "El último debate, por Santi González",
-  "u": "https://theobjective.com/elsubjetivo/opinion/2026-11-26/ultimo-debate-articulo-santi-gonzalez/",
-  "f": "2026-11-26",
-  "extracto": "Columna de Santi González sobre el último debate de la campaña.",
-  "tipo": "opinion"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "Libertad Digital",
-  "t": "Así será el debate entre Sánchez, Feijóo, Abascal y Colau: horarios, turnos y bloques temáticos",
-  "u": "https://www.libertaddigital.com/espana/2026-11-26/asi-sera-el-debate-entre-sanchez-feijoo-abascal-y-colau-horarios-turnos-y-bloques-tematicos-7497365/",
-  "f": "2026-11-26",
-  "extracto": "Guía con horarios, turnos y bloques temáticos del debate a cuatro del jueves.",
-  "tipo": "servicio"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "Libertad Digital",
-  "t": "El sondeo 'australiano' pronostica entre 187 y 195 escaños a la derecha con una participación del 84%",
-  "u": "https://www.libertaddigital.com/espana/2026-11-25/el-sondeo-australiano-pronostica-entre-187-y-195-escanos-a-la-derecha-con-una-participacion-del-84-por-ciento-7497047/",
-  "f": "2026-11-25",
-  "extracto": "Un sondeo publicado desde el exterior durante la veda da a PP y Vox entre 187 y 195 escaños, con una participación del 84%.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "Libertad Digital",
-  "t": "Vox despliega apoderados en consulados de todo el mundo para evitar \"trampas\" de Sánchez con el voto de la Ley de Nietos",
-  "u": "https://www.libertaddigital.com/espana/2026-11-25/vox-despliega-apoderados-en-consulados-de-todo-el-mundo-para-evitar-trampas-de-sanchez-con-el-voto-de-la-ley-de-nietos-7497315/",
-  "f": "2026-11-25",
-  "extracto": "Vox envía apoderados a consulados del exterior para vigilar el voto de los nuevos españoles de la Ley de Nietos.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "Libertad Digital",
-  "t": "El PSOE mete miedo a los 'nietos' para que voten a Sánchez y acusa a PP y Vox de impedir su \"derecho al voto\"",
-  "u": "https://www.libertaddigital.com/espana/2026-11-25/el-psoe-mete-miedo-a-los-nietos-para-que-voten-a-sanchez-y-acusa-a-pp-y-vox-de-impedir-su-derecho-al-voto-7497209/",
-  "f": "2026-11-25",
-  "extracto": "El PSOE acusa a PP y Vox de querer impedir el voto de los beneficiarios de la Ley de Nietos; LD lo presenta como una campaña de miedo.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "El Español",
-  "t": "Feijóo se sube al bólido de Plex: \"Un 10% decide su voto en los tres últimos días, nada está escrito, quedan muchas vueltas\"",
-  "u": "https://elespanol.com/espana/politica/20261125/feijoo-sube-bolido-plex-decide-voto-ultimos-dias-escrito-quedan-muchas-vueltas/1003744472734_0.html",
-  "f": "2026-11-25",
-  "extracto": "En una entrevista con el youtuber Plex, Feijóo dijo que un 10% decide el voto en los tres últimos días y que nada está definido.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "El Español",
-  "t": "PP y PSOE se llevan votos de Vox y Frente Amplio y la distancia entre bloques se mantiene, según un sondeo australiano",
-  "u": "https://elespanol.com/espana/politica/20261125/pp-psoe-llevan-votos-vox-frente-amplio-distancia-bloques-mantiene-sondeo-australiano/1003744472032_0.html",
-  "f": "2026-11-25",
-  "extracto": "Un sondeo publicado desde Australia muestra a PP y PSOE absorbiendo votos de Vox y del Frente Amplio sin cambios en la distancia entre bloques.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
-  "m": "El Español",
-  "t": "Elecciones generales 29-N, en directo",
-  "u": "https://www.elespanol.com/espana/20261126/elecciones-generales-directo-resultados-encuestas-pedro-sanchez-ultima-hora-pp-psoe-vox-frente-amplio-sondeos-espana-2026-partidos-voto-correo-29n/1003744472643_10.html",
-  "f": "2026-11-26",
-  "extracto": "Directo de la jornada del 26 de noviembre, con el debate a cuatro y la recta final de campaña.",
-  "tipo": "en_vivo"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "elDiario.es",
-  "t": "Última hora sobre las elecciones generales y la actualidad política, en directo",
-  "u": "https://www.eldiario.es/politica/ultima-hora-elecciones-generales-actualidad-politica-directo_6_13694386.html",
-  "f": "2026-11-26",
-  "f_dudosa": true,
-  "extracto": "Directo de elDiario.es con la última hora de campaña en el día del debate a cuatro.",
-  "tipo": "en_vivo"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "elDiario.es",
-  "t": "Sánchez pide desde Huesca una victoria “inapelable” frente a PP y Vox: “Si ganamos por mucho no tendrán excusas”",
-  "u": "https://www.eldiario.es/aragon/politica/sanchez-pide-huesca-victoria-inapelable-frente-pp-vox-si-ganamos-no-tendran-excusas_1_13690408.html",
-  "f": "2026-11-24",
-  "f_dudosa": true,
-  "extracto": "En un acto en Huesca, Sánchez pidió una victoria amplia para que PP y Vox no tengan excusas para cuestionar el resultado.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "elDiario.es",
-  "t": "Todo sobre el debate a cuatro con Sánchez, Feijóo, Abascal y Colau: horario, dónde verlo, bloques y tiempos pactados",
-  "u": "https://www.eldiario.es/vertele/noticias/debate-cuatro-sanchez-feijoo-abascal-colau-horario-verlo-bloques-tiempos-pactados_1_13690620.html",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Guía práctica del debate a cuatro: horario, canales, bloques y tiempos acordados.",
-  "tipo": "servicio"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "Público",
-  "t": "Vox alimenta en el Congreso la teoría conspiranoica del pucherazo electoral ante el silencio de Feijóo",
-  "u": "https://www.publico.es/politica/partidos/vox-alimenta-congreso-teoria-conspiranoica-pucherazo-electoral-silencio-feijoo.html",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Público señala que Vox difundió en el Congreso la teoría de un fraude electoral sin que Feijóo se desmarcara.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "Público",
-  "t": "Feijóo compra las tesis de Abascal (y de Trump): qué gana y qué pierde con sus acusaciones de pucherazo",
-  "u": "https://www.publico.es/politica/partidos/feijoo-compra-tesis-abascal-trump-gana-pierde-acusaciones-pucherazo.html",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Análisis sobre lo que Feijóo gana y pierde al sumarse a las acusaciones de fraude electoral de Vox, comparadas con las de Trump.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "Público",
-  "t": "Los datos que desmontan las acusaciones de Feijóo sobre la \"ingeniería electoral\" de Sánchez",
-  "u": "https://www.publico.es/politica/partidos/datos-desmontan-acusaciones-feijoo-sobre-ingenieria-electoral-sanchez.html",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Público contrasta con datos la acusación de Feijóo de que Sánchez hace 'ingeniería electoral'.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "Público",
-  "t": "Ayuso y Rueda alimentan la teoría de Feijóo sobre la manipulación electoral en las dos autonomías con más voto extranjero",
-  "u": "https://www.publico.es/politica/partidos/ayuso-rueda-alimentan-teoria-feijoo-sobre-manipulacion-electoral-dos-autonomias-voto-extranjero.html",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Ayuso (Madrid) y Rueda (Galicia), que gobiernan las dos comunidades con más voto desde el exterior, respaldan la sospecha de manipulación planteada por Feijóo.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "Público",
-  "t": "Sánchez da la vuelta al lema de Aznar para llamar a la participación: \"Quien pueda votar, que vote\"",
-  "u": "https://www.publico.es/politica/partidos/sanchez-da-vuelta-lema-aznar-llamar-participacion-pueda-votar-vote.html",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Sánchez reformula una frase de Aznar para pedir participación masiva el 29N.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "infoLibre",
-  "t": "La derecha agita el fantasma del fraude electoral ante el temor a que Sánchez resista el 29N",
-  "u": "https://www.infolibre.es/politica/derecha-agita-fantasma-fraude-electoral-temor-sanchez-resista-29n_1_2241244.html",
-  "f": "2026-11-26",
-  "f_dudosa": true,
-  "extracto": "infoLibre sostiene que PP y Vox instalan la sospecha de fraude por temor a que Sánchez resista en las urnas.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "infoLibre",
-  "t": "De RTVE a la amnistía: todo lo que la derecha querría cambiar y lo que la ley no le permite deshacer",
-  "u": "https://infolibre.es/politica/rtve-amnistia-derecha-querria-cambiar-ley-no-le-permite-deshacer_1_2241191.html",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Repaso de las medidas que PP y Vox querrían revertir, de RTVE a la amnistía, y de los límites legales para hacerlo.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "infoLibre",
-  "t": "El último CIS antes de las elecciones sitúa al PSOE casi diez puntos por encima del PP",
-  "u": "https://www.infolibre.es/politica/ultimo-cis-elecciones-situa-psoe-diez-puntos-pp_1_2240640.html",
-  "f": "2026-11-24",
-  "f_dudosa": true,
-  "extracto": "El último barómetro del CIS antes del 29N da al PSOE casi diez puntos de ventaja sobre el PP.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "infoLibre",
-  "t": "Pedro Sánchez: \"Estamos tocando una mayoría progresista con los dedos, por eso apelo a una movilización inteligente\"",
-  "u": "https://www.infolibre.es/politica/pedro-sanchez-tocando-dedos-mayoria-progresista-apelo-movilizacion-inteligente_128_2240645.html",
-  "f": "2026-11-24",
-  "f_dudosa": true,
-  "extracto": "Entrevista a Sánchez, que dice ver cerca una mayoría progresista y pide una 'movilización inteligente'.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "infoLibre",
-  "t": "Del 23J al 29N: las encuestas vuelven a dar la mayoría a las derechas, pero con un PP debilitado",
-  "u": "https://www.infolibre.es/politica/23j-29n-encuestas-vuelven-dar-mayoria-derechas-pp-debilitado_1_2240665.html",
-  "f": "2026-11-24",
-  "f_dudosa": true,
-  "extracto": "Comparación de encuestas: como en 2023, dan mayoría a PP y Vox, pero con un PP más débil.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "infoLibre",
-  "t": "Illa advierte a Feijóo de que no puede gobernar España sin entender Cataluña y apela al voto útil",
-  "u": "https://www.infolibre.es/politica/illa-advierte-feijoo-no-gobernar-espana-entender-cataluna-apela-voto-util-sanchez_1_2240644.html",
-  "f": "2026-11-24",
-  "f_dudosa": true,
-  "extracto": "Salvador Illa advierte a Feijóo de que no se puede gobernar España sin comprender Cataluña y pide el voto útil para Sánchez.",
-  "tipo": "noticia"
+  "id": "es-20261126-11",
+  "noticia": "El PNV de Aitor Esteban descartó un fraude electoral el 29N, se ofreció como 'garantía' frente a un Gobierno de Feijóo con Vox y apeló al voto útil frente a EH Bildu, ante sondeos que lo dejan sin grupo propio.",
+  "por_que_importa": "Los escaños del PNV fueron decisivos en 2023 para frenar la investidura de Feijóo y su posible retroceso puede alterar la aritmética poselectoral.",
+  "coberturas": [
+   {
+    "m": "Moncloa.com",
+    "o": "izq",
+    "t": "Aitor Esteban descarta un fraude electoral el 29N y ofrece al PNV como «garantía» ante Feijóo",
+    "u": "https://www.moncloa.com/2026/11/25/aitor-esteban-pnv-29n-garantia-feijoo-3474721/",
+    "f": "2026-11-25",
+    "extracto": "En Bilbao, Esteban rechazó colaborar con un Gobierno PP-Vox y se distanció de Sánchez por los casos Ábalos, Cerdán y Leire Díez: 'De repetir la experiencia de esta legislatura, ni hablar'. Sondeos: 3 a 5 escaños."
+   },
+   {
+    "m": "Moncloa.com",
+    "o": "izq",
+    "t": "El PNV apela al voto útil frente a EH Bildu y le acusa de anteponer la ideología a los intereses vascos",
+    "u": "https://www.moncloa.com/2026/11/26/pnv-voto-util-eh-bildu-29n-3474876",
+    "f": "2026-11-26",
+    "extracto": "Esteban en Radio Nervión: viene un cambio de Gobierno 'probablemente' con la ultraderecha y el PNV no negociará con Vox. Urtaran: 'El voto útil no es dar el voto a la izquierda que no suma'."
+   }
+  ]
  }
 ]

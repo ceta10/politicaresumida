@@ -1,474 +1,295 @@
 [
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "AfD wieder 10 Punkte vorn: Neue Umfrage: Union verliert, Rekord-Unzufriedenheit mit Merz-Regierung",
-  "es": "La AfD otra vez 10 puntos adelante: nueva encuesta: la Unión pierde, insatisfacción récord con el gobierno de Merz",
-  "l": "de",
-  "u": "https://nius.de/politik/neue-insa-umfrage-rekord-unzufriedenheit",
-  "f": "2026-11-25",
-  "extracto": "Una nueva encuesta INSA pone a la AfD diez puntos por delante de la Unión, que cae, con insatisfacción récord con el gobierno de Merz.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "AfD-Kooperation: Merz warnt vor CDU-Austritt von Alt-Kanzlerin Angela Merkel",
-  "es": "Cooperación con la AfD: Merz advierte que la excanciller Angela Merkel podría dejar la CDU",
-  "l": "de",
-  "u": "https://nius.de/politik/afd-kooperation-merz-cdu-austritt-angela-merkel",
-  "f": "2026-11-25",
-  "extracto": "Merz advirtió que una cooperación con la AfD podría llevar a Merkel a abandonar la CDU.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "Merz zu AfD: Remigration sei nicht anderes als „ethnische Säuberung“",
-  "es": "Merz sobre la AfD: la 'remigración' no es otra cosa que 'limpieza étnica'",
-  "l": "de",
-  "u": "https://nius.de/politik/generaldebatte-bundestag-haushalt-2026",
-  "f": "2026-11-25",
-  "extracto": "En el debate general del presupuesto, Merz dijo que la 'remigración' de la AfD equivale a limpieza étnica.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "Nach AfD-Anzeige: Vorwurf „ethnische Säuberung“: Verfahren gegen Merz eingestellt",
-  "es": "Tras denuncia de la AfD: acusación de 'limpieza étnica': archivan el procedimiento contra Merz",
-  "l": "de",
-  "u": "https://nius.de/politik/ethnische-saeuberung-merz-verfahren-eingestellt",
-  "f": "2026-11-26",
-  "extracto": "Se archivó el procedimiento abierto por una denuncia de la AfD contra Merz por sus dichos sobre 'limpieza étnica'.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "AfD droht mit Verfassungsklage gegen Bundeshaushalt 2027",
-  "es": "La AfD amenaza con una demanda constitucional contra el presupuesto federal 2027",
-  "l": "de",
-  "u": "https://nius.de/politik/afd-drohung-verfassungsklage-bundeshaushalt-2027",
-  "f": "2026-11-25",
-  "extracto": "La AfD amenazó con ir al Tribunal Constitucional contra el presupuesto 2027.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "Merz und Weidel liefern sich heftigen Schlagabtausch",
-  "es": "Merz y Weidel protagonizan un duro cruce",
-  "l": "de",
-  "u": "https://jungefreiheit.de/politik/deutschland/2026/merz-und-weidel-liefern-sich-heftigen-schlagabtausch/",
-  "f": "2026-11-25",
-  "extracto": "Merz y la líder de la AfD, Alice Weidel, chocaron con dureza en el debate general del presupuesto en el Bundestag.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "Der Kanzler der letzten Tage",
-  "es": "El canciller de los últimos días",
-  "l": "de",
-  "u": "https://jungefreiheit.de/meinung/der-kanzler-der-letzten-tage.html",
-  "f": "2026-11-25",
-  "extracto": "Columna que presenta a Merz como un canciller en el final de su mandato.",
-  "tipo": "opinion",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "Merz fürchtet CDU-Massenexodus bei AfD-Zusammenarbeit",
-  "es": "Merz teme un éxodo masivo de la CDU si coopera con la AfD",
-  "l": "de",
-  "u": "https://jungefreiheit.de/deutschland/merz-fuerchtet-cdu-massenexodus-bei-afd-zusammenarbeit.html",
-  "f": "2026-11-25",
-  "extracto": "Merz teme que muchos miembros abandonen la CDU si el partido coopera con la AfD.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "Abrechnung mit Merz: Wirtschaftselite will Zusammenarbeit mit der AfD",
-  "es": "Ajuste de cuentas con Merz: la élite económica quiere cooperar con la AfD",
-  "l": "de",
-  "u": "https://jungefreiheit.de/deutschland/abrechnung-mit-merz-wirtschaftselite-will-zusammenarbeit-mit-der-afd.html",
-  "f": "2026-11-25",
-  "extracto": "Según JF, parte de la élite empresarial critica a Merz y quiere cooperación con la AfD.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "Erste CDU-Kreisvorsitzende bringt Merz-Rücktritt ins Spiel",
-  "es": "Una primera presidenta distrital de la CDU plantea la renuncia de Merz",
-  "l": "de",
-  "u": "https://jungefreiheit.de/politik/deutschland/2026/erste-cdu-kreisvorsitzende-bringt-merz-ruecktritt-ins-spiel/",
-  "f": "2026-11-24",
-  "extracto": "Una presidenta de distrito de la CDU sugirió la renuncia de Merz.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "taz",
-  "t": "Generaldebatte zum Haushalt: „Russland will mehr als die Ukraine“",
-  "es": "Debate general del presupuesto: 'Rusia quiere más que Ucrania'",
-  "l": "de",
-  "u": "https://taz.de/Generaldebatte-zum-Haushalt/!6233274/",
-  "f": "2026-11-25",
-  "extracto": "Crónica del debate general del presupuesto en el Bundestag, donde se advirtió que Rusia quiere más que Ucrania.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "taz",
-  "t": "Finale Haushaltswoche im Bundestag: Im nächsten Jahr soll wirklich gespart werden …",
-  "es": "Semana final del presupuesto en el Bundestag: el año que viene sí se ahorrará de verdad…",
-  "l": "de",
-  "u": "https://taz.de/Finale-Haushaltswoche-im-Bundestag/!6232740/",
-  "f": "2026-11-24",
-  "extracto": "Arranca la semana final de tratamiento del presupuesto en el Bundestag, con promesas de ajuste para el año próximo.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "taz",
-  "t": "Haushaltsberatungen: Milliarden für die Falschen",
-  "es": "Debate presupuestario: miles de millones para los equivocados",
-  "l": "de",
-  "u": "https://taz.de/Haushaltsberatungen/!6232444/",
-  "f": "2026-11-23",
-  "extracto": "taz critica el reparto de fondos del presupuesto.",
-  "tipo": "opinion",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "taz",
-  "t": "Stromsteuersenkung: Einigung vor GTA VI",
-  "es": "Baja del impuesto a la electricidad: acuerdo antes de GTA VI",
-  "l": "de",
-  "u": "https://taz.de/Stromsteuer/!6231014/",
-  "f": "2026-11-21",
-  "extracto": "La coalición alcanzó un acuerdo sobre la baja del impuesto a la electricidad.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "taz",
-  "t": "Koalition ringt um Stromsteuer: Crashtest für Merz",
-  "es": "La coalición pelea por el impuesto a la electricidad: prueba de choque para Merz",
-  "l": "de",
-  "u": "https://taz.de/Koalition-ringt-um-Stromsteuer/!6230772/",
-  "f": "2026-11-20",
-  "extracto": "La disputa en la coalición por el impuesto eléctrico se presenta como una prueba para Merz.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "junge Welt",
-  "t": "Schlussdebatte zum Haushalt 2027",
-  "es": "Debate final del presupuesto 2027",
-  "l": "de",
-  "u": "https://www.jungewelt.de/artikel/534008.schlussdebatte-zum-haushalt-2027.html&gsessionid=9HnuiQBPFXcDmd6XTacA_60wYn3NsTmm8lKWRMy-qKdwFtrl6pEo4g",
-  "f": "2026-11-25",
-  "extracto": "Nota sobre el debate final del presupuesto 2027 en el Bundestag.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "junge Welt",
-  "t": "Ehrliche Kriegslust",
-  "es": "Ganas sinceras de guerra",
-  "l": "de",
-  "u": "https://www.jungewelt.de/artikel/534057.ehrliche-kriegslust.html",
-  "f": "2026-11-26",
-  "extracto": "Comentario crítico de junge Welt sobre el discurso belicista.",
-  "tipo": "opinion"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "junge Welt",
-  "t": "Außenpolitische Strategie-Konferenz: Die Front ist der Bürger",
-  "es": "Conferencia de estrategia de política exterior: el frente es el ciudadano",
-  "l": "de",
-  "u": "https://www.jungewelt.de/artikel/534004.au%C3%9Fenpolitische-strategie-konferenz-die-front-ist-der-b%C3%BCrger.html",
-  "f": "2026-11-25",
-  "extracto": "Crónica crítica de una conferencia sobre estrategia de política exterior.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "junge Welt",
-  "t": "Industriekonferenz 2026: Schnorren bei Reiche",
-  "es": "Conferencia industrial 2026: mangueando a Reiche",
-  "l": "de",
-  "u": "https://www.jungewelt.de/artikel/534013.industriekonferenz-2026-schnorren-bei-reiche.html",
-  "f": "2026-11-25",
-  "extracto": "En la Conferencia Industrial 2026, empresarios piden ayudas a la ministra de Economía Katherina Reiche.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "junge Welt",
-  "t": "Die Linke in Berlin: »Die Parteispitze ebnet den Rechten den Weg«",
-  "es": "La Izquierda en Berlín: 'La cúpula del partido allana el camino a la derecha'",
-  "l": "de",
-  "u": "https://jungewelt.de/artikel/533936.die-linke-in-berlin-die-parteispitze-ebnet-den-rechten-den-weg.html",
-  "f": "2026-11-24",
-  "extracto": "Una voz crítica de Die Linke en Berlín acusa a la conducción del partido de allanarle el camino a la derecha.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "junge Welt",
-  "t": "Beseitigung von Gewalt gegen Frauen: »Es braucht mehr als Lippenbekenntnisse«",
-  "es": "Eliminación de la violencia contra las mujeres: 'Hace falta más que declaraciones'",
-  "l": "de",
-  "u": "https://www.jungewelt.de/artikel/534061.beseitigung-von-gewalt-gegen-frauen-es-braucht-mehr-als-lippenbekenntnisse.html",
-  "f": "2026-11-25",
-  "extracto": "En el día contra la violencia hacia las mujeres, se reclama más que gestos de palabra.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "junge Welt",
-  "t": "Femizide: Zuhause ist nicht sicher",
-  "es": "Femicidios: el hogar no es seguro",
-  "l": "de",
-  "u": "https://www.jungewelt.de/artikel/534072.femizide-zuhause-ist-nicht-sicher.html",
-  "f": "2026-11-26",
-  "extracto": "Nota sobre femicidios en Alemania y la inseguridad dentro del hogar.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "NIUS exklusiv: Beschluss über den Bundeshaushalt 2027 verzögert sich",
-  "es": "NIUS exclusivo: se demora la aprobación del presupuesto federal 2027",
-  "l": "de",
-  "u": "https://nius.de/politik/nius-exklusiv-bundeshaushalt-2027-verzoegert",
-  "f": "2026-11-25",
-  "extracto": "Según NIUS, la votación final del presupuesto 2027 se retrasa.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "Der Kanzler kapituliert vor der SPD",
-  "es": "El canciller capitula ante el SPD",
-  "l": "de",
-  "u": "https://jungefreiheit.de/meinung/der-kanzler-kapituliert-vor-der-spd.html",
-  "f": "2026-11-25",
-  "extracto": "Columna que acusa a Merz de ceder ante el SPD, su socio de coalición.",
-  "tipo": "opinion",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "Bundeshaushalt 2027: AfD wirft der Union wegen höherer Steuern Wortbruch vor",
-  "es": "Presupuesto federal 2027: la AfD acusa a la Unión de romper su palabra por las subas de impuestos",
-  "l": "de",
-  "u": "https://nius.de/politik/afd-union-steuern-wortbruch-haushalt",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "La AfD acusa a la Unión de romper su promesa por las subas de impuestos incluidas en el presupuesto federal 2027.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "Das erwartet den Kanzler jetzt: Friedrich Merz vor drei Machtproben: Reichelt sieht seine Autorität schwinden",
-  "es": "Lo que le espera ahora al canciller: Friedrich Merz ante tres pulseadas de poder; Reichelt ve que su autoridad se desvanece",
-  "l": "de",
-  "u": "https://nius.de/nius-live/friedrich-merz-machtproben",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "En NIUS Live, Julian Reichelt plantea que Merz enfrenta tres pruebas de poder y que su autoridad se debilita.",
-  "tipo": "opinion"
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "So lügt Merz über die AfD",
-  "es": "Así miente Merz sobre la AfD",
-  "l": "de",
-  "u": "https://nius.de/kommentar/so-luegt-merz-ueber-die-afd",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Comentario de NIUS que acusa a Merz de mentir sobre la AfD.",
-  "tipo": "opinion"
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "„Wir verjuxen unsere Zukunft“: Bundeshaushalt 2027: Schuler warnt vor Rekordschulden",
-  "es": "\"Estamos despilfarrando nuestro futuro\": presupuesto federal 2027: Schuler advierte sobre deuda récord",
-  "l": "de",
-  "u": "https://nius.de/nius-live/bundeshaushalt-2027-merz-schulden",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Ralf Schuler advierte en NIUS Live sobre el endeudamiento récord del presupuesto 2027.",
-  "tipo": "opinion"
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "Haushaltswoche im Bundestag: Schwarz-Rot will größten Haushalt aller Zeiten beschließen.",
-  "es": "Semana del presupuesto en el Bundestag: la coalición negro-roja quiere aprobar el mayor presupuesto de todos los tiempos",
-  "l": "de",
-  "u": "https://nius.de/politik/klingbeils-haushaltstricks-555-milliarden-euro-und-immer-neue-schulden",
-  "f": "2026-11-24",
-  "f_dudosa": true,
-  "extracto": "La coalición CDU/CSU-SPD quiere aprobar esta semana el mayor presupuesto de la historia; la URL menciona 555.000 millones de euros.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
-  "t": "Brandmauer-Beben stellt die CDU vor die größte strategische Entscheidung ihrer Geschichte",
-  "es": "El sismo del cordón sanitario pone a la CDU ante la mayor decisión estratégica de su historia",
-  "l": "de",
-  "u": "https://nius.de/politik/brandmauer-beben-stellt-die-cdu-vor-die-groesste-strategische-entscheidung-ihrer-geschichte",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "NIUS plantea que el debate sobre el cordón sanitario a la AfD pone a la CDU ante la mayor decisión estratégica de su historia.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "So will die AfD doch noch gegen den Bundeshaushalt klagen",
-  "es": "Así quiere la AfD demandar igualmente el presupuesto federal",
-  "l": "de",
-  "u": "https://jungefreiheit.de/deutschland/so-will-die-afd-doch-noch-gegen-den-haushalt-klagen.html",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "JF explica la vía con la que la AfD pretende demandar igualmente el presupuesto federal ante la Justicia.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "Der Haushalt 2027 zeigt: Diese Regierung ist am Ende",
-  "es": "El presupuesto 2027 lo demuestra: este gobierno está terminado",
-  "l": "de",
-  "u": "https://jungefreiheit.de/politik/deutschland/2026/der-haushalt-2027-zeigt-diese-regierung-ist-am-ende/",
-  "f": "2026-11-25",
-  "f_dudosa": true,
-  "extracto": "Para JF, el presupuesto 2027 demuestra que el gobierno de Merz está agotado.",
-  "tipo": "opinion"
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "Nächste Klatsche für Merz: Haushälter wollen Regenwald-Milliarde kassieren",
-  "es": "Nuevo revés para Merz: los encargados del presupuesto quieren anular los mil millones para la selva tropical",
-  "l": "de",
-  "u": "https://jungefreiheit.de/politik/deutschland/2026/naechste-klatsche-fuer-merz-haushaelter-wollen-regenwald-milliarde-kassieren/",
-  "f": "2026-11-24",
-  "f_dudosa": true,
-  "extracto": "Los expertos presupuestarios del Bundestag quieren anular los 1.000 millones que Merz prometió para un fondo de selvas tropicales.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "taz",
-  "t": "Geld für die EU: Deutschland bleibt größter Nettozahler",
-  "es": "Dinero para la UE: Alemania sigue siendo el mayor contribuyente neto",
-  "l": "de",
-  "u": "https://taz.de/Geld-fuer-die-EU/!6232663",
-  "f": "2026-11-24",
-  "f_dudosa": true,
-  "extracto": "Alemania sigue siendo el mayor contribuyente neto al presupuesto de la UE.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "taz",
-  "t": "Einigung im Koalitionsausschuss: Linke Tasche, rechte Tasche",
-  "es": "Acuerdo en el comité de coalición: bolsillo izquierdo, bolsillo derecho",
-  "l": "de",
-  "u": "https://taz.de/Einigung-im-Koalitionsausschuss/!6231102/",
-  "f": "2026-11-21",
-  "f_dudosa": true,
-  "extracto": "La taz analiza el acuerdo del comité de coalición CDU/CSU-SPD como un traspaso de dinero de un bolsillo a otro.",
-  "tipo": "opinion"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "junge Welt",
-  "t": "Kriegsverbrecher im Bundestag: »Danke, Mossad!«",
-  "es": "Criminales de guerra en el Bundestag: \"¡Gracias, Mossad!\"",
-  "l": "de",
-  "u": "https://www.jungewelt.de/artikel/534065.kriegsverbrecher-im-bundestag-danke-mossad.html",
-  "f": "2026-11-26",
-  "extracto": "junge Welt critica un acto o intervención en el Bundestag en el que se agradeció al Mossad, y califica a los involucrados de criminales de guerra.",
-  "tipo": "noticia"
- },
- {
-  "pais": "Alemania",
-  "o": "izq",
-  "m": "junge Welt",
-  "t": "Pressefreiheit: Druck auf VRM-Verlagsgruppe wegen Nius-Druckauftrag",
-  "es": "Libertad de prensa: presión sobre el grupo editorial VRM por un encargo de impresión de NIUS",
-  "l": "de",
-  "u": "https://jungewelt.de/artikel/534346.pressefreiheit-druck-auf-vrm-verlagsgruppe-wegen-em-nius-em-druckauftrag.html",
-  "f": "2026-11-26",
-  "extracto": "El grupo editorial VRM recibe presiones por aceptar imprimir un producto de NIUS.",
-  "tipo": "noticia"
- }
+  {
+    "id": "de-20261126-1",
+    "noticia": "En la cumbre extraordinaria de la UE en Bruselas, Merz rechazó por excesivo el presupuesto plurianual 2028-2034 de 1,78 billones de euros propuesto por Costa y amenazó con bloquearlo si los 27 —Hungría incluida— no cofinancian la ayuda a Ucrania; el encuentro terminó sin acuerdo.",
+    "por_que_importa": "Alemania encabeza el bloque de contribuyentes netos y ata el presupuesto europeo a Ucrania: de esa pulseada depende la financiación de Kiev desde 2027 y el peso alemán en la UE.",
+    "coberturas": [
+      {
+        "m": "dpa-AFX (ARIVA.DE)",
+        "o": "centro",
+        "t": "EU-Haushalt: Merz dringt auf weitere Kürzung",
+        "u": "https://www.ariva.de/news/eu-haushalt-merz-dringt-auf-weitere-kuerzung-12221278",
+        "f": "2026-11-26",
+        "extracto": "Merz dijo que las propuestas actuales 'no son base de acuerdo' y que el volumen sigue siendo demasiado alto; prioriza competitividad y defensa, descarta deuda nueva y liga el acuerdo a la ayuda a Ucrania. Las negociaciones están 'erst ganz am Anfang'; no se espera acuerdo antes de la cumbre de diciembre."
+      },
+      {
+        "m": "Handelsblatt (dpa)",
+        "o": "centro",
+        "t": "Sondertreffen in Brüssel: Geld-Gipfel: „Vernünftige Sieben\" um Merz bremsen die EU",
+        "u": "https://www.handelsblatt.com/politik/international/sondertreffen-in-bruessel-geld-gipfel-vernuenftige-sieben-um-merz-bremsen-die-eu/100272852.html",
+        "f": "2026-11-26",
+        "extracto": "La cumbre terminó sin acuerdo. Costa recortó 204.000 millones al plan de la Comisión (1,781 billones). Hungría, Eslovaquia y Chequia no participarán en la ayuda a Ucrania (hasta 45.000 millones en 2027). Merz: 'Europa braucht solide Finanzen'. Meloni habló de 'Lichtjahre' hasta un acuerdo."
+      },
+      {
+        "m": "Berliner Zeitung",
+        "o": "centro",
+        "t": "EU-Haushalt: Merz droht mit Blockade, wenn Ungarn bei der Ukraine-Hilfe nicht mitzahlt",
+        "u": "https://www.berliner-zeitung.de/article/eu-haushalt-merz-droht-mit-blockade-wenn-ungarn-bei-der-ukraine-hilfe-nicht-mitzahlt-10637564",
+        "f": "2026-11-26",
+        "extracto": "Según AP, Merz advirtió por carta a Costa que bloqueará el presupuesto de unos 2 billones si no todos los países se comprometen con Ucrania desde 2028. El premier húngaro Péter Magyar quiere negociar la ayuda a Kiev por separado. Alemania y otros cinco contribuyentes netos pedían recortes de 400.000 millones."
+      },
+      {
+        "m": "Tagesspiegel",
+        "o": "centro",
+        "t": "EU-Sondergipfel zum Haushalt: Merz steht fest an der Spitze der Sparsamen",
+        "u": "https://www.tagesspiegel.de/internationales/eu-sondergipfel-zum-haushalt-merz-steht-fest-an-der-spitze-der-sparsamen-16328766.html",
+        "f": "2026-11-26",
+        "extracto": "Los contribuyentes netos como Alemania no quieren aflojar; Merz y Von der Leyen discrepan sobre la planificación financiera; el clima se tensó además por los nuevos aranceles anunciados por Washington."
+      },
+      {
+        "m": "ZDFheute",
+        "o": "centro",
+        "t": "Merz bei EU-Sondergipfel zum Haushalt: Worum es heute geht",
+        "u": "https://www.zdfheute.de/politik/eu-sondergipfel-finanzen-budget-haushalt-100.html",
+        "f": "2026-11-26",
+        "extracto": "Alemania, Países Bajos, Suecia, Finlandia y Austria consideran el volumen demasiado grande. La ministra alemana de Desarrollo, Reem Alabali Radovan (SPD), criticó los recortes a la cooperación internacional: 'gefährdet Sicherheit und Wohlstand der EU'."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-2",
+    "noticia": "La AfD presentó formalmente la candidatura de Ulrich Siegmund a ministro-presidente de Sajonia-Anhalt para la sesión del 8 de diciembre; con 39 de 83 escaños le faltan tres votos, la CDU planea abandonar el recinto y el BSW abstenerse, mientras Chrupalla anuncia usar un futuro gobierno regional de la AfD para llevar el presupuesto federal 2027 a Karlsruhe.",
+    "por_que_importa": "Podría ser el primer jefe de gobierno regional de la AfD desde su fundación, y el comportamiento de CDU y BSW en esa votación pone a prueba el 'cortafuegos'.",
+    "coberturas": [
+      {
+        "m": "Volksstimme (dpa)",
+        "o": "centro",
+        "t": "Sachsen-Anhalt: AfD bringt Ministerpräsidentenwahl offiziell auf den Weg",
+        "u": "https://www.volksstimme.de/panorama/afd-bringt-ministerprasidentenwahl-offiziell-auf-den-weg-4362687",
+        "f": "2026-11-25",
+        "extracto": "AfD pidió sesión especial para el 8/12. Tiene 39 de 83 bancas (44% en la elección del 6/9); necesita 42. La CDU rechazó buscar un candidato común: 14 de sus 15 diputados saldrían del recinto en las dos primeras vueltas. La líder de Die Linke, Eva von Angern, se postula: 'Wer Siegmund nicht will, kann mich wählen, das gilt auch fürs BSW'."
+      },
+      {
+        "m": "Merkur / leinetal24 (Ippen)",
+        "o": "centro",
+        "t": "Antrag eingereicht: AfD nominiert Ulrich Siegmund offiziell für Ministerpräsidentenwahl",
+        "u": "https://www.leinetal24.de/welt/siegmund-wahl-in-sachsen-anhalt-afd-reicht-antrag-ein-zr-94608551.html",
+        "f": "2026-11-25",
+        "extracto": "Siegmund: 'Ich gehe davon aus, dass es nur einen Wahlgang geben wird'. Si fallan dos vueltas, el Landtag debe votar en 14 días una disolución; en la tercera basta mayoría simple. Empate posible: 39 a favor, 39 en contra y 5 abstenciones del BSW."
+      },
+      {
+        "m": "Berliner Zeitung",
+        "o": "centro",
+        "t": "Wie Chrupalla über Sachsen-Anhalt den Bundeshaushalt zu Fall bringen will",
+        "u": "https://www.berliner-zeitung.de/article/tino-chrupalla-bundeshaushalt-2027-sachsen-anhalt-10635274",
+        "f": "2026-11-25",
+        "extracto": "Chrupalla pidió a Verdes y Linke sumarse a una demanda ante el Tribunal Constitucional contra el presupuesto 2027; si no, un gobierno de la AfD en Sajonia-Anhalt podría pedir sola un control abstracto de normas (art. 94 LF). La candidatura de Siegmund se presentó el miércoles."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-3",
+    "noticia": "Diputados jóvenes de la CDU propusieron una 'Respekt-Rente' que mantiene la jubilación anticipada sin descuentos tras 45 años de aportes solo para ingresos bajos (hasta 70% del salario medio), pero el SPD la rechazó de inmediato y la disputa sobre la reforma previsional sigue abierta.",
+    "por_que_importa": "La reforma de pensiones es el gran conflicto de la coalición CDU/CSU–SPD; Merz quiere arrancar el trámite antes de Navidad y un fracaso agravaría la crisis del gobierno.",
+    "coberturas": [
+      {
+        "m": "NIUS",
+        "o": "der",
+        "t": "„Respekt-Rente\": Union macht SPD Angebot bei „Rente mit 63\"",
+        "u": "https://nius.de/politik/union-spd-rente-mit-63",
+        "f": "2026-11-25",
+        "extracto": "Papel de Johannes Winkel, Marc Biadacz y Pascal Reddig: sin descuentos hasta 0,7 puntos anuales; por encima, descuentos solo sobre el excedente. El jefe de bancada Thorsten Frei ve a las partes 'auf der Zielgeraden'; la secretaria general Hoppermann lo llama 'sehr gut und gerecht'; Christian von Stetten (CDU) lo critica como capitulación."
+      },
+      {
+        "m": "Handelsblatt (dpa)",
+        "o": "centro",
+        "t": "Reformpläne: Koalitionsstreit über Frührente: Welche Lösung ist denkbar?",
+        "u": "https://www.handelsblatt.com/politik/deutschland/reformplaene-koalitionsstreit-ueber-fruehrente-welche-loesung-ist-denkbar/100272840.html",
+        "f": "2026-11-26",
+        "extracto": "El SPD rechaza la propuesta: no corresponde a la posición negociadora y ahorra poco. La portavoz Annika Klose dice que implicaría descuentos para quien gane más de 3.000 euros brutos, alrededor del 90% de los beneficiarios actuales. Un estudio del DIW estima ahorros de 9.500 millones por cohorte si se aboliera la 'Rente mit 63'."
+      },
+      {
+        "m": "t-online",
+        "o": "centro",
+        "t": "Rente mit 63: Das würde der CDU-Vorschlag für Sie bedeuten",
+        "u": "https://www.t-online.de/finanzen/ratgeber/altersvorsorge/gesetzlicherente/id_101547320/rente-mit-63-das-wuerde-der-cdu-vorschlag-fuer-sie-bedeuten.html",
+        "f": "2026-11-26",
+        "extracto": "El umbral equivale a unos 3.030 euros brutos mensuales. Un trabajador de ingreso medio perdería unos 41 euros al mes, frente a 138 con la abolición total. La Unión quiere subir el descuento de 0,3% a 0,4% por mes, lo que el SPD rechaza. Los negociadores se reunían esa noche en la Cancillería; el objetivo es aprobar la reforma en el último gabinete del 16/12."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-4",
+    "noticia": "Estados Unidos anunció nuevos aranceles 'por sobrecapacidad' contra 14 socios, incluido un 15% para la UE (con amenaza de 20%), en sectores como maquinaria, autos, acero y química; un informe del USTR apunta directamente a la política industrial alemana.",
+    "por_que_importa": "Golpea el modelo exportador alemán en plena crisis industrial y presiona a Berlín y Bruselas a responder antes de que rijan, desde enero de 2027.",
+    "coberturas": [
+      {
+        "m": "Handelsblatt (dpa)",
+        "o": "centro",
+        "t": "Zollkonflikt: USA schlagen neuen 15-Prozent-Zoll für EU-Importe vor",
+        "u": "https://www.handelsblatt.com/politik/deutschland/zollkonflikt-usa-schlagen-neuen-15-prozent-zoll-fuer-eu-importe-vor/100272754.html",
+        "f": "2026-11-25",
+        "extracto": "Propuesta del representante comercial Jamieson Greer: 15% para la UE (hoy la mayoría paga 10%), 20% para China; exentos energía, ciertos semiconductores, fármacos y alimentos. Bernd Lange (SPD, Parlamento Europeo) calificó los reproches de 'absurd'; la química VCI los llamó 'hanebüchen'."
+      },
+      {
+        "m": "WirtschaftsWoche",
+        "o": "centro",
+        "t": "Neue US-Zölle: Wie Washington Deutschlands Exportmodell angreift",
+        "u": "https://www.wiwo.de/politik/ausland/neue-us-zoelle-wie-washington-deutschlands-exportmodell-angreift/100272926.html",
+        "f": "2026-11-26",
+        "extracto": "El informe del USTR (Sección 301) examina la política industrial alemana desde la KfW hasta los incentivos al auto eléctrico; cita un superávit de 73.000 millones de dólares con EE.UU. Volker Treier (DIHK): las empresas alemanas son 'keine Bedrohung für die USA'. Comentarios hasta el 5/1, audiencias desde el 25/1."
+      },
+      {
+        "m": "ZDFheute",
+        "o": "centro",
+        "t": "Trumps neue Zölle: Plan B nach dem Scheitern am Supreme Court",
+        "u": "https://www.zdfheute.de/politik/ausland/usa-trump-zoelle-eu-china-100.html",
+        "f": "2026-11-25",
+        "extracto": "Tras el fallo de la Corte Suprema contra los aranceles globales, Washington se apoya en la sobrecapacidad y prácticas 'desleales'; China podría llegar a 40%. Vigencia desde enero de 2027 como pronto."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-5",
+    "noticia": "El Bundestag aprobó el presupuesto del Ministerio del Interior para 2027 (16.810 millones, más de 1.000 millones extra para policía federal, BKA y Verfassungsschutz) y la Unión cifró por primera vez en unos 5 millones de euros el centro de retorno para solicitantes de asilo rechazados en Ruanda.",
+    "por_que_importa": "Concreta el endurecimiento migratorio de Dobrindt —externalización a Ruanda desde 2027 y 60.000 rechazos en la frontera— con fuerte rechazo de Verdes, Linke y dudas del SPD.",
+    "coberturas": [
+      {
+        "m": "dpa-AFX (ARIVA.DE)",
+        "o": "centro",
+        "t": "Union verteidigt Ruanda-Pläne - und nennt erstmals Zahlen",
+        "u": "https://www.ariva.de/news/union-verteidigt-ruanda-plaene-und-nennt-erstmals-zahlen-12221281",
+        "f": "2026-11-26",
+        "extracto": "Klaus-Peter Willsch (CDU) habló de unos 5 millones iniciales compartidos con Austria, Dinamarca, Países Bajos y Grecia; la partida de 20 millones para 'Return Hubs' es más amplia. AfD: 'Nebelkerze', solo 20 plazas para Alemania. Verde Leon Eckert: 'staatlich organisierter Menschenhandel'. Dobrindt: 'Spionage, Sabotage, Cyberangriffe sind tägliche Realität'. La integración pierde 328 millones."
+      },
+      {
+        "m": "NIUS",
+        "o": "der",
+        "t": "Return Hubs: Union nennt erstmals Kosten für Ruanda-Pläne",
+        "u": "https://nius.de/politik/return-hubs-union-nennt-erstmals-kosten-fuer-ruanda-plaene",
+        "f": "2026-11-26",
+        "extracto": "Traslados previstos desde 2027; Dietmar Bartsch (Linke) objeta cooperar con un presidente autoritario; Dobrindt defiende el enfoque europeo. El presupuesto del Interior se aprobó con votos de CDU/CSU y SPD; AfD, Verdes y Linke en contra."
+      },
+      {
+        "m": "OÖNachrichten",
+        "o": "centro",
+        "t": "Abschiebezentrum in Ruanda: Deutscher Politiker spricht von 5 Millionen Euro",
+        "u": "https://www.nachrichten.at/politik/aussenpolitik/abschiebezentrum-in-ruanda-deutscher-politiker-spricht-von-5-millionen-euro;art391,4237205",
+        "f": "2026-11-26",
+        "extracto": "Cinco Estados de la UE, entre ellos Alemania y Austria, planean el centro; ya empezaron negociaciones detalladas con Ruanda."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-6",
+    "noticia": "Según un informe de Der Spiegel, el Ministerio de Defensa no podrá gastar este año unos 14.000 millones de euros previstos para armamento por demoras en contratos como los 1.800 blindados Boxer y las fragatas F127.",
+    "por_que_importa": "Cuestiona la capacidad de ejecutar el rearme récord (de 108.000 a unos 140.000 millones en 2027) justo cuando el Bundestag vota más dinero para la Bundeswehr.",
+    "coberturas": [
+      {
+        "m": "t-online",
+        "o": "centro",
+        "t": "Bundeswehr: Boris Pistorius kann 14 Milliarden Euro nicht ausgeben",
+        "u": "https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101547024/bundeswehr-boris-pistorius-kann-14-milliarden-euro-nicht-ausgeben.html",
+        "f": "2026-11-26",
+        "extracto": "Son cerca del 13% del gasto de defensa incluido el fondo especial; el año pasado quedaron sin usar 7.400 millones. El secretario de Estado Jens Plötner defiende negociar duro el precio de los Boxer. Retrasos también en el antiaéreo Skyranger y en municiones. Defensa debe negociar con Klingbeil si el dinero se traslada."
+      },
+      {
+        "m": "Schwäbische Zeitung (dpa)",
+        "o": "centro",
+        "t": "Skurrile Finanznot in Milliardenhöhe: Verteidigungsministerium gibt Geld nicht schnell genug aus",
+        "u": "https://schwaebische.de/politik/skurrile-finanznot-in-milliardenhoehe-verteidigungsministerium-gibt-geld-nicht-schnell-genug-aus-5041314",
+        "f": "2026-11-26",
+        "extracto": "Una portavoz no confirmó cifras: 'Die genaue Höhe lässt sich zum jetzigen Zeitpunkt jedoch noch nicht abschließend beziffern'. Hasta octubre el gasto en defensa subió 19% interanual y las compras militares un 33%. Presupuesto 2026: 82.700 millones regulares más 25.500 del fondo especial."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-7",
+    "noticia": "En la víspera de su congreso federal en Dresde (27-28 de noviembre), el BSW llega dividido sobre la AfD: la dirección de Wagenknecht y De Masi excluye coaliciones y tolerancia pero admite mayorías puntuales y acuerdos escritos, mientras fundadores exigen distancia clara tras el 'Magdeburger Weg' en Sajonia-Anhalt.",
+    "por_que_importa": "Los cinco votos del BSW en Magdeburgo pueden decidir si la AfD gobierna un Land; el congreso define si el partido se convierte en socio de facto de la ultraderecha.",
+    "coberturas": [
+      {
+        "m": "t-online (Dresden)",
+        "o": "centro",
+        "t": "BSW-Parteitag in Dresden: Protest vor der Messe",
+        "u": "https://dresden.t-online.de/region/dresden/id_101547242/bsw-parteitag-in-dresden-protest-vor-der-messe.html",
+        "f": "2026-11-26",
+        "extracto": "Cuarto congreso federal en la Messe Dresden, viernes y sábado. Moción de la dirección: sin coalición ni tolerancia, pero aceptando mayorías temáticas con votos de la AfD; contramoción de miembros de la directiva que excluye acuerdos de cooperación duraderos. Protesta registrada de hasta 1.000 personas contra el 'Magdeburger Weg'. Wagenknecht: 'Wir wollten auf jeden Fall in den Osten gehen'."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-8",
+    "noticia": "El ministro de Exteriores Johann Wadephul advirtió contra una 'ampliación geográfica' de la guerra tras ataques ucranianos con drones marinos contra buques rusos en el Mediterráneo y el golfo de Finlandia, mientras Trump y el jefe de la OTAN Rutte instan a Putin a detener su agresión.",
+    "por_que_importa": "Es la primera señal pública de Berlín poniendo límites a Kiev por los riesgos en el Báltico, en medio de negociaciones de paz donde Europa teme concesiones de Washington a Moscú.",
+    "coberturas": [
+      {
+        "m": "news.de (dpa)",
+        "o": "centro",
+        "t": "Bundesaußenminister: Wadephul warnt vor räumlicher Ausweitung des Ukraine-Kriegs",
+        "u": "https://www.news.de/politik/860221876/wadephul-warnt-vor-raeumlicher-ausweitung-des-ukraine-kriegs-johann-wadephul-news-der-dpa-aktuell-zu-krieg-und-konflikte/1/",
+        "f": "2026-11-26",
+        "extracto": "Tras reunirse con su par rumano, Wadephul (CDU): 'ich warne dringend davor, diesen Konflikt auch räumlich auszuweiten'; 'Wir müssen jede Eskalation vermeiden'. Cita riesgos para la navegación y el ambiente en el Báltico. Zelenski reconoció el ataque al carguero 'Sparta II'. Pistorius ya había advertido sobre el Báltico."
+      },
+      {
+        "m": "Tagesspiegel (Liveblog)",
+        "o": "centro",
+        "t": "„Jeden Monat werden Tausende Menschen getötet\": Trump ruft Putin zu Einstellung von „militärischer Aggression\" in Europa auf",
+        "u": "https://tagesspiegel.de/internationales/liveblog/friedensgesprache-in-den-nachsten-wochen-geplant-deutschland-bei-kunftigen-ukraine-gesprachen-laut-merz-als-teilnehmer-gesetzt-16206302.html",
+        "f": "2026-11-26",
+        "extracto": "Trump y Rutte se reunieron en Mar-a-Lago el 25/11; Kushner rechazó nuevas garantías de seguridad pedidas por Kiev; el Kremlin tachó el presupuesto de la UE de financiación de guerra a costa de los contribuyentes alemanes."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-9",
+    "noticia": "Comenzó en el Kammergericht de Berlín el juicio contra Ilona W., una germano-ucraniana de 57 años acusada de espiar para Rusia a través del agregado militar adjunto ruso, buscando contactos en el Ministerio de Defensa, la industria de armas y eventos políticos, incluido uno de la bancada de la AfD.",
+    "por_que_importa": "Ilustra la guerra híbrida rusa contra Alemania que el gobierno invoca para reforzar sus servicios de seguridad.",
+    "coberturas": [
+      {
+        "m": "Volksstimme (dpa)",
+        "o": "centro",
+        "t": "Spionageprozess: Mutmaßliche russische Spionin in Berlin vor Gericht",
+        "u": "https://www.volksstimme.de/panorama/mutmassliche-russische-spionin-in-berlin-vor-gericht-4362843",
+        "f": "2026-11-26",
+        "extracto": "La Fiscalía Federal la acusa de pasar información desde octubre de 2023 y de intentar reclutar personas de Defensa y la industria armamentística; presidía una asociación de lobby y era conocida como 'networker' prorrusa. Tras su arresto en enero, Berlín expulsó a un diplomático ruso y Moscú respondió en espejo."
+      },
+      {
+        "m": "Stuttgarter Zeitung (AFP)",
+        "o": "centro",
+        "t": "Ilona W. vor Gericht: Prozess gegen mutmaßliche Russland-Spionin in Berlin begonnen",
+        "u": "https://www.stuttgarter-zeitung.de/politik/ilona-w-vor-gericht-prozess-gegen-mutmassliche-russland-spionin-in-berlin-begonnen-79787796.html",
+        "f": "2026-11-26",
+        "extracto": "El juicio empezó con horas de demora por una emergencia médica. Habría pasado miles de datos y asistido a un acto de la bancada de la AfD. El embajador ruso Netschajew niega 'keinerlei Verbindung zu dieser Frau'."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-10",
+    "noticia": "El barómetro de empleo del ifo cayó a 94,7 puntos en noviembre y McKinsey advirtió que 3,7 millones de empleos industriales en Europa están en riesgo, con Alemania entre los países donde más crece la proporción de empresas en apuros.",
+    "por_que_importa": "La pérdida de empleo industrial alimenta el descontento con el gobierno Merz y el ascenso de la AfD.",
+    "coberturas": [
+      {
+        "m": "ifo Institut",
+        "o": "centro",
+        "t": "Unternehmen planen mit weniger Personal (November 2026)",
+        "u": "https://www.ifo.de/pressemitteilung/2026-11-26/unternehmen-planen-mit-weniger-personal-november-2026",
+        "f": "2026-11-26",
+        "extracto": "Baja de 95,5 a 94,7 puntos tras tres subas. Recortes más intensos en automotriz y muebles. Klaus Wohlrabe: 'Eine Trendwende am Arbeitsmarkt ist noch nicht in Sicht'."
+      },
+      {
+        "m": "Euronews",
+        "o": "centro",
+        "t": "McKinsey-Studie: In Europas Industrie sind 3,7 Millionen Jobs in Gefahr",
+        "u": "https://de.euronews.com/2026/11/25/mckinsey-studie-in-europas-industrie-sind-37-millionen-jobs-in-gefahr",
+        "f": "2026-11-25",
+        "extracto": "Cerca del 45% de las industriales analizadas está bajo presión; en Alemania esa cuota subió 12 puntos el último año. La electricidad industrial europea cuesta más de 1,5 veces la de China y EE.UU.; más de 500.000 millones de valor agregado en riesgo."
+      }
+    ]
+  },
+  {
+    "id": "de-20261126-11",
+    "noticia": "Tras la expulsión de la diputada Vanessa Emde de la bancada de Die Linke en Berlín por sus posiciones sobre Israel —condición del SPD—, quedó trazado el calendario de la coalición rojo-verde-roja: consulta a las bases del SPD hasta el 19 de enero y posible elección de Elif Eralp (Linke) como alcaldesa el 21 de enero.",
+    "por_que_importa": "Berlín tendría por primera vez una alcaldesa de Die Linke, pero la coalición nace con una mayoría reducida y bajo la sombra de la acusación de antisemitismo.",
+    "coberturas": [
+      {
+        "m": "Berliner Zeitung",
+        "o": "centro",
+        "t": "Tag eins nach Emdes Ausschluss: So sieht der Fahrplan für Rot-Grün-Rot in Berlin aus",
+        "u": "https://www.berliner-zeitung.de/article/tag-eins-nach-emdes-ausschluss-so-sieht-der-fahrplan-fuer-rot-gruen-rot-in-berlin-aus-10634538",
+        "f": "2026-11-25",
+        "extracto": "La consulta a los afiliados del SPD termina el 19/1; Eralp podría ser electa el 21/1, fecha aún no fijada. Steffen Krach y Bettina König (SPD) dicen que el contrato comprometerá la lucha contra el antisemitismo; el verde Werner Graf celebró la decisión. (La expulsión fue votada el 24/11, 33 a favor, 6 en contra y 4 abstenciones.)"
+      }
+    ]
+  }
 ]
