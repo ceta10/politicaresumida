@@ -23,7 +23,7 @@ a:focus-visible,select:focus-visible{outline:3px solid var(--der);outline-offset
 .util .sep{color:var(--line)}
 .util label{display:flex;align-items:center;gap:8px}
 select{font:700 14px "Libre Franklin",sans-serif;text-transform:uppercase;height:40px;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.08)}
-.cab{display:flex;justify-content:center;align-items:center;gap:16px;padding:26px 0 30px}
+.cab{color:inherit;text-decoration:none;display:flex;justify-content:center;align-items:center;gap:16px;padding:26px 0 30px}
 .cab h1{margin:0;white-space:nowrap;font:800 clamp(22px,6.4vw,62px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;text-transform:uppercase;text-align:center}
 .cab .bar{width:2px;align-self:stretch;background:var(--ink);margin:4px 0}
 .cab svg{width:clamp(40px,5vw,60px);height:auto;flex:none}
@@ -105,7 +105,7 @@ dialog.ficha::backdrop{background:rgb(0 0 0/.55)}
 <header class="w">
 <div class="util"><span id="hoy">25 nov 2026</span><span class="sep">|</span><span>Relevamiento del miércoles</span><span class="sep">|</span>
 <label>Seleccione: <select id="sel" aria-label="País"></select></label></div>
-<div class="cab"><h1>Política Resumida</h1><span class="bar" aria-hidden="true"></span><svg class="isotipo" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r)"><rect width="32" height="64" fill="#1f5fbf"/><rect x="32" width="32" height="64" fill="#c62f2f"/></g><rect x="13" y="17" width="38" height="6" rx="3" fill="#fff"/><rect x="13" y="29" width="30" height="6" rx="3" fill="#fff"/><rect x="13" y="41" width="20" height="6" rx="3" fill="#fff"/></svg></div>
+<a class="cab" href="/" aria-label="Política Resumida, ir a la portada"><h1>Política Resumida</h1><span class="bar" aria-hidden="true"></span><svg class="isotipo" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r)"><rect width="32" height="64" fill="#1f5fbf"/><rect x="32" width="32" height="64" fill="#c62f2f"/></g><rect x="13" y="17" width="38" height="6" rx="3" fill="#fff"/><rect x="13" y="29" width="30" height="6" rx="3" fill="#fff"/><rect x="13" y="41" width="20" height="6" rx="3" fill="#fff"/></svg></a>
 </header>
 <nav><div class="w menu" id="menu" aria-label="Países"></div></nav>
 <main class="w" id="main"></main>
