@@ -1,0 +1,57 @@
+{
+ "fecha": "2026-11-25",
+ "temas": [
+  {
+   "id": "es-20261125-1",
+   "pais": "España",
+   "tema": "PP y Vox instalan la sospecha de fraude sobre el voto por correo y el voto exterior",
+   "por_que": "Es el tema que cruza la última semana de campaña y lo cubren los dos lados con encuadres opuestos.",
+   "aprobadas": [
+    "https://www.vozpopuli.com/espana/politica/la-sospecha-de-fraude-fuerza-a-pp-y-vox-a-crear-de-urgencia-una-comision-que-supervise-el-voto-exterior.html",
+    "https://www.esdiario.com/nacional/261124/203868/fantasma-pucherazo-sobrevuela-29n-marcado-desconfianza-feijoo-abascal-alertan-sanchez-contraataca.html",
+    "https://theobjective.com/espana/politica/2026-11-25/feijoo-plex-corrupcion-generar-dudas-voto-correo/",
+    "https://publico.es/politica/feijoo-siembra-dudas-sobre-fraude-electoral-aportar-tipo-prueba.html"
+   ]
+  },
+  {
+   "id": "es-20261125-2",
+   "pais": "España",
+   "tema": "Cierre de campaña y debate a cuatro del jueves",
+   "por_que": "Último cruce televisado antes del 29N y acto central del PP en Madrid.",
+   "aprobadas": [
+    "https://www.libertaddigital.com/madrid/2026-11-25/feijoo-vuelve-a-conjurarse-con-ayuso-y-almeida-y-cayetana-esta-vez-si-hay-que-darlo-todo-hasta-el-ultimo-voto-7497596/",
+    "https://www.esdiario.com/nacional/261125/203982/feijoo-buscara-rematar-sanchez-derbi-izquierdas-lanza-advertencia-clara-avisa-hara-abascal.html",
+    "https://eldiario.es/vertele/noticias/debate-cuatro-sanchez-feijoo-abascal-colau-horario-verlo-bloques-tiempos-pactados_1_13690620.html"
+   ]
+  }
+ ],
+ "aprobadas_sueltas": [],
+ "rechazadas": [
+  {
+   "url": "https://www.elespanol.com/espana/politica/20261125/feijoo-sube-bolido-plex-decide-voto-ultimos-dias-escrito-quedan-muchas-vueltas/1003744472734_0.html",
+   "motivo": "Repetida: misma entrevista con Plex que The Objective, que la enfoca en lo político."
+  },
+  {
+   "url": "https://www.libertaddigital.com/espana/2026-11-25/de-la-compra-de-votos-al-fraude-por-correo-las-penas-de-carcel-por-delito-electoral-y-como-te-pueden-afectar-este-29n-7471148/",
+   "motivo": "Nota explicativa de servicio, sin hecho político nuevo."
+  },
+  {
+   "url": "https://vozpopuli.com/espana/ultimo-dia-para-votar-por-correo-en-las-elecciones-del-29-n-a-que-hora-se-puede-depositar-el-voto-en-correos.html",
+   "motivo": "Nota de servicio (plazos). Se usa el dato como contexto."
+  },
+  {
+   "url": "https://www.vozpopuli.com/espana/politica/elecciones-generales-en-directo-sanchez-en-tve-puigdemont-entra-en-campana-y-feijoo-en-madrid-junto-a-ayuso.html",
+   "motivo": "Cobertura en vivo sin un hecho central."
+  },
+  {
+   "url": "https://www.publico.es/politica/ultima-hora-campana-electoral-29n-directo-6.html",
+   "motivo": "Cobertura en vivo sin un hecho central."
+  },
+  {
+   "url": "https://www.eldiario.es/canariasahora/opinion/rata-patas-mentiras-bocas_132_13685294.html",
+   "motivo": "Columna de opinión de una edición regional, de hace dos días."
+  }
+ ],
+ "correcciones": [],
+ "observaciones": "El lado izquierdo quedó flojo: El País no es accesible para la búsqueda y elDiario.es y Público publicaron sobre todo coberturas en vivo. El lado derecho tiene más volumen porque se sumaron medios accesibles (Vozpópuli, ESdiario, The Objective, Libertad Digital, El Español)."
+}

@@ -1,0 +1,85 @@
+{
+ "fecha": "2026-11-25",
+ "temas": {
+  "es-20261125-1": {
+   "titulo": "El voto por correo, en el centro de la última semana de campaña",
+   "texto": "A cuatro días de las elecciones generales del domingo 29 de noviembre, el Partido Popular (PP) y Vox pusieron en duda las garantías del voto por correo y del voto desde el exterior. Según Vozpópuli, ambos partidos armaron una comisión para seguir, en contacto con los consulados, la custodia de las papeletas que llegan desde afuera; del lado del PP la coordina Ildefonso Castro.\n\nEl líder del PP, Alberto Núñez Feijóo, que presidió Correos, dijo en una entrevista con el youtuber Plex que confía en los trabajadores de la empresa, pero que las investigaciones judiciales a algunos de sus directivos generan desconfianza. Según ESdiario, el lunes había ido más lejos en Antena 3: afirmó que «está confirmado que ha habido un fraude electoral», en referencia a cómo se aplicó la llamada Ley de Nietos, que da la nacionalidad a descendientes de españoles exiliados y suma votantes en el exterior.\n\nLos medios de derecha presentan el tema como una preocupación legítima por la limpieza del proceso y hablan de «sospecha» y de «pucherazo». Público, en cambio, sostiene que Feijóo siembra dudas sin aportar ninguna prueba y lo compara con la estrategia de Donald Trump.\n\nEl plazo para entregar el voto por correo vence el jueves 26 a las 14, según la ampliación que dispuso la Junta Electoral Central."
+  },
+  "es-20261125-2": {
+   "titulo": "Cierre de campaña: acto del PP en Madrid y debate a cuatro el jueves",
+   "texto": "El PP hizo el miércoles en la Caja Mágica de Madrid uno de sus actos centrales de cierre, con la presidenta madrileña Isabel Díaz Ayuso, el alcalde José Luis Martínez-Almeida y la diputada Cayetana Álvarez de Toledo. Feijóo pidió a los suyos no confiarse: «Quedan cuatro días y cuatro días es muchísimo», dijo, según Libertad Digital.\n\nEl jueves 26 se hace el último debate antes de la votación, con los candidatos de los cuatro partidos más grandes: Pedro Sánchez (PSOE), Feijóo (PP), Santiago Abascal (Vox) y Ada Colau (Frente Amplio), según detalla elDiario.es.\n\nSegún fuentes del PP citadas por ESdiario, Feijóo va a repetir en ese debate las preguntas que, a su juicio, Sánchez dejó sin responder en el cara a cara del 19 de noviembre, y no va a buscar el choque con Abascal. Los medios de derecha leen el cierre como una campaña con viento a favor del PP; los de izquierda ponen el foco en la organización del debate y en la disputa por el electorado progresista."
+  }
+ },
+ "items": [
+  {
+   "p": "España",
+   "o": "der",
+   "m": "Vozpópuli",
+   "t": "La sospecha de fraude fuerza a PP y Vox a crear de urgencia una comisión que supervise el voto exterior",
+   "u": "https://www.vozpopuli.com/espana/politica/la-sospecha-de-fraude-fuerza-a-pp-y-vox-a-crear-de-urgencia-una-comision-que-supervise-el-voto-exterior.html",
+   "f": "2026-11-25",
+   "r": "PP y Vox crean una comisión para seguir, junto a los consulados, la custodia del voto desde el exterior hasta el 29N. Vozpópuli lo presenta como una respuesta a la «sospecha de fraude».",
+   "g": "es-20261125-1"
+  },
+  {
+   "p": "España",
+   "o": "izq",
+   "m": "Público",
+   "t": "Feijóo siembra dudas sobre un fraude electoral sin aportar ningún tipo de prueba",
+   "u": "https://publico.es/politica/feijoo-siembra-dudas-sobre-fraude-electoral-aportar-tipo-prueba.html",
+   "f": "2026-11-24",
+   "r": "Público sostiene que el PP instaló la duda sobre un fraude electoral sin pruebas a cinco días de la elección, y lo compara con la estrategia de Trump.",
+   "g": "es-20261125-1"
+  },
+  {
+   "p": "España",
+   "o": "der",
+   "m": "The Objective",
+   "t": "Feijóo advierte a Plex de que la corrupción puede generar dudas sobre el voto por correo",
+   "u": "https://theobjective.com/espana/politica/2026-11-25/feijoo-plex-corrupcion-generar-dudas-voto-correo/",
+   "f": "2026-11-25",
+   "r": "En la entrevista con Plex, Feijóo defendió a los trabajadores de Correos, pero dijo que las investigaciones a directivos de la empresa generan dudas sobre el voto por correo.",
+   "g": "es-20261125-1"
+  },
+  {
+   "p": "España",
+   "o": "der",
+   "m": "ESdiario",
+   "t": "El fantasma del pucherazo sobrevuela un 29N marcado por la desconfianza: Feijóo y Abascal alertan, Sánchez contraataca",
+   "u": "https://www.esdiario.com/nacional/261124/203868/fantasma-pucherazo-sobrevuela-29n-marcado-desconfianza-feijoo-abascal-alertan-sanchez-contraataca.html",
+   "f": "2026-11-24",
+   "r": "Repaso de las alertas de Feijóo y Abascal sobre el proceso electoral, incluida la afirmación de Feijóo en Antena 3 de que hubo fraude con la Ley de Nietos.",
+   "g": "es-20261125-1"
+  },
+  {
+   "p": "España",
+   "o": "der",
+   "m": "Libertad Digital",
+   "t": "Feijóo vuelve a conjurarse con Ayuso y Almeida...y Cayetana: \"¡Esta vez sí! ¡Hay que darlo todo, hasta el último voto!\"",
+   "u": "https://www.libertaddigital.com/madrid/2026-11-25/feijoo-vuelve-a-conjurarse-con-ayuso-y-almeida-y-cayetana-esta-vez-si-hay-que-darlo-todo-hasta-el-ultimo-voto-7497596/",
+   "f": "2026-11-25",
+   "r": "Acto del PP en la Caja Mágica de Madrid con Ayuso, Almeida y Cayetana Álvarez de Toledo. Feijóo pidió no confiarse a cuatro días de la votación.",
+   "g": "es-20261125-2"
+  },
+  {
+   "p": "España",
+   "o": "izq",
+   "m": "elDiario.es",
+   "t": "Todo sobre el debate a cuatro con Sánchez, Feijóo, Abascal y Colau: horario, dónde verlo, bloques y tiempos pactados",
+   "u": "https://eldiario.es/vertele/noticias/debate-cuatro-sanchez-feijoo-abascal-colau-horario-verlo-bloques-tiempos-pactados_1_13690620.html",
+   "f": "2026-11-25",
+   "r": "El jueves 26 debaten Sánchez, Feijóo, Abascal y Colau, el último cruce entre candidatos antes del domingo 29.",
+   "g": "es-20261125-2"
+  },
+  {
+   "p": "España",
+   "o": "der",
+   "m": "ESdiario",
+   "t": "Así buscará Feijóo rematar a Sánchez en el 'derbi de las izquierdas': desde el PP lanzan una advertencia clara y adelantan que hará con Abascal",
+   "u": "https://www.esdiario.com/nacional/261125/203982/feijoo-buscara-rematar-sanchez-derbi-izquierdas-lanza-advertencia-clara-avisa-hara-abascal.html",
+   "f": "2026-11-25",
+   "r": "Según fuentes del PP, Feijóo repetirá en el debate a cuatro las preguntas que Sánchez no respondió en el cara a cara y evitará chocar con Abascal.",
+   "g": "es-20261125-2"
+  }
+ ]
+}
