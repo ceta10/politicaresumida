@@ -99,6 +99,12 @@ dialog.ficha::backdrop{background:rgb(0 0 0/.55)}
 .video p{font:600 15px/1.35 "Source Serif 4",Georgia,serif;margin:10px 0 4px}
 .video .en{font:400 12px "Libre Franklin",sans-serif;color:var(--mut)}
 .video a.yt{font:400 12px "Libre Franklin",sans-serif;color:var(--mut)}
+
+.redac{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.redac h4{font:700 21px/1.25 "Source Serif 4",Georgia,serif;margin:6px 0 10px}
+.redac p{font:400 17px/1.6 "Source Serif 4",Georgia,serif;margin:0 0 12px}
+.fuentes{list-style:none;padding:0;margin:6px 0 0}.fuentes li{margin:0 0 8px;font-size:14px;line-height:1.4}
+.fuentes .lado{font-size:11px}.fuentes a{text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -140,6 +146,7 @@ const L = {der:'Derecha', izq:'Izquierda'};
 const byDate = (a,b) => b.f.localeCompare(a.f);
 DATA.forEach((r,i) => r.i = i);
 const link = r => `role="button" tabindex="0" class="abre" data-i="${r.i}"`;
+const TEMAS = {};
 const CTX = {
  'España': 'España vota el domingo 29 de noviembre de 2026 en elecciones generales, con Pedro Sánchez (PSOE) en el Gobierno y buscando la reelección frente a Alberto Núñez Feijóo (PP), Santiago Abascal (Vox), Ada Colau e Irene Montero, entre otros candidatos. Las encuestas publicadas antes de la veda difieren: el último CIS le da al PSOE casi diez puntos de ventaja sobre el PP y deja a PP y Vox sin mayoría absoluta, mientras que otro sondeo publicado antes del 29N muestra al PP ganando por poco y al bloque de la derecha por delante de la izquierda.',
  'Argentina': 'Javier Milei gobierna desde diciembre de 2023 y en 2027 hay elecciones presidenciales. El Gobierno impulsa en el Congreso la suspensión de las PASO y otras reformas, mientras las encuestas muestran una caída de su imagen. En el peronismo sigue abierta la disputa entre el gobernador bonaerense Axel Kicillof y el sector de Cristina Kirchner y La Cámpora.',
@@ -178,10 +185,17 @@ function ponerVideo(p){
   c.insertAdjacentHTML('beforeend', `<div class="video"><div class="lado">Video</div><div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.t)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p>${esc(v.t)}${v.en ? ' <span class="en">(video en inglés)</span>' : ''}</p><a class="yt" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Ver en YouTube</a></div>`);
 }
 const dlg = document.getElementById('ficha'), dIn = document.getElementById('fichaIn');
+function notaRedaccion(r){
+  const t = r.g && TEMAS[r.g]; if (!t) return '';
+  const fuentes = DATA.filter(d => d.g === r.g);
+  return `<div class="redac"><h5>Nota de la redacción</h5><h4>${esc(t.titulo)}</h4>${(t.texto||'').split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}
+   <h5>Fuentes</h5><ul class="fuentes">${fuentes.map(d => `<li><span class="lado ${d.o}">${L[d.o]}</span> <a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.m)}: ${T(d)}</a></li>`).join('')}</ul></div>`;
+}
 function abrir(r){
   dIn.innerHTML = `<button class="x" aria-label="Cerrar" onclick="ficha.close()">×</button>
    <div class="lado ${r.o}">${esc(r.p)} · ${L[r.o]}</div><h2>${T(r)}</h2>${O(r)}${firma(r)}
    <h5>Resumen</h5>${r.r ? `<p class="res">${esc(r.r)}</p>` : `<p class="ctx">Todavía no cargamos el resumen de esta nota.</p>`}
+   ${notaRedaccion(r)}
    ${CTX[r.p] ? `<h5>Contexto</h5><p class="ctx">${esc(CTX[r.p])}</p>` : ''}
    <div class="bot">${r.l ? `<a class="pri" href="${esc(tr(r.u))}" target="_blank" rel="noopener">Leer completo en castellano</a>` : ''}<a href="${esc(r.u)}" target="_blank" rel="noopener">Ver nota original en ${esc(r.m)}</a></div>
    <p class="pie">Resumen y contexto de elaboración propia; no reemplazan la nota. ${r.l ? 'La versión en castellano es una traducción automática de Google.' : ''}</p>`;
