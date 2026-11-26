@@ -74,16 +74,6 @@
  {
   "pais": "España",
   "o": "der",
-  "m": "The Objective",
-  "t": "Una veintena de exministros de Zapatero firman un manifiesto en apoyo a Sánchez ante el 29-N",
-  "u": "https://theobjective.com/espana/politica/2026-11-24/veintena-exministros-zapatero-manifiesto-sanchez-29-n",
-  "f": "2026-11-24",
-  "extracto": "Unos veinte exministros de los gobiernos de Zapatero firmaron un manifiesto de apoyo a Sánchez.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
-  "o": "der",
   "m": "Libertad Digital",
   "t": "Sánchez se da por ganador y asegura que podrá gobernar sin PNV ni Junts",
   "u": "https://www.libertaddigital.com/espana/politica/2026-11-25/sanchez-se-da-por-ganador-y-asegura-que-podra-gobernar-sin-pnv-ni-junts-7496991/",
@@ -113,16 +103,6 @@
  },
  {
   "pais": "España",
-  "o": "der",
-  "m": "El Español",
-  "t": "Feijóo se sube al bólido de Plex: \"Un 10% decide su voto en los tres últimos días, nada está escrito, quedan muchas vueltas\"",
-  "u": "https://www.elespanol.com/espana/politica/20261125/feijoo-sube-bolido-plex-decide-voto-ultimos-dias-escrito-quedan-muchas-vueltas/1003744472734_0.html",
-  "f": "2026-11-25",
-  "extracto": "Feijóo, entrevistado por Plex, dijo que un 10% decide el voto en los últimos tres días y que nada está escrito.",
-  "tipo": "noticia"
- },
- {
-  "pais": "España",
   "o": "izq",
   "m": "elDiario.es",
   "t": "Feijóo, junto a Ayuso en un acto que no logran llenar en Madrid: “Si realmente eres socialista préstanos el voto para limpiar el PSOE”",
@@ -140,17 +120,6 @@
   "f": "2026-11-25",
   "extracto": "Columna que critica el mensaje del PP sobre prostitución en el 25N.",
   "tipo": "opinion"
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "elDiario.es",
-  "t": "Feijóo anticipa sus condiciones a Vox si tiene que negociar tras el 29N: ministros con experiencia y respeto a las autonomías",
-  "u": "https://www.eldiario.es/politica/feijoo-anticipa-condiciones-vox-si-negociar-29n-ministros-experiencia-respeto-autonomias_1_13679615.html",
-  "f": "2026-11-22",
-  "extracto": "Feijóo adelantó qué le pediría a Vox en una negociación: ministros con experiencia y respeto al Estado autonómico.",
-  "tipo": "noticia",
-  "f_dudosa": true
  },
  {
   "pais": "España",
@@ -187,17 +156,6 @@
  {
   "pais": "España",
   "o": "izq",
-  "m": "Público",
-  "t": "Los históricos del PSOE o el regreso de Yolanda Díaz: las izquierdas buscan atraer a los no convencidos",
-  "u": "https://www.publico.es/politica/historicos-psoe-regreso-yolanda-diaz-izquierdas-buscan-atraer-convencidos.html",
-  "f": "2026-11-24",
-  "extracto": "El PSOE recurre a sus históricos y el Frente Amplio a Yolanda Díaz para captar indecisos.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "izq",
   "m": "infoLibre",
   "t": "Vamos a ganar seguro, pero si no ganamos es porque la izquierda ha hecho trampa",
   "u": "https://www.infolibre.es/medios/ganar-seguro-si-no-ganamos-izquierda-hecho-trampa_1_2241238.html",
@@ -214,17 +172,6 @@
   "u": "https://www.infolibre.es/politica/abascal-estalla-pp-voto-util-no-les-importa-echar-sanchez_1_2240677.html",
   "f": "2026-11-24",
   "extracto": "Abascal criticó la apelación del PP al voto útil y dijo que ya no le importa tanto echar a Sánchez.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "España",
-  "o": "izq",
-  "m": "infoLibre",
-  "t": "Illa advierte a Feijóo de que no puede gobernar España sin entender Cataluña y apela al voto útil",
-  "u": "https://www.infolibre.es/politica/illa-advierte-feijoo-no-gobernar-espana-entender-cataluna-apela-voto-util-sanchez_1_2240644.html",
-  "f": "2026-11-24",
-  "extracto": "Salvador Illa dijo que Feijóo no puede gobernar España sin entender Cataluña y pidió voto útil para Sánchez.",
   "tipo": "noticia",
   "f_dudosa": true
  },
@@ -248,6 +195,59 @@
   "f": "2026-11-25",
   "extracto": "Columna de Gerardo Tecé sobre Podemos e Irene Montero en la campaña.",
   "tipo": "opinion",
+  "f_dudosa": true
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "The Objective",
+  "t": "RTVE y otras 13 cadenas emitirán este jueves el debate electoral a cuatro",
+  "u": "https://theobjective.com/medios/2026-11-25/rtve-13-cadenas-jueves-debate-electoral/",
+  "f": "2026-11-25",
+  "extracto": "RTVE y otras 13 cadenas transmitirán el jueves 26 el debate a cuatro entre los principales candidatos.",
+  "tipo": "servicio"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "ESdiario",
+  "t": "Así buscará Feijóo rematar a Sánchez en el 'derbi de las izquierdas': desde el PP lanzan una advertencia clara y adelantan que hará con Abascal",
+  "u": "https://www.esdiario.com/nacional/261125/203982/feijoo-buscara-rematar-sanchez-derbi-izquierdas-lanza-advertencia-clara-avisa-hara-abascal.html",
+  "f": "2026-11-25",
+  "extracto": "El PP anticipa la estrategia de Feijóo para el debate a cuatro: ir contra Sánchez y definir qué hará frente a Abascal.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "elDiario.es",
+  "t": "Feijóo y Abascal asisten a su primer debate en tándem para llegar juntos a la Moncloa frente a Sánchez y Colau",
+  "u": "https://www.eldiario.es/politica/feijoo-abascal-asisten-primer-debate-tandem-llegar-moncloa-frente-sanchez-colau_1_13693175.html",
+  "f": "2026-11-26",
+  "extracto": "elDiario.es presenta el debate a cuatro como el primero en que Feijóo y Abascal van en tándem frente a Sánchez y Colau.",
+  "tipo": "noticia",
+  "f_dudosa": true
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "elDiario.es",
+  "t": "Sánchez insufla optimismo a la campaña con un baño de masas en Barcelona: “Feijóo y Abascal no llegarán a la Moncloa”",
+  "u": "https://www.eldiario.es/catalunya/sanchez-insufla-optimismo-campana-bano-masas-barcelona-feijoo-abascal-no-llegaran-moncloa_1_13690297.html",
+  "f": "2026-11-24",
+  "extracto": "En un acto multitudinario en Barcelona, Sánchez aseguró que Feijóo y Abascal no llegarán a la Moncloa.",
+  "tipo": "noticia",
+  "f_dudosa": true
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "Público",
+  "t": "Contención, confrontación y reedición del 'cara a cara': las estrategias de PSOE, Frente Amplio y PP ante el debate a cuatro",
+  "u": "https://www.publico.es/politica/contencion-confrontacion-reedicion-cara-cara-estrategias-psoe-frente-amplio-pp-debate-cuatro.html",
+  "f": "2026-11-25",
+  "extracto": "Público repasa con qué estrategia llegan PSOE, Frente Amplio y PP al debate a cuatro.",
+  "tipo": "noticia",
   "f_dudosa": true
  }
 ]

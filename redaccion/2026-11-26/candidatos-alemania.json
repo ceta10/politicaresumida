@@ -42,19 +42,6 @@
   "pais": "Alemania",
   "o": "der",
   "m": "NIUS",
-  "t": "Weidel: „Sie sind ein Lügenkanzler!“",
-  "es": "Weidel: '¡Usted es un canciller mentiroso!'",
-  "l": "de",
-  "u": "https://nius.de/politik/weidel-sie-sind-ein-luegenkanzler-merz-asyl-zahlen-runter-sie-verlieren-ihr-kampf-thema",
-  "f": "2026-11-25",
-  "extracto": "Alice Weidel llamó a Merz 'canciller mentiroso' en el Bundestag en una discusión sobre cifras de asilo.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "NIUS",
   "t": "Nach AfD-Anzeige: Vorwurf „ethnische Säuberung“: Verfahren gegen Merz eingestellt",
   "es": "Tras denuncia de la AfD: acusación de 'limpieza étnica': archivan el procedimiento contra Merz",
   "l": "de",
@@ -139,19 +126,6 @@
   "u": "https://jungefreiheit.de/politik/deutschland/2026/erste-cdu-kreisvorsitzende-bringt-merz-ruecktritt-ins-spiel/",
   "f": "2026-11-24",
   "extracto": "Una presidenta de distrito de la CDU sugirió la renuncia de Merz.",
-  "tipo": "noticia",
-  "f_dudosa": true
- },
- {
-  "pais": "Alemania",
-  "o": "der",
-  "m": "Junge Freiheit",
-  "t": "Merz stürzt auf neuen Tiefstand",
-  "es": "Merz cae a un nuevo mínimo",
-  "l": "de",
-  "u": "https://jungefreiheit.de/deutschland/merz-stuerzt-auf-neuen-tiefstand-82-prozent-unzufrieden-mit-kanzler.html",
-  "f": "2026-11-24",
-  "extracto": "Una encuesta muestra a 82% de insatisfechos con el canciller Merz.",
   "tipo": "noticia",
   "f_dudosa": true
  },
@@ -303,5 +277,31 @@
   "f": "2026-11-26",
   "extracto": "Nota sobre femicidios en Alemania y la inseguridad dentro del hogar.",
   "tipo": "noticia"
+ },
+ {
+  "pais": "Alemania",
+  "o": "der",
+  "m": "NIUS",
+  "t": "NIUS exklusiv: Beschluss über den Bundeshaushalt 2027 verzögert sich",
+  "es": "NIUS exclusivo: se demora la aprobación del presupuesto federal 2027",
+  "l": "de",
+  "u": "https://nius.de/politik/nius-exklusiv-bundeshaushalt-2027-verzoegert",
+  "f": "2026-11-25",
+  "extracto": "Según NIUS, la votación final del presupuesto 2027 se retrasa.",
+  "tipo": "noticia",
+  "f_dudosa": true
+ },
+ {
+  "pais": "Alemania",
+  "o": "der",
+  "m": "Junge Freiheit",
+  "t": "Der Kanzler kapituliert vor der SPD",
+  "es": "El canciller capitula ante el SPD",
+  "l": "de",
+  "u": "https://jungefreiheit.de/meinung/der-kanzler-kapituliert-vor-der-spd.html",
+  "f": "2026-11-25",
+  "extracto": "Columna que acusa a Merz de ceder ante el SPD, su socio de coalición.",
+  "tipo": "opinion",
+  "f_dudosa": true
  }
 ]
