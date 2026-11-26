@@ -249,5 +249,321 @@
   "extracto": "Público repasa con qué estrategia llegan PSOE, Frente Amplio y PP al debate a cuatro.",
   "tipo": "noticia",
   "f_dudosa": true
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "Vozpópuli",
+  "t": "Elecciones generales, en directo: Sánchez, Feijóo, Abascal y Colau se miden esta noche en el debate a cuatro antes del 29N",
+  "u": "https://www.vozpopuli.com/espana/politica/elecciones-generales-en-directo-sanchez-feijoo-abascal-y-colau-se-miden-esta-noche-en-el-debate-a-cuatro-antes-del-29n.html",
+  "f": "2026-11-26",
+  "extracto": "Cobertura minuto a minuto de la jornada del jueves, con el debate a cuatro entre Sánchez, Feijóo, Abascal y Colau como eje, a tres días de las generales.",
+  "tipo": "en_vivo"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "Vozpópuli",
+  "t": "Feijóo tratará de afianzar el voto útil entre socialistas desencantados y esquivará los choques con Vox",
+  "u": "https://www.vozpopuli.com/espana/politica/feijoo-tratara-de-afianzar-el-voto-util-entre-socialistas-desencantados-y-esquivara-los-choques-con-vox.html",
+  "f": "2026-11-26",
+  "f_dudosa": true,
+  "extracto": "Según Vozpópuli, Feijóo buscará en el debate captar a votantes socialistas desencantados y evitará enfrentarse con Vox.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "Vozpópuli",
+  "t": "La campaña encara su recta final: Sánchez apela a una remontada gracias a los jóvenes y las mujeres",
+  "u": "https://www.vozpopuli.com/espana/politica/la-campana-encara-su-recta-final-sanchez-apela-a-una-remontada-gracias-a-los-jovenes-y-las-mujeres.html",
+  "f": "2026-11-25",
+  "f_dudosa": true,
+  "extracto": "En la última etapa de campaña, Sánchez confía en una remontada apoyada en el voto joven y femenino.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "ESdiario",
+  "t": "José Pablo López ‘trampea’ el debate a 4 en TVE como ‘último servicio’ a Pedro Sánchez",
+  "u": "https://esdiario.com/chismografo/medios/261125/203888/jose-pablo-lopez-trampea-debate-tve-ultimo-servicio-sanchez.html",
+  "f": "2026-11-25",
+  "extracto": "ESdiario acusa al presidente de RTVE, José Pablo López, de manipular la organización del debate a cuatro en favor de Sánchez.",
+  "tipo": "opinion"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "ESdiario",
+  "t": "El fantasma del pucherazo sobrevuela un 29N marcado por la desconfianza: Feijóo y Abascal alertan, Sánchez contraataca",
+  "u": "https://www.esdiario.com/nacional/261124/203868/fantasma-pucherazo-sobrevuela-29n-marcado-desconfianza-feijoo-abascal-alertan-sanchez-contraataca.html",
+  "f": "2026-11-24",
+  "extracto": "Feijóo y Abascal advierten sobre posibles irregularidades en el voto del 29N y Sánchez responde a esas acusaciones.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "The Objective",
+  "t": "Vox alerta al PP sobre «la trampa» del voto útil: «Puede confundir y hacer perder 16 escaños»",
+  "u": "https://theobjective.com/espana/politica/2026-11-26/vox-pp-trampa-voto-util/",
+  "f": "2026-11-26",
+  "extracto": "Vox advierte al PP de que la apelación al voto útil puede confundir al electorado de derecha y costarle 16 escaños al bloque.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "The Objective",
+  "t": "Feijóo afronta el debate con «tranquilidad» y dispuesto a ganar «el derbi de las izquierdas»",
+  "u": "https://theobjective.com/espana/politica/2026-11-25/feijoo-debate-derbi-izquierdas/",
+  "f": "2026-11-25",
+  "extracto": "Feijóo dice llegar tranquilo al debate a cuatro y plantea la pelea entre Sánchez y Colau como un 'derbi de las izquierdas'.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "The Objective",
+  "t": "Sánchez repetirá la estrategia del cara a cara con Feijóo en el último debate electoral",
+  "u": "https://theobjective.com/espana/politica/2026-11-24/sanchez-estrategia-feijoo-debate/",
+  "f": "2026-11-24",
+  "extracto": "Según The Objective, Sánchez repetirá en el debate a cuatro el planteamiento que usó en el cara a cara con Feijóo.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "The Objective",
+  "t": "El último debate, por Santi González",
+  "u": "https://theobjective.com/elsubjetivo/opinion/2026-11-26/ultimo-debate-articulo-santi-gonzalez/",
+  "f": "2026-11-26",
+  "extracto": "Columna de Santi González sobre el último debate de la campaña.",
+  "tipo": "opinion"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "Libertad Digital",
+  "t": "Así será el debate entre Sánchez, Feijóo, Abascal y Colau: horarios, turnos y bloques temáticos",
+  "u": "https://www.libertaddigital.com/espana/2026-11-26/asi-sera-el-debate-entre-sanchez-feijoo-abascal-y-colau-horarios-turnos-y-bloques-tematicos-7497365/",
+  "f": "2026-11-26",
+  "extracto": "Guía con horarios, turnos y bloques temáticos del debate a cuatro del jueves.",
+  "tipo": "servicio"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "Libertad Digital",
+  "t": "El sondeo 'australiano' pronostica entre 187 y 195 escaños a la derecha con una participación del 84%",
+  "u": "https://www.libertaddigital.com/espana/2026-11-25/el-sondeo-australiano-pronostica-entre-187-y-195-escanos-a-la-derecha-con-una-participacion-del-84-por-ciento-7497047/",
+  "f": "2026-11-25",
+  "extracto": "Un sondeo publicado desde el exterior durante la veda da a PP y Vox entre 187 y 195 escaños, con una participación del 84%.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "Libertad Digital",
+  "t": "Vox despliega apoderados en consulados de todo el mundo para evitar \"trampas\" de Sánchez con el voto de la Ley de Nietos",
+  "u": "https://www.libertaddigital.com/espana/2026-11-25/vox-despliega-apoderados-en-consulados-de-todo-el-mundo-para-evitar-trampas-de-sanchez-con-el-voto-de-la-ley-de-nietos-7497315/",
+  "f": "2026-11-25",
+  "extracto": "Vox envía apoderados a consulados del exterior para vigilar el voto de los nuevos españoles de la Ley de Nietos.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "Libertad Digital",
+  "t": "El PSOE mete miedo a los 'nietos' para que voten a Sánchez y acusa a PP y Vox de impedir su \"derecho al voto\"",
+  "u": "https://www.libertaddigital.com/espana/2026-11-25/el-psoe-mete-miedo-a-los-nietos-para-que-voten-a-sanchez-y-acusa-a-pp-y-vox-de-impedir-su-derecho-al-voto-7497209/",
+  "f": "2026-11-25",
+  "extracto": "El PSOE acusa a PP y Vox de querer impedir el voto de los beneficiarios de la Ley de Nietos; LD lo presenta como una campaña de miedo.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "El Español",
+  "t": "Feijóo se sube al bólido de Plex: \"Un 10% decide su voto en los tres últimos días, nada está escrito, quedan muchas vueltas\"",
+  "u": "https://elespanol.com/espana/politica/20261125/feijoo-sube-bolido-plex-decide-voto-ultimos-dias-escrito-quedan-muchas-vueltas/1003744472734_0.html",
+  "f": "2026-11-25",
+  "extracto": "En una entrevista con el youtuber Plex, Feijóo dijo que un 10% decide el voto en los tres últimos días y que nada está definido.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "El Español",
+  "t": "PP y PSOE se llevan votos de Vox y Frente Amplio y la distancia entre bloques se mantiene, según un sondeo australiano",
+  "u": "https://elespanol.com/espana/politica/20261125/pp-psoe-llevan-votos-vox-frente-amplio-distancia-bloques-mantiene-sondeo-australiano/1003744472032_0.html",
+  "f": "2026-11-25",
+  "extracto": "Un sondeo publicado desde Australia muestra a PP y PSOE absorbiendo votos de Vox y del Frente Amplio sin cambios en la distancia entre bloques.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "der",
+  "m": "El Español",
+  "t": "Elecciones generales 29-N, en directo",
+  "u": "https://www.elespanol.com/espana/20261126/elecciones-generales-directo-resultados-encuestas-pedro-sanchez-ultima-hora-pp-psoe-vox-frente-amplio-sondeos-espana-2026-partidos-voto-correo-29n/1003744472643_10.html",
+  "f": "2026-11-26",
+  "extracto": "Directo de la jornada del 26 de noviembre, con el debate a cuatro y la recta final de campaña.",
+  "tipo": "en_vivo"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "elDiario.es",
+  "t": "Última hora sobre las elecciones generales y la actualidad política, en directo",
+  "u": "https://www.eldiario.es/politica/ultima-hora-elecciones-generales-actualidad-politica-directo_6_13694386.html",
+  "f": "2026-11-26",
+  "f_dudosa": true,
+  "extracto": "Directo de elDiario.es con la última hora de campaña en el día del debate a cuatro.",
+  "tipo": "en_vivo"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "elDiario.es",
+  "t": "Sánchez pide desde Huesca una victoria “inapelable” frente a PP y Vox: “Si ganamos por mucho no tendrán excusas”",
+  "u": "https://www.eldiario.es/aragon/politica/sanchez-pide-huesca-victoria-inapelable-frente-pp-vox-si-ganamos-no-tendran-excusas_1_13690408.html",
+  "f": "2026-11-24",
+  "f_dudosa": true,
+  "extracto": "En un acto en Huesca, Sánchez pidió una victoria amplia para que PP y Vox no tengan excusas para cuestionar el resultado.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "elDiario.es",
+  "t": "Todo sobre el debate a cuatro con Sánchez, Feijóo, Abascal y Colau: horario, dónde verlo, bloques y tiempos pactados",
+  "u": "https://www.eldiario.es/vertele/noticias/debate-cuatro-sanchez-feijoo-abascal-colau-horario-verlo-bloques-tiempos-pactados_1_13690620.html",
+  "f": "2026-11-25",
+  "f_dudosa": true,
+  "extracto": "Guía práctica del debate a cuatro: horario, canales, bloques y tiempos acordados.",
+  "tipo": "servicio"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "Público",
+  "t": "Vox alimenta en el Congreso la teoría conspiranoica del pucherazo electoral ante el silencio de Feijóo",
+  "u": "https://www.publico.es/politica/partidos/vox-alimenta-congreso-teoria-conspiranoica-pucherazo-electoral-silencio-feijoo.html",
+  "f": "2026-11-25",
+  "f_dudosa": true,
+  "extracto": "Público señala que Vox difundió en el Congreso la teoría de un fraude electoral sin que Feijóo se desmarcara.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "Público",
+  "t": "Feijóo compra las tesis de Abascal (y de Trump): qué gana y qué pierde con sus acusaciones de pucherazo",
+  "u": "https://www.publico.es/politica/partidos/feijoo-compra-tesis-abascal-trump-gana-pierde-acusaciones-pucherazo.html",
+  "f": "2026-11-25",
+  "f_dudosa": true,
+  "extracto": "Análisis sobre lo que Feijóo gana y pierde al sumarse a las acusaciones de fraude electoral de Vox, comparadas con las de Trump.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "Público",
+  "t": "Los datos que desmontan las acusaciones de Feijóo sobre la \"ingeniería electoral\" de Sánchez",
+  "u": "https://www.publico.es/politica/partidos/datos-desmontan-acusaciones-feijoo-sobre-ingenieria-electoral-sanchez.html",
+  "f": "2026-11-25",
+  "f_dudosa": true,
+  "extracto": "Público contrasta con datos la acusación de Feijóo de que Sánchez hace 'ingeniería electoral'.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "Público",
+  "t": "Ayuso y Rueda alimentan la teoría de Feijóo sobre la manipulación electoral en las dos autonomías con más voto extranjero",
+  "u": "https://www.publico.es/politica/partidos/ayuso-rueda-alimentan-teoria-feijoo-sobre-manipulacion-electoral-dos-autonomias-voto-extranjero.html",
+  "f": "2026-11-25",
+  "f_dudosa": true,
+  "extracto": "Ayuso (Madrid) y Rueda (Galicia), que gobiernan las dos comunidades con más voto desde el exterior, respaldan la sospecha de manipulación planteada por Feijóo.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "Público",
+  "t": "Sánchez da la vuelta al lema de Aznar para llamar a la participación: \"Quien pueda votar, que vote\"",
+  "u": "https://www.publico.es/politica/partidos/sanchez-da-vuelta-lema-aznar-llamar-participacion-pueda-votar-vote.html",
+  "f": "2026-11-25",
+  "f_dudosa": true,
+  "extracto": "Sánchez reformula una frase de Aznar para pedir participación masiva el 29N.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "infoLibre",
+  "t": "La derecha agita el fantasma del fraude electoral ante el temor a que Sánchez resista el 29N",
+  "u": "https://www.infolibre.es/politica/derecha-agita-fantasma-fraude-electoral-temor-sanchez-resista-29n_1_2241244.html",
+  "f": "2026-11-26",
+  "f_dudosa": true,
+  "extracto": "infoLibre sostiene que PP y Vox instalan la sospecha de fraude por temor a que Sánchez resista en las urnas.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "infoLibre",
+  "t": "De RTVE a la amnistía: todo lo que la derecha querría cambiar y lo que la ley no le permite deshacer",
+  "u": "https://infolibre.es/politica/rtve-amnistia-derecha-querria-cambiar-ley-no-le-permite-deshacer_1_2241191.html",
+  "f": "2026-11-25",
+  "f_dudosa": true,
+  "extracto": "Repaso de las medidas que PP y Vox querrían revertir, de RTVE a la amnistía, y de los límites legales para hacerlo.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "infoLibre",
+  "t": "El último CIS antes de las elecciones sitúa al PSOE casi diez puntos por encima del PP",
+  "u": "https://www.infolibre.es/politica/ultimo-cis-elecciones-situa-psoe-diez-puntos-pp_1_2240640.html",
+  "f": "2026-11-24",
+  "f_dudosa": true,
+  "extracto": "El último barómetro del CIS antes del 29N da al PSOE casi diez puntos de ventaja sobre el PP.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "infoLibre",
+  "t": "Pedro Sánchez: \"Estamos tocando una mayoría progresista con los dedos, por eso apelo a una movilización inteligente\"",
+  "u": "https://www.infolibre.es/politica/pedro-sanchez-tocando-dedos-mayoria-progresista-apelo-movilizacion-inteligente_128_2240645.html",
+  "f": "2026-11-24",
+  "f_dudosa": true,
+  "extracto": "Entrevista a Sánchez, que dice ver cerca una mayoría progresista y pide una 'movilización inteligente'.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "infoLibre",
+  "t": "Del 23J al 29N: las encuestas vuelven a dar la mayoría a las derechas, pero con un PP debilitado",
+  "u": "https://www.infolibre.es/politica/23j-29n-encuestas-vuelven-dar-mayoria-derechas-pp-debilitado_1_2240665.html",
+  "f": "2026-11-24",
+  "f_dudosa": true,
+  "extracto": "Comparación de encuestas: como en 2023, dan mayoría a PP y Vox, pero con un PP más débil.",
+  "tipo": "noticia"
+ },
+ {
+  "pais": "España",
+  "o": "izq",
+  "m": "infoLibre",
+  "t": "Illa advierte a Feijóo de que no puede gobernar España sin entender Cataluña y apela al voto útil",
+  "u": "https://www.infolibre.es/politica/illa-advierte-feijoo-no-gobernar-espana-entender-cataluna-apela-voto-util-sanchez_1_2240644.html",
+  "f": "2026-11-24",
+  "f_dudosa": true,
+  "extracto": "Salvador Illa advierte a Feijóo de que no se puede gobernar España sin comprender Cataluña y pide el voto útil para Sánchez.",
+  "tipo": "noticia"
  }
 ]
