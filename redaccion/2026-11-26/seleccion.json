@@ -4,388 +4,235 @@
   {
    "id": "es-20261126-1",
    "pais": "España",
-   "tema": "El acto de Feijóo con Ayuso y Álvarez de Toledo en la Caja Mágica: ¿lleno o a medio llenar?",
-   "por_que": "Mismo acto, dos relatos opuestos: la derecha habla de 10.000 personas y de un Feijóo lanzado; la izquierda, de un acto que no se llenó y de un pedido de voto prestado a socialistas. A tres días del 29-N, la pelea es por la sensación de remontada.",
+   "tema": "El Supremo deja firme que unos 163.000 nacionalizados por la 'ley de nietos' no votarán el 29N",
+   "por_que": "Decisión judicial definitiva sobre el censo a tres días de las elecciones: derrota del Gobierno y combustible para el relato de PP y Vox sobre el voto exterior.",
+   "enfoque": "Explicar quiénes quedan afuera (incluidos ~11.000 residentes en España), los 901 que sí votan, qué pasa con esas papeletas en las mesas, el origen del caso (Iustitia Europa y Vox) y el voto particular.",
    "aprobadas": [
-    "https://www.esdiario.com/nacional/261125/203984/feijoo-moviliza-10-000-personas-madrid-sentencia-kim-jong-sanchez-ayuso-cayetana-alvarez-toledo-vez.html",
-    "https://www.eldiario.es/politica/feijoo-ayuso-acto-no-logran-llenar-madrid-si-realmente-socialista-prestanos-voto-limpiar-psoe_1_13694058.html"
+    "https://www.vozpopuli.com/tribunales/el-supremo-tumba-el-ultimo-intento-del-gobierno-para-permitir-el-voto-a-los-nacionalizados-por-la-ley-de-nietos.html",
+    "https://www.eldiario.es/politica/supremo-confirma-tres-dias-elecciones-163-000-nacionalizados-ley-nietos-no-podran-votar_1_13696267.html"
+   ],
+   "material": [
+    "https://www.vozpopuli.com/tribunales/el-supremo-tumba-el-ultimo-intento-del-gobierno-para-permitir-el-voto-a-los-nacionalizados-por-la-ley-de-nietos.html",
+    "https://www.eldiario.es/politica/supremo-confirma-tres-dias-elecciones-163-000-nacionalizados-ley-nietos-no-podran-votar_1_13696267.html",
+    "https://www.estrelladigital.es/espana/tribunales/supremo-rechaza-recurso-abogacia-ley-nietos-nacionalizados-espana-sin-voto-29n/20261126164512453949.html"
    ]
   },
   {
    "id": "es-20261126-2",
    "pais": "España",
-   "tema": "Sánchez en la entrevista con el youtuber Plex: Lamborghinis, fugas a Andorra, impuestos y vivienda",
-   "por_que": "El presidente eligió un formato de streaming para llegar a votantes jóvenes. La derecha lo lee como un repliegue de sus críticas a los youtubers; la izquierda destaca el mensaje de que quien triunfa en España pague impuestos acá.",
+   "tema": "Puigdemont anuncia que vuelve a Cataluña el 12 de diciembre tras la amnistía, 'sin pedir perdón'",
+   "por_que": "La vuelta del líder de Junts, anunciada en plena campaña y sin descartar un referéndum, reabre la amnistía y pesa en las alianzas para formar Gobierno.",
+   "enfoque": "Fechas (12 y 17 de diciembre), qué habilitó el Supremo con la amnistía y qué significa para la aritmética poselectoral.",
    "aprobadas": [
-    "https://theobjective.com/espana/politica/2026-11-25/sanchez-plex-palabras-lamborghini-critica-fugas-andorra/",
-    "https://www.publico.es/politica/sanchez-sobre-youtubers-triunfo-exito-logran-espana-bueno-quedarse-aqui-pagar-impuestos.html"
+    "https://www.vozpopuli.com/espana/cataluna/puigdemont-anuncia-su-regreso-a-barcelona-el-12-de-diciembre-con-el-mensaje-de-que-espana-ha-fracasado.html",
+    "https://eldiario.es/catalunya/puigdemont-anuncia-volvera-12-diciembre-catalunya-pedir-perdon-renunciar_1_13691159.html"
+   ],
+   "material": [
+    "https://www.vozpopuli.com/espana/cataluna/puigdemont-anuncia-su-regreso-a-barcelona-el-12-de-diciembre-con-el-mensaje-de-que-espana-ha-fracasado.html",
+    "https://eldiario.es/catalunya/puigdemont-anuncia-volvera-12-diciembre-catalunya-pedir-perdon-renunciar_1_13691159.html",
+    "https://es.euronews.com/2026/11/25/puigdemont-regresara-espana-12-diciembre-sin-pedir-perdon-ni-permiso"
    ]
   },
   {
    "id": "es-20261126-3",
    "pais": "España",
-   "tema": "Sospecha de fraude en la recta final: las urnas de cartón y el relato de la trampa",
-   "por_que": "Sigue el tema de ayer con hechos nuevos: Libertad Digital recoge alertas judiciales por las urnas de cartón y acusa a Sánchez de preparar una impugnación; infoLibre sostiene que la derecha agita el fraude por miedo a que Sánchez resista. Dos encuadres especulares sobre la legitimidad del 29-N.",
+   "tema": "Pablo Hernández de Cos, elegido presidente del BCE; Sánchez no fue a la cumbre y delegó su voto en Macron",
+   "por_que": "Primer español al frente del BCE: decisión con peso económico europeo que Sánchez capitaliza en campaña, mientras la derecha le reprocha faltar a la cumbre del presupuesto.",
+   "enfoque": "Contar la elección y el perfil, y las dos lecturas políticas: logro de Sánchez vs. ausencia en la cumbre.",
    "aprobadas": [
-    "https://libertaddigital.com/espana/2026-11-25/alerta-judicial-con-las-urnas-de-carton-sanchez-esta-generando-el-caos-para-impugnar-las-elecciones-si-pierde-7496650",
-    "https://www.infolibre.es/politica/derecha-agita-fantasma-fraude-electoral-temor-sanchez-resista-29n_1_2241244.html"
+    "https://theobjective.com/espana/politica/2026-11-26/sanchez-destaca-liderazgo-espana-europa-eleccion-hernandez-de-cos/",
+    "https://www.eldiario.es/economia/lideres-europeos-eligen-espanol-pablo-hernandez-cos-presidente-bce_1_13694914.html"
+   ],
+   "material": [
+    "https://www.infobae.com/espana/agencias/2026/11/25/clavijo-pide-una-reunion-urgente-con-von-der-leyen-por-crisis-migratoria-sin-precedentes/",
+    "https://www.infobae.com/america/agencias/2026/11/26/canarias-registro-hasta-el-lunes-mas-de-12000-llegadas-de-migrantes-en-noviembre-y-suma-3200-en-lo-que-va-de-semana/",
+    "https://www.diariosigloxxi.com/texto-ep/mostrar/20261126080628/rego-viaja-hoy-hierro-abordar-situacion-menores-migrantes-ultimas-llegadas-irregulares",
+    "https://www.elnacional.com/2026/11/unos-2-000-migrantes-arriban-en-un-solo-dia-a-la-isla-espanola-de-el-hierro-y-fuerzan-la-declaracion-de-emergencia/"
    ]
   },
   {
    "id": "es-20261126-4",
    "pais": "España",
-   "tema": "Debate a cuatro de esta noche: ¿Feijóo y Abascal en tándem o peleando por el voto útil?",
-   "por_que": "Es el último gran cara a cara antes del 29-N. La derecha muestra la grieta interna del bloque (Vox le advierte al PP que el voto útil puede costar 16 escaños); la izquierda presenta a Feijóo y Abascal como una dupla que va junta a la Moncloa. Mismo dúo, lectura opuesta.",
+   "tema": "El Congreso convalida en campaña otros cinco decretos: 4,5% a funcionarios y SMI exento de IRPF",
+   "por_que": "Sánchez deja atadas medidas de alto coste antes de pasar a funciones; condiciona al próximo Gobierno y el PP lo llama uso 'predemocrático' de los decretos.",
+   "enfoque": "Qué decretos se convalidaron, a cuántos afectan, cómo votó cada grupo (Vox ausente) y la crítica del PP.",
    "aprobadas": [
-    "https://theobjective.com/espana/politica/2026-11-26/vox-pp-trampa-voto-util/",
-    "https://www.eldiario.es/politica/feijoo-abascal-asisten-primer-debate-tandem-llegar-moncloa-frente-sanchez-colau_1_13693175.html"
+    "https://theobjective.com/espana/politica/2026-11-25/pp-predemocratico-sanchez-decreto-campana/",
+    "https://www.moncloa.com/2026/11/26/decretos-diputacion-permanente-funcionarios-3475249"
+   ],
+   "material": [
+    "https://www.eldiario.es/economia/lideres-europeos-eligen-espanol-pablo-hernandez-cos-presidente-bce_1_13694914.html",
+    "https://theobjective.com/espana/politica/2026-11-26/sanchez-destaca-liderazgo-espana-europa-eleccion-hernandez-de-cos/",
+    "https://www.infobae.com/espana/agencias/2026/11/26/feijoo-felicita-a-hernandez-de-cos-y-sanchez-reivindica-el-liderazgo-de-espana/",
+    "https://www.eldebate.com/espana/20261125/sanchez-no-acudira-cumbre-europea-negociar-presupuesto-delega-representacion-macron_484921.html"
+   ]
+  },
+  {
+   "id": "es-20261126-5",
+   "pais": "España",
+   "tema": "Canarias: más de 3.200 llegadas de migrantes en lo que va de semana y Clavijo pide reunión urgente a Von der Leyen",
+   "por_que": "La inmigración es eje de campaña y el récord de llegadas en la recta final presiona al Gobierno.",
+   "enfoque": "Ojo: la emergencia en El Hierro se declaró a principios de noviembre; el hecho nuevo son las cifras de la semana, el pedido a Bruselas y el viaje de Sira Rego por los menores.",
+   "aprobadas": [
+    "https://www.infobae.com/espana/agencias/2026/11/25/clavijo-pide-una-reunion-urgente-con-von-der-leyen-por-crisis-migratoria-sin-precedentes/",
+    "https://www.infobae.com/america/agencias/2026/11/26/canarias-registro-hasta-el-lunes-mas-de-12000-llegadas-de-migrantes-en-noviembre-y-suma-3200-en-lo-que-va-de-semana/"
+   ],
+   "material": [
+    "https://www.infobae.com/america/agencias/2026/11/26/el-congreso-convalida-otros-cinco-decretos-sociales-aprobados-por-el-gobierno-con-la-ausencia-de-vox/",
+    "https://www.moncloa.com/2026/11/26/decretos-diputacion-permanente-funcionarios-3475249",
+    "https://theobjective.com/espana/politica/2026-11-25/pp-predemocratico-sanchez-decreto-campana/"
    ]
   },
   {
    "id": "de-20261126-1",
    "pais": "Alemania",
-   "tema": "Debate general del presupuesto 2027 en el Bundestag: choque Merz-Weidel y demora en la votación",
-   "por_que": "Es el gran debate político del año sobre el mayor presupuesto de la historia de la coalición CDU/CSU-SPD. La derecha pone el foco en el cruce Merz-Weidel y en que se atrasa la aprobación; la taz destaca la advertencia sobre Rusia. Sirve para comparar si el eje es la AfD o la seguridad europea.",
+   "tema": "Cumbre de la UE sin acuerdo: Merz rechaza el presupuesto 2028-2034 y amenaza con bloquearlo si Hungría no cofinancia a Ucrania",
+   "por_que": "Alemania lidera a los contribuyentes netos y ata el presupuesto europeo a Ucrania; de esa pulseada depende la financiación de Kiev desde 2027.",
+   "enfoque": "Cifra propuesta por Costa, la posición del grupo de 'los siete' que acompaña a Merz y el condicionamiento a Hungría.",
    "aprobadas": [
-    "https://jungefreiheit.de/politik/deutschland/2026/merz-und-weidel-liefern-sich-heftigen-schlagabtausch/",
-    "https://nius.de/politik/nius-exklusiv-bundeshaushalt-2027-verzoegert",
-    "https://taz.de/Generaldebatte-zum-Haushalt/!6233274/"
+    "https://www.berliner-zeitung.de/article/eu-haushalt-merz-droht-mit-blockade-wenn-ungarn-bei-der-ukraine-hilfe-nicht-mitzahlt-10637564",
+    "https://www.tagesspiegel.de/internationales/eu-sondergipfel-zum-haushalt-merz-steht-fest-an-der-spitze-der-sparsamen-16328766.html"
+   ],
+   "material": [
+    "https://www.ariva.de/news/eu-haushalt-merz-dringt-auf-weitere-kuerzung-12221278",
+    "https://www.handelsblatt.com/politik/international/sondertreffen-in-bruessel-geld-gipfel-vernuenftige-sieben-um-merz-bremsen-die-eu/100272852.html",
+    "https://www.berliner-zeitung.de/article/eu-haushalt-merz-droht-mit-blockade-wenn-ungarn-bei-der-ukraine-hilfe-nicht-mitzahlt-10637564",
+    "https://www.tagesspiegel.de/internationales/eu-sondergipfel-zum-haushalt-merz-steht-fest-an-der-spitze-der-sparsamen-16328766.html",
+    "https://www.zdfheute.de/politik/eu-sondergipfel-finanzen-budget-haushalt-100.html"
    ]
   },
   {
    "id": "de-20261126-2",
    "pais": "Alemania",
-   "tema": "La CDU frente a la AfD: encuesta con la AfD diez puntos adelante y Merz advirtiendo sobre una salida de Merkel",
-   "por_que": "El debate sobre el cortafuegos con la AfD tensiona a la CDU mientras la Unión cae en las encuestas y crece la insatisfacción con el gobierno de Merz. Solo lo trajo la derecha: la izquierda no tiene nota del día sobre esto.",
+   "tema": "La AfD formaliza la candidatura de Siegmund a ministro-presidente de Sajonia-Anhalt para el 8 de diciembre",
+   "por_que": "Puede ser el primer jefe de gobierno regional de la AfD; la conducta de CDU y BSW en la votación pone a prueba el cortafuegos.",
+   "enfoque": "Aritmética (39 de 83, faltan tres votos), qué harán CDU (retirarse) y BSW (abstenerse) y el plan de Chrupalla de usar el Land contra el presupuesto federal 2027. Usar el congreso del BSW (de-20261126-7) como contexto.",
    "aprobadas": [
-    "https://nius.de/politik/neue-insa-umfrage-rekord-unzufriedenheit",
-    "https://nius.de/politik/afd-kooperation-merz-cdu-austritt-angela-merkel"
+    "https://www.volksstimme.de/panorama/afd-bringt-ministerprasidentenwahl-offiziell-auf-den-weg-4362687",
+    "https://www.berliner-zeitung.de/article/tino-chrupalla-bundeshaushalt-2027-sachsen-anhalt-10635274"
+   ],
+   "material": [
+    "https://www.volksstimme.de/panorama/afd-bringt-ministerprasidentenwahl-offiziell-auf-den-weg-4362687",
+    "https://www.leinetal24.de/welt/siegmund-wahl-in-sachsen-anhalt-afd-reicht-antrag-ein-zr-94608551.html",
+    "https://www.berliner-zeitung.de/article/tino-chrupalla-bundeshaushalt-2027-sachsen-anhalt-10635274",
+    "https://dresden.t-online.de/region/dresden/id_101547242/bsw-parteitag-in-dresden-protest-vor-der-messe.html"
    ]
-  }
- ],
- "aprobadas_sueltas": [
-  {
-   "url": "https://www.jungewelt.de/artikel/534013.industriekonferenz-2026-schnorren-bei-reiche.html",
-   "motivo": "Izquierda, Alemania: política económica e industrial; empresarios piden ayudas a la ministra Reiche. Mirada crítica de junge Welt."
   },
   {
-   "url": "https://www.jungewelt.de/artikel/534004.au%C3%9Fenpolitische-strategie-konferenz-die-front-ist-der-b%C3%BCrger.html",
-   "motivo": "Izquierda, Alemania: política exterior y de seguridad; crónica crítica de la conferencia de estrategia."
+   "id": "de-20261126-3",
+   "pais": "Alemania",
+   "tema": "EE.UU. anuncia aranceles 'por sobrecapacidad' del 15% a la UE, con la industria alemana en la mira",
+   "por_que": "Golpea el modelo exportador alemán en plena crisis industrial y obliga a Berlín y Bruselas a responder antes de enero de 2027.",
+   "enfoque": "Sectores alcanzados, amenaza del 20%, el informe del USTR contra la política industrial alemana. El dato del ifo y McKinsey (de-20261126-10) sirve de contexto.",
+   "aprobadas": [
+    "https://www.handelsblatt.com/politik/deutschland/zollkonflikt-usa-schlagen-neuen-15-prozent-zoll-fuer-eu-importe-vor/100272754.html",
+    "https://www.wiwo.de/politik/ausland/neue-us-zoelle-wie-washington-deutschlands-exportmodell-angreift/100272926.html"
+   ],
+   "material": [
+    "https://www.handelsblatt.com/politik/deutschland/zollkonflikt-usa-schlagen-neuen-15-prozent-zoll-fuer-eu-importe-vor/100272754.html",
+    "https://www.wiwo.de/politik/ausland/neue-us-zoelle-wie-washington-deutschlands-exportmodell-angreift/100272926.html",
+    "https://www.zdfheute.de/politik/ausland/usa-trump-zoelle-eu-china-100.html",
+    "https://www.ifo.de/pressemitteilung/2026-11-26/unternehmen-planen-mit-weniger-personal-november-2026",
+    "https://de.euronews.com/2026/11/25/mckinsey-studie-in-europas-industrie-sind-37-millionen-jobs-in-gefahr"
+   ]
   },
   {
-   "url": "https://www.jungewelt.de/artikel/534061.beseitigung-von-gewalt-gegen-frauen-es-braucht-mehr-als-lippenbekenntnisse.html",
-   "motivo": "Izquierda, Alemania: 25N con reclamo político al gobierno. Se prefiere a la nota de femicidios del mismo medio."
+   "id": "de-20261126-4",
+   "pais": "Alemania",
+   "tema": "Pensiones: la CDU joven ofrece una 'Respekt-Rente' y el SPD la rechaza; sigue abierta la pelea de la coalición",
+   "por_que": "La reforma previsional es el gran conflicto de la coalición CDU/CSU–SPD y Merz quiere arrancar el trámite antes de Navidad.",
+   "enfoque": "Explicar la jubilación anticipada tras 45 años de aportes y qué cambiaría la propuesta (tope del 70% del salario medio).",
+   "aprobadas": [
+    "https://nius.de/politik/union-spd-rente-mit-63",
+    "https://www.handelsblatt.com/politik/deutschland/reformplaene-koalitionsstreit-ueber-fruehrente-welche-loesung-ist-denkbar/100272840.html"
+   ],
+   "material": [
+    "https://www.handelsblatt.com/politik/deutschland/zollkonflikt-usa-schlagen-neuen-15-prozent-zoll-fuer-eu-importe-vor/100272754.html",
+    "https://www.wiwo.de/politik/ausland/neue-us-zoelle-wie-washington-deutschlands-exportmodell-angreift/100272926.html",
+    "https://www.zdfheute.de/politik/ausland/usa-trump-zoelle-eu-china-100.html"
+   ]
+  },
+  {
+   "id": "de-20261126-5",
+   "pais": "Alemania",
+   "tema": "El Bundestag aprueba el presupuesto de Interior 2027 y la Unión cifra en 5 millones el centro de retorno en Ruanda",
+   "por_que": "Concreta el endurecimiento migratorio de Dobrindt (externalización a Ruanda, rechazos en frontera) con rechazo de Verdes y Linke y dudas del SPD.",
+   "aprobadas": [
+    "https://nius.de/politik/return-hubs-union-nennt-erstmals-kosten-fuer-ruanda-plaene",
+    "https://www.ariva.de/news/union-verteidigt-ruanda-plaene-und-nennt-erstmals-zahlen-12221281"
+   ],
+   "material": [
+    "https://www.ariva.de/news/union-verteidigt-ruanda-plaene-und-nennt-erstmals-zahlen-12221281",
+    "https://nius.de/politik/return-hubs-union-nennt-erstmals-kosten-fuer-ruanda-plaene",
+    "https://www.nachrichten.at/politik/aussenpolitik/abschiebezentrum-in-ruanda-deutscher-politiker-spricht-von-5-millionen-euro;art391,4237205"
+   ]
+  },
+  {
+   "id": "de-20261126-6",
+   "pais": "Alemania",
+   "tema": "Defensa no podrá gastar unos 14.000 millones previstos para armamento este año",
+   "por_que": "Pone en duda la capacidad de ejecutar el rearme récord justo cuando el Bundestag vota más fondos para la Bundeswehr.",
+   "enfoque": "Fuente original: Der Spiegel. Explicar qué contratos se demoran (Boxer, F127).",
+   "aprobadas": [
+    "https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101547024/bundeswehr-boris-pistorius-kann-14-milliarden-euro-nicht-ausgeben.html",
+    "https://schwaebische.de/politik/skurrile-finanznot-in-milliardenhoehe-verteidigungsministerium-gibt-geld-nicht-schnell-genug-aus-5041314"
+   ],
+   "material": [
+    "https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101547024/bundeswehr-boris-pistorius-kann-14-milliarden-euro-nicht-ausgeben.html",
+    "https://schwaebische.de/politik/skurrile-finanznot-in-milliardenhoehe-verteidigungsministerium-gibt-geld-nicht-schnell-genug-aus-5041314"
+   ]
   }
  ],
  "rechazadas": [
   {
-   "url": "https://www.vozpopuli.com/espana/politica/el-pp-senala-al-psoe-este-25n-frente-al-parador-de-teruel-han-comprometido-la-seguridad-de-las-mujeres.html",
-   "motivo": "El 25N del PP en Teruel quedó afuera: cupo de 4 por lado ya cubierto con temas compartidos; el debate a cuatro de esta noche pesa más hoy que el acto del 25N."
+   "id": "es-20261126-6",
+   "motivo": "Caso Ceuta: declaraciones del 25 sin hecho nuevo decisivo; una sola cobertura de derecha con dos notas de ESdiario."
   },
   {
-   "url": "https://www.vozpopuli.com/espana/politica/los-ataques-del-sanchismo-a-felipe-gonzalez-rompen-la-campana-de-la-remontada-y-abren-una-guerra-en-el-psoe.html",
-   "motivo": "Buena nota, pero sin contraparte de izquierda y cupo de 4 por lado ya cubierto con temas compartidos. Fecha además dudosa."
+   "id": "es-20261126-7",
+   "motivo": "Anuncio de recurso al TC (del 25), aún sin presentar; impacto menor frente al resto."
   },
   {
-   "url": "https://vozpopuli.com/espana/politica/la-sospecha-de-fraude-fuerza-a-pp-y-vox-a-crear-de-urgencia-una-comision-que-supervise-el-voto-exterior.html",
-   "motivo": "Repetida: ya aprobada y publicada ayer (tema es-20261125-1)."
+   "id": "es-20261126-8",
+   "motivo": "Debate regional de TV3, sin decisión; queda opacado por el debate a cuatro nacional."
   },
   {
-   "url": "https://theobjective.com/espana/politica/2026-11-25/pp-predemocratico-sanchez-decreto-campana/",
-   "motivo": "Sin contraparte de izquierda; cupo de 4 por lado ya cubierto con temas compartidos."
+   "id": "es-20261126-9",
+   "motivo": "Marchas del 25N: hecho de ayer, sin cobertura de derecha y sin decisión política."
   },
   {
-   "url": "https://theobjective.com/espana/politica/2026-11-24/sanchez-pp-vox-resultado-electoral-mayoria/",
-   "motivo": "Fecha fuera de rango: del 24/11 (URL y campo f)."
+   "id": "es-20261126-10",
+   "motivo": "Una sola cobertura propia (la segunda URL es del debate a cuatro); interna de la izquierda menor."
   },
   {
-   "url": "https://www.libertaddigital.com/espana/politica/2026-11-25/sanchez-se-da-por-ganador-y-asegura-que-podra-gobernar-sin-pnv-ni-junts-7496991/",
-   "motivo": "Declaración de campaña sin contraparte de izquierda; cupo de 4 por lado ya cubierto con temas compartidos."
+   "id": "es-20261126-11",
+   "motivo": "Declaraciones de campaña del PNV con un solo medio."
   },
   {
-   "url": "https://www.elespanol.com/espana/politica/20261125/caja-magica-feijoo-ayuso-cayetana-echaremos-delincuentes-calles-gobierno/1003744472446_0.html",
-   "motivo": "Mismo acto que ESdiario; se elige ESdiario porque su cifra de 10.000 contrasta mejor con el 'no logran llenar' de la izquierda."
+   "id": "de-20261126-7",
+   "motivo": "Previa del congreso del BSW, una sola cobertura (protesta); se usa como contexto de Sajonia-Anhalt."
   },
   {
-   "url": "https://eldiario.es/politica/pp-recurre-putas-dia-violencia-machista_129_13692947.html",
-   "motivo": "Columna que marca la línea de elDiario.es sobre el 25N, pero el tema 25N quedó afuera por cupo; además elDiario.es ya entra con la nota de la Caja Mágica y la del debate."
+   "id": "de-20261126-8",
+   "motivo": "Declaración de Wadephul sin decisión; cobertura de agencia y liveblog."
   },
   {
-   "url": "https://www.publico.es/politica/feijoo-ayuso-logran-llenar-caja-magica-madrid-cuatro-dias-elecciones.html",
-   "motivo": "Mismo encuadre que elDiario.es sobre el mismo acto; se queda elDiario.es, que suma la cita de Feijóo."
+   "id": "de-20261126-9",
+   "motivo": "Juicio de espionaje: relevancia política indirecta."
   },
   {
-   "url": "https://www.publico.es/politica/feijoo-siembra-dudas-sobre-fraude-electoral-aportar-tipo-prueba.html",
-   "motivo": "Repetida: ya aprobada y publicada ayer (tema es-20261125-1)."
+   "id": "de-20261126-10",
+   "motivo": "Datos económicos (ifo, McKinsey) sin decisión política; se usan como contexto de aranceles."
   },
   {
-   "url": "https://www.infolibre.es/medios/ganar-seguro-si-no-ganamos-izquierda-hecho-trampa_1_2241238.html",
-   "motivo": "Mismo medio y mismo tema que la nota de infoLibre del 26/11 sobre el fantasma del fraude, que es noticia y más nueva; esta es una pieza de la sección de medios."
-  },
-  {
-   "url": "https://www.infolibre.es/politica/abascal-estalla-pp-voto-util-no-les-importa-echar-sanchez_1_2240677.html",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://ctxt.es/es/20261101/Firmas/55830/editorial-votar-voto-estrategico-llamamiento-elecciones-todos-a-votar.htm",
-   "motivo": "Fecha no cierra: la URL indica 2026-11-01, no 25/11. Además es un editorial de llamado genérico al voto."
-  },
-  {
-   "url": "https://ctxt.es/es/20261101/Firmas/55834/gerardo-tece-elecciones-podemos-irene-montero-votamos-que-no-es-poco.htm",
-   "motivo": "Fecha no cierra: la URL indica 2026-11-01. Columna sobre Podemos sin hecho del día."
-  },
-  {
-   "url": "https://theobjective.com/medios/2026-11-25/rtve-13-cadenas-jueves-debate-electoral/",
-   "motivo": "Nota de servicio (quién transmite el debate)."
-  },
-  {
-   "url": "https://www.esdiario.com/nacional/261125/203982/feijoo-buscara-rematar-sanchez-derbi-izquierdas-lanza-advertencia-clara-avisa-hara-abascal.html",
-   "motivo": "Repetida: ya aprobada y publicada ayer (tema es-20261125-2)."
-  },
-  {
-   "url": "https://www.eldiario.es/catalunya/sanchez-insufla-optimismo-campana-bano-masas-barcelona-feijoo-abascal-no-llegaran-moncloa_1_13690297.html",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://www.publico.es/politica/contencion-confrontacion-reedicion-cara-cara-estrategias-psoe-frente-amplio-pp-debate-cuatro.html",
-   "motivo": "Previa del debate centrada en estrategias de todos los partidos; para el tema del debate se eligió la nota de elDiario.es sobre el tándem Feijóo-Abascal. Cupo de izquierda cubierto."
-  },
-  {
-   "url": "https://www.vozpopuli.com/espana/politica/elecciones-generales-en-directo-sanchez-feijoo-abascal-y-colau-se-miden-esta-noche-en-el-debate-a-cuatro-antes-del-29n.html",
-   "motivo": "Cobertura en directo: no es una nota sobre un hecho puntual."
-  },
-  {
-   "url": "https://www.vozpopuli.com/espana/politica/feijoo-tratara-de-afianzar-el-voto-util-entre-socialistas-desencantados-y-esquivara-los-choques-con-vox.html",
-   "motivo": "Mismo tema (voto útil en el debate) que la nota de The Objective, que se prefiere por traer la advertencia concreta de Vox y la fecha en la URL; esta tiene fecha dudosa."
-  },
-  {
-   "url": "https://www.vozpopuli.com/espana/politica/la-campana-encara-su-recta-final-sanchez-apela-a-una-remontada-gracias-a-los-jovenes-y-las-mujeres.html",
-   "motivo": "Repaso general de campaña con fecha dudosa; cupo de 4 por lado ya cubierto con temas compartidos."
-  },
-  {
-   "url": "https://esdiario.com/chismografo/medios/261125/203888/jose-pablo-lopez-trampea-debate-tve-ultimo-servicio-sanchez.html",
-   "motivo": "Columna menor de la sección de medios de ESdiario contra el presidente de RTVE."
-  },
-  {
-   "url": "https://www.esdiario.com/nacional/261124/203868/fantasma-pucherazo-sobrevuela-29n-marcado-desconfianza-feijoo-abascal-alertan-sanchez-contraataca.html",
-   "motivo": "Repetida (publicada ayer en es-20261125-1) y del 24/11."
-  },
-  {
-   "url": "https://theobjective.com/espana/politica/2026-11-25/feijoo-debate-derbi-izquierdas/",
-   "motivo": "Mismo ángulo del 'derbi de las izquierdas' que ya se publicó ayer con ESdiario (es-20261125-2)."
-  },
-  {
-   "url": "https://theobjective.com/espana/politica/2026-11-24/sanchez-estrategia-feijoo-debate/",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://theobjective.com/elsubjetivo/opinion/2026-11-26/ultimo-debate-articulo-santi-gonzalez/",
-   "motivo": "Columna de firmante conocido, pero escrita antes del debate y sin hecho propio; cupo de 4 por lado ya cubierto con temas compartidos."
-  },
-  {
-   "url": "https://www.libertaddigital.com/espana/2026-11-26/asi-sera-el-debate-entre-sanchez-feijoo-abascal-y-colau-horarios-turnos-y-bloques-tematicos-7497365/",
-   "motivo": "Nota de servicio (horarios y bloques del debate)."
-  },
-  {
-   "url": "https://www.libertaddigital.com/espana/2026-11-25/el-sondeo-australiano-pronostica-entre-187-y-195-escanos-a-la-derecha-con-una-participacion-del-84-por-ciento-7497047/",
-   "motivo": "Sondeo publicado desde el exterior durante la veda; sin contraparte de izquierda del día (el CIS de infoLibre es del 24/11) y cupo de 4 por lado ya cubierto con temas compartidos."
-  },
-  {
-   "url": "https://www.libertaddigital.com/espana/2026-11-25/vox-despliega-apoderados-en-consulados-de-todo-el-mundo-para-evitar-trampas-de-sanchez-con-el-voto-de-la-ley-de-nietos-7497315/",
-   "motivo": "Mismo tema de fraude y mismo medio que la nota de Libertad Digital sobre las urnas de cartón, que tiene un hecho más fuerte (alerta judicial)."
-  },
-  {
-   "url": "https://www.libertaddigital.com/espana/2026-11-25/el-psoe-mete-miedo-a-los-nietos-para-que-voten-a-sanchez-y-acusa-a-pp-y-vox-de-impedir-su-derecho-al-voto-7497209/",
-   "motivo": "Tema del voto exterior y la Ley de Nietos, dentro del tema del fraude; mismo medio que la nota aprobada. Cupo de derecha cubierto."
-  },
-  {
-   "url": "https://elespanol.com/espana/politica/20261125/feijoo-sube-bolido-plex-decide-voto-ultimos-dias-escrito-quedan-muchas-vueltas/1003744472734_0.html",
-   "motivo": "Feijóo con Plex: encaja en el tema de Plex, pero la comparación se arma sobre la entrevista a Sánchez, que cubren los dos lados; cupo de 4 por lado ya cubierto con temas compartidos."
-  },
-  {
-   "url": "https://elespanol.com/espana/politica/20261125/pp-psoe-llevan-votos-vox-frente-amplio-distancia-bloques-mantiene-sondeo-australiano/1003744472032_0.html",
-   "motivo": "Sondeo publicado desde el exterior; sin contraparte y cupo de 4 por lado ya cubierto con temas compartidos."
-  },
-  {
-   "url": "https://www.elespanol.com/espana/20261126/elecciones-generales-directo-resultados-encuestas-pedro-sanchez-ultima-hora-pp-psoe-vox-frente-amplio-sondeos-espana-2026-partidos-voto-correo-29n/1003744472643_10.html",
-   "motivo": "Cobertura en directo: no es una nota sobre un hecho puntual."
-  },
-  {
-   "url": "https://www.eldiario.es/politica/ultima-hora-elecciones-generales-actualidad-politica-directo_6_13694386.html",
-   "motivo": "Cobertura en directo: no es una nota sobre un hecho puntual. Fecha dudosa."
-  },
-  {
-   "url": "https://www.eldiario.es/aragon/politica/sanchez-pide-huesca-victoria-inapelable-frente-pp-vox-si-ganamos-no-tendran-excusas_1_13690408.html",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://www.eldiario.es/vertele/noticias/debate-cuatro-sanchez-feijoo-abascal-colau-horario-verlo-bloques-tiempos-pactados_1_13690620.html",
-   "motivo": "Repetida: ya aprobada y publicada ayer (tema es-20261125-2, guía del debate)."
-  },
-  {
-   "url": "https://www.publico.es/politica/partidos/vox-alimenta-congreso-teoria-conspiranoica-pucherazo-electoral-silencio-feijoo.html",
-   "motivo": "Mismo tema de fraude; para la izquierda se eligió infoLibre, más nueva (26/11). Cupo de izquierda cubierto."
-  },
-  {
-   "url": "https://www.publico.es/politica/partidos/feijoo-compra-tesis-abascal-trump-gana-pierde-acusaciones-pucherazo.html",
-   "motivo": "Análisis sobre el mismo tema de fraude; cupo de izquierda cubierto y ya entra infoLibre."
-  },
-  {
-   "url": "https://www.publico.es/politica/partidos/datos-desmontan-acusaciones-feijoo-sobre-ingenieria-electoral-sanchez.html",
-   "motivo": "Verificación de datos sobre el mismo tema de fraude; cupo de izquierda cubierto. Útil como fuente de contexto para el redactor."
-  },
-  {
-   "url": "https://www.publico.es/politica/partidos/ayuso-rueda-alimentan-teoria-feijoo-sobre-manipulacion-electoral-dos-autonomias-voto-extranjero.html",
-   "motivo": "Mismo tema de fraude (Ayuso y Rueda); cupo de izquierda cubierto."
-  },
-  {
-   "url": "https://www.publico.es/politica/partidos/sanchez-da-vuelta-lema-aznar-llamar-participacion-pueda-votar-vote.html",
-   "motivo": "Declaración de campaña sin contraparte; cupo de izquierda cubierto."
-  },
-  {
-   "url": "https://infolibre.es/politica/rtve-amnistia-derecha-querria-cambiar-ley-no-le-permite-deshacer_1_2241191.html",
-   "motivo": "Repaso programático sin hecho del día; cupo de izquierda cubierto."
-  },
-  {
-   "url": "https://www.infolibre.es/politica/ultimo-cis-elecciones-situa-psoe-diez-puntos-pp_1_2240640.html",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://www.infolibre.es/politica/pedro-sanchez-tocando-dedos-mayoria-progresista-apelo-movilizacion-inteligente_128_2240645.html",
-   "motivo": "Fecha fuera de rango: del 24/11 (entrevista)."
-  },
-  {
-   "url": "https://www.infolibre.es/politica/23j-29n-encuestas-vuelven-dar-mayoria-derechas-pp-debilitado_1_2240665.html",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://www.infolibre.es/politica/illa-advierte-feijoo-no-gobernar-espana-entender-cataluna-apela-voto-util-sanchez_1_2240644.html",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://nius.de/politik/generaldebatte-bundestag-haushalt-2026",
-   "motivo": "Fecha no cierra: la URL habla del presupuesto 2026, no del 2027 que se debate ahora; los dichos de Merz parecen de un debate anterior."
-  },
-  {
-   "url": "https://nius.de/politik/ethnische-saeuberung-merz-verfahren-eingestellt",
-   "motivo": "Derivada judicial de dichos que no son de hoy (ver la nota anterior de NIUS); cupo de derecha cubierto."
-  },
-  {
-   "url": "https://nius.de/politik/afd-drohung-verfassungsklage-bundeshaushalt-2027",
-   "motivo": "Amenaza sin hecho concreto; el presupuesto ya queda cubierto en de-20261126-1. Cupo de derecha."
-  },
-  {
-   "url": "https://jungefreiheit.de/meinung/der-kanzler-der-letzten-tage.html",
-   "motivo": "Columna de opinión de firmante no identificado; cupo cubierto."
-  },
-  {
-   "url": "https://jungefreiheit.de/deutschland/merz-fuerchtet-cdu-massenexodus-bei-afd-zusammenarbeit.html",
-   "motivo": "Mismo hecho que la nota de NIUS sobre Merkel (aprobada en de-20261126-2), que es más concreta."
-  },
-  {
-   "url": "https://jungefreiheit.de/deutschland/abrechnung-mit-merz-wirtschaftselite-will-zusammenarbeit-mit-der-afd.html",
-   "motivo": "Interesante, pero sin contraparte y cupo de derecha cubierto."
-  },
-  {
-   "url": "https://jungefreiheit.de/politik/deutschland/2026/erste-cdu-kreisvorsitzende-bringt-merz-ruecktritt-ins-spiel/",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://taz.de/Finale-Haushaltswoche-im-Bundestag/!6232740/",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://taz.de/Haushaltsberatungen/!6232444/",
-   "motivo": "Fecha fuera de rango: del 23/11. Además es opinión."
-  },
-  {
-   "url": "https://taz.de/Stromsteuer/!6231014/",
-   "motivo": "Nota vieja: del 21/11."
-  },
-  {
-   "url": "https://taz.de/Koalition-ringt-um-Stromsteuer/!6230772/",
-   "motivo": "Nota vieja: del 20/11."
-  },
-  {
-   "url": "https://www.jungewelt.de/artikel/534008.schlussdebatte-zum-haushalt-2027.html&gsessionid=9HnuiQBPFXcDmd6XTacA_60wYn3NsTmm8lKWRMy-qKdwFtrl6pEo4g",
-   "motivo": "URL dudosa: arrastra un parámetro de sesión (&gsessionid=...) pegado a la ruta. El tema ya queda cubierto con la taz."
-  },
-  {
-   "url": "https://www.jungewelt.de/artikel/534057.ehrliche-kriegslust.html",
-   "motivo": "Comentario de opinión de firmante no identificado; cupo de izquierda cubierto."
-  },
-  {
-   "url": "https://jungewelt.de/artikel/533936.die-linke-in-berlin-die-parteispitze-ebnet-den-rechten-den-weg.html",
-   "motivo": "Fecha fuera de rango: del 24/11. Interna partidaria local."
-  },
-  {
-   "url": "https://www.jungewelt.de/artikel/534072.femizide-zuhause-ist-nicht-sicher.html",
-   "motivo": "Repetida: mismo medio y mismo tema (25N) que la nota aprobada sobre violencia contra las mujeres."
-  },
-  {
-   "url": "https://jungefreiheit.de/meinung/der-kanzler-kapituliert-vor-der-spd.html",
-   "motivo": "Columna de opinión de firmante no identificado; cupo de derecha cubierto."
-  },
-  {
-   "url": "https://nius.de/politik/afd-union-steuern-wortbruch-haushalt",
-   "motivo": "La AfD contra las subas de impuestos del presupuesto: el tema ya queda cubierto en de-20261126-1 y el cupo de derecha está completo."
-  },
-  {
-   "url": "https://nius.de/nius-live/friedrich-merz-machtproben",
-   "motivo": "Opinión de Julian Reichelt (firmante influyente), pero el cupo de derecha ya está cubierto con noticias y la línea de NIUS sobre Merz ya se ve en sus notas aprobadas."
-  },
-  {
-   "url": "https://nius.de/kommentar/so-luegt-merz-ueber-die-afd",
-   "motivo": "Comentario de NIUS sin firmante identificado; cupo de derecha cubierto."
-  },
-  {
-   "url": "https://nius.de/nius-live/bundeshaushalt-2027-merz-schulden",
-   "motivo": "Opinión de Ralf Schuler en NIUS Live sobre la deuda; cupo de derecha cubierto y el presupuesto ya tiene dos notas de derecha."
-  },
-  {
-   "url": "https://nius.de/politik/klingbeils-haushaltstricks-555-milliarden-euro-und-immer-neue-schulden",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://nius.de/politik/brandmauer-beben-stellt-die-cdu-vor-die-groesste-strategische-entscheidung-ihrer-geschichte",
-   "motivo": "Mismo tema que de-20261126-2 (CDU frente a la AfD) y del mismo medio; se prefieren las notas con hecho concreto (encuesta y advertencia de Merz)."
-  },
-  {
-   "url": "https://jungefreiheit.de/deutschland/so-will-die-afd-doch-noch-gegen-den-haushalt-klagen.html",
-   "motivo": "Mismo hecho que la amenaza de demanda de la AfD; cupo de derecha cubierto."
-  },
-  {
-   "url": "https://jungefreiheit.de/politik/deutschland/2026/der-haushalt-2027-zeigt-diese-regierung-ist-am-ende/",
-   "motivo": "Columna de opinión de firmante no identificado; cupo de derecha cubierto."
-  },
-  {
-   "url": "https://jungefreiheit.de/politik/deutschland/2026/naechste-klatsche-fuer-merz-haushaelter-wollen-regenwald-milliarde-kassieren/",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://taz.de/Geld-fuer-die-EU/!6232663",
-   "motivo": "Fecha fuera de rango: del 24/11."
-  },
-  {
-   "url": "https://taz.de/Einigung-im-Koalitionsausschuss/!6231102/",
-   "motivo": "Nota vieja: del 21/11. Además es opinión."
-  },
-  {
-   "url": "https://www.jungewelt.de/artikel/534065.kriegsverbrecher-im-bundestag-danke-mossad.html",
-   "motivo": "El extracto no permite saber cuál es el hecho (no se identifica el acto ni a los aludidos); no se puede publicar sin verificar de qué se trata."
-  },
-  {
-   "url": "https://jungewelt.de/artikel/534346.pressefreiheit-druck-auf-vrm-verlagsgruppe-wegen-em-nius-em-druckauftrag.html",
-   "motivo": "URL dudosa: el número de artículo (534346) queda cientos por encima de los de junge Welt del 26/11 (534057-534072), lo que no cuadra con la fecha declarada."
+   "id": "de-20261126-11",
+   "motivo": "Calendario de la coalición de Berlín del 25, con una sola cobertura; sin hecho nuevo hoy."
   }
  ],
  "correcciones": [
   {
-   "url": "https://www.jungewelt.de/artikel/534061.beseitigung-von-gewalt-gegen-frauen-es-braucht-mehr-als-lippenbekenntnisse.html",
-   "campo": "es",
-   "antes": "Eliminación de la violencia contra las mujeres: 'Hace falta más que declaraciones'",
-   "despues": "Eliminación de la violencia contra las mujeres: 'Hace falta más que promesas de boca para afuera'",
-   "nota": "'Lippenbekenntnisse' es compromiso vacío, de palabra; 'declaraciones' perdía el reproche."
+   "url": "https://www.elnacional.com/2026/11/unos-2-000-migrantes-arriban-en-un-solo-dia-a-la-isla-espanola-de-el-hierro-y-fuerzan-la-declaracion-de-emergencia/",
+   "cambio": "La emergencia en El Hierro se declaró a principios de noviembre (6-8/11), no esta semana; no presentarla como hecho nuevo."
   }
  ]
 }
