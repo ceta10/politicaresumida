@@ -1,0 +1,219 @@
+{
+ "fecha": "2026-11-26",
+ "temas": [
+  {
+   "id": "es-20261126-1",
+   "pais": "España",
+   "tema": "El acto de Feijóo con Ayuso y Álvarez de Toledo en la Caja Mágica: ¿lleno o a medio llenar?",
+   "por_que": "Mismo acto, dos relatos opuestos: la derecha habla de 10.000 personas y de un Feijóo lanzado; la izquierda, de un acto que no se llenó y de un pedido de voto prestado a socialistas. A cuatro días del 29-N, la pelea es por la sensación de remontada.",
+   "aprobadas": [
+    "https://www.esdiario.com/nacional/261125/203984/feijoo-moviliza-10-000-personas-madrid-sentencia-kim-jong-sanchez-ayuso-cayetana-alvarez-toledo-vez.html",
+    "https://www.eldiario.es/politica/feijoo-ayuso-acto-no-logran-llenar-madrid-si-realmente-socialista-prestanos-voto-limpiar-psoe_1_13694058.html"
+   ]
+  },
+  {
+   "id": "es-20261126-2",
+   "pais": "España",
+   "tema": "Sánchez en la entrevista con el youtuber Plex: Lamborghinis, fugas a Andorra, impuestos y vivienda",
+   "por_que": "El presidente eligió un formato de streaming para llegar a votantes jóvenes. La derecha lo lee como un repliegue de sus críticas; la izquierda destaca el mensaje de que quien triunfa en España pague impuestos acá.",
+   "aprobadas": [
+    "https://theobjective.com/espana/politica/2026-11-25/sanchez-plex-palabras-lamborghini-critica-fugas-andorra/",
+    "https://www.publico.es/politica/sanchez-sobre-youtubers-triunfo-exito-logran-espana-bueno-quedarse-aqui-pagar-impuestos.html"
+   ]
+  },
+  {
+   "id": "es-20261126-3",
+   "pais": "España",
+   "tema": "Sospecha de fraude en la recta final: las urnas de cartón y el relato de la trampa",
+   "por_que": "Sigue el tema de ayer con un hecho nuevo: Libertad Digital recoge alertas judiciales por las urnas de cartón y acusa a Sánchez de preparar una impugnación; infoLibre denuncia que la derecha anticipa 'trampa' por si pierde. Dos encuadres especulares sobre la legitimidad del 29-N.",
+   "aprobadas": [
+    "https://libertaddigital.com/espana/2026-11-25/alerta-judicial-con-las-urnas-de-carton-sanchez-esta-generando-el-caos-para-impugnar-las-elecciones-si-pierde-7496650",
+    "https://www.infolibre.es/medios/ganar-seguro-si-no-ganamos-izquierda-hecho-trampa_1_2241238.html"
+   ]
+  },
+  {
+   "id": "es-20261126-4",
+   "pais": "España",
+   "tema": "El 25N en campaña: el PP acusa al PSOE de comprometer la seguridad de las mujeres",
+   "por_que": "El Día contra la violencia hacia las mujeres se volvió munición electoral. Vozpópuli cuenta el acto del PP en Teruel; elDiario.es responde con una columna que marca la línea del medio contra el mensaje del PP sobre prostitución.",
+   "aprobadas": [
+    "https://www.vozpopuli.com/espana/politica/el-pp-senala-al-psoe-este-25n-frente-al-parador-de-teruel-han-comprometido-la-seguridad-de-las-mujeres.html",
+    "https://eldiario.es/politica/pp-recurre-putas-dia-violencia-machista_129_13692947.html"
+   ]
+  },
+  {
+   "id": "de-20261126-1",
+   "pais": "Alemania",
+   "tema": "Debate general del presupuesto 2027 en el Bundestag: choque Merz-Weidel y demora en la votación",
+   "por_que": "Es el gran debate político del año. La derecha pone el foco en el cruce Merz-Weidel y en que se atrasa la aprobación; taz destaca la advertencia sobre Rusia. Sirve para comparar si el eje es la AfD o la seguridad europea.",
+   "aprobadas": [
+    "https://jungefreiheit.de/politik/deutschland/2026/merz-und-weidel-liefern-sich-heftigen-schlagabtausch/",
+    "https://nius.de/politik/nius-exklusiv-bundeshaushalt-2027-verzoegert",
+    "https://taz.de/Generaldebatte-zum-Haushalt/!6233274/"
+   ]
+  },
+  {
+   "id": "de-20261126-2",
+   "pais": "Alemania",
+   "tema": "La CDU frente a la AfD: encuesta con la AfD diez puntos adelante y Merz advirtiendo sobre una salida de Merkel",
+   "por_que": "El debate sobre el cortafuegos con la AfD tensiona a la CDU mientras la Unión cae en las encuestas y crece la insatisfacción con la coalición CDU/CSU-SPD. Solo lo trajo la derecha.",
+   "aprobadas": [
+    "https://nius.de/politik/neue-insa-umfrage-rekord-unzufriedenheit",
+    "https://nius.de/politik/afd-kooperation-merz-cdu-austritt-angela-merkel"
+   ]
+  }
+ ],
+ "aprobadas_sueltas": [
+  {
+   "url": "https://www.jungewelt.de/artikel/534013.industriekonferenz-2026-schnorren-bei-reiche.html",
+   "motivo": "Izquierda, Alemania: política económica e industrial; empresarios piden ayudas a la ministra Reiche. Mirada crítica de junge Welt."
+  },
+  {
+   "url": "https://www.jungewelt.de/artikel/534004.au%C3%9Fenpolitische-strategie-konferenz-die-front-ist-der-b%C3%BCrger.html",
+   "motivo": "Izquierda, Alemania: política exterior y de seguridad; crónica crítica de la conferencia de estrategia."
+  },
+  {
+   "url": "https://www.jungewelt.de/artikel/534061.beseitigung-von-gewalt-gegen-frauen-es-braucht-mehr-als-lippenbekenntnisse.html",
+   "motivo": "Izquierda, Alemania: 25N con reclamo político al gobierno. Se prefiere a la nota de femicidios del mismo medio."
+  }
+ ],
+ "rechazadas": [
+  {
+   "url": "https://www.vozpopuli.com/espana/politica/los-ataques-del-sanchismo-a-felipe-gonzalez-rompen-la-campana-de-la-remontada-y-abren-una-guerra-en-el-psoe.html",
+   "motivo": "Buena nota, pero sin contraparte de izquierda y el cupo de 4 por lado ya está cubierto con temas compartidos."
+  },
+  {
+   "url": "https://vozpopuli.com/espana/politica/la-sospecha-de-fraude-fuerza-a-pp-y-vox-a-crear-de-urgencia-una-comision-que-supervise-el-voto-exterior.html",
+   "motivo": "Repetida: ya aprobada y publicada ayer (tema es-20261125-1)."
+  },
+  {
+   "url": "https://www.elespanol.com/espana/politica/20261125/caja-magica-feijoo-ayuso-cayetana-echaremos-delincuentes-calles-gobierno/1003744472446_0.html",
+   "motivo": "Mismo acto que ESdiario; se elige ESdiario porque su cifra de 10.000 contrasta mejor con el 'no logran llenar' de la izquierda. Cupo por lado."
+  },
+  {
+   "url": "https://theobjective.com/espana/politica/2026-11-25/pp-predemocratico-sanchez-decreto-campana/",
+   "motivo": "Sin contraparte de izquierda; cupo de 4 por lado cubierto."
+  },
+  {
+   "url": "https://theobjective.com/espana/politica/2026-11-24/sanchez-pp-vox-resultado-electoral-mayoria/",
+   "motivo": "Fecha fuera de rango: del 24/11 (URL y campo f)."
+  },
+  {
+   "url": "https://www.libertaddigital.com/espana/politica/2026-11-25/sanchez-se-da-por-ganador-y-asegura-que-podra-gobernar-sin-pnv-ni-junts-7496991/",
+   "motivo": "Declaración de campaña sin contraparte de izquierda; cupo de 4 por lado cubierto."
+  },
+  {
+   "url": "https://www.publico.es/politica/feijoo-ayuso-logran-llenar-caja-magica-madrid-cuatro-dias-elecciones.html",
+   "motivo": "Mismo encuadre que elDiario.es sobre el mismo acto; se queda elDiario.es, que suma la cita de Feijóo."
+  },
+  {
+   "url": "https://www.publico.es/politica/feijoo-siembra-dudas-sobre-fraude-electoral-aportar-tipo-prueba.html",
+   "motivo": "Repetida: ya aprobada y publicada ayer (tema es-20261125-1)."
+  },
+  {
+   "url": "https://www.infolibre.es/politica/abascal-estalla-pp-voto-util-no-les-importa-echar-sanchez_1_2240677.html",
+   "motivo": "Fecha fuera de rango: del 24/11."
+  },
+  {
+   "url": "https://ctxt.es/es/20261101/Firmas/55830/editorial-votar-voto-estrategico-llamamiento-elecciones-todos-a-votar.htm",
+   "motivo": "Fecha no cierra: la URL indica 2026-11-01, no 25/11. Además es un editorial de llamado genérico al voto."
+  },
+  {
+   "url": "https://ctxt.es/es/20261101/Firmas/55834/gerardo-tece-elecciones-podemos-irene-montero-votamos-que-no-es-poco.htm",
+   "motivo": "Fecha no cierra: la URL indica 2026-11-01. Columna sobre Podemos sin hecho del día."
+  },
+  {
+   "url": "https://theobjective.com/medios/2026-11-25/rtve-13-cadenas-jueves-debate-electoral/",
+   "motivo": "Nota de servicio (quién transmite el debate)."
+  },
+  {
+   "url": "https://www.esdiario.com/nacional/261125/203982/feijoo-buscara-rematar-sanchez-derbi-izquierdas-lanza-advertencia-clara-avisa-hara-abascal.html",
+   "motivo": "Repetida: ya aprobada y publicada ayer (tema es-20261125-2)."
+  },
+  {
+   "url": "https://www.eldiario.es/politica/feijoo-abascal-asisten-primer-debate-tandem-llegar-moncloa-frente-sanchez-colau_1_13693175.html",
+   "motivo": "El debate a cuatro es esta noche y ya tuvo previa ayer; conviene cubrirlo mañana con lo que pase. Cupo de izquierda cubierto."
+  },
+  {
+   "url": "https://www.eldiario.es/catalunya/sanchez-insufla-optimismo-campana-bano-masas-barcelona-feijoo-abascal-no-llegaran-moncloa_1_13690297.html",
+   "motivo": "Fecha fuera de rango: del 24/11."
+  },
+  {
+   "url": "https://www.publico.es/politica/contencion-confrontacion-reedicion-cara-cara-estrategias-psoe-frente-amplio-pp-debate-cuatro.html",
+   "motivo": "Previa del debate: misma razón que la de elDiario.es; mejor cubrir el debate mañana."
+  },
+  {
+   "url": "https://nius.de/politik/generaldebatte-bundestag-haushalt-2026",
+   "motivo": "Fecha no cierra: la URL habla del presupuesto 2026, no del 2027 que se debate ahora; los dichos de Merz parecen de un debate anterior."
+  },
+  {
+   "url": "https://nius.de/politik/ethnische-saeuberung-merz-verfahren-eingestellt",
+   "motivo": "Derivada judicial de dichos que no son de hoy; cupo de derecha cubierto."
+  },
+  {
+   "url": "https://nius.de/politik/afd-drohung-verfassungsklage-bundeshaushalt-2027",
+   "motivo": "Amenaza sin hecho concreto; el presupuesto ya queda cubierto en de-20261126-1. Cupo de derecha."
+  },
+  {
+   "url": "https://jungefreiheit.de/meinung/der-kanzler-der-letzten-tage.html",
+   "motivo": "Columna de opinión de firmante no identificado; cupo cubierto."
+  },
+  {
+   "url": "https://jungefreiheit.de/deutschland/merz-fuerchtet-cdu-massenexodus-bei-afd-zusammenarbeit.html",
+   "motivo": "Mismo hecho que la nota de NIUS sobre Merkel (aprobada en de-20261126-2), que es más concreta."
+  },
+  {
+   "url": "https://jungefreiheit.de/deutschland/abrechnung-mit-merz-wirtschaftselite-will-zusammenarbeit-mit-der-afd.html",
+   "motivo": "Interesante, pero sin contraparte y cupo de derecha cubierto."
+  },
+  {
+   "url": "https://jungefreiheit.de/politik/deutschland/2026/erste-cdu-kreisvorsitzende-bringt-merz-ruecktritt-ins-spiel/",
+   "motivo": "Fecha fuera de rango: del 24/11."
+  },
+  {
+   "url": "https://taz.de/Finale-Haushaltswoche-im-Bundestag/!6232740/",
+   "motivo": "Fecha fuera de rango: del 24/11."
+  },
+  {
+   "url": "https://taz.de/Haushaltsberatungen/!6232444/",
+   "motivo": "Fecha fuera de rango: del 23/11. Además es opinión."
+  },
+  {
+   "url": "https://taz.de/Stromsteuer/!6231014/",
+   "motivo": "Nota vieja: del 21/11."
+  },
+  {
+   "url": "https://taz.de/Koalition-ringt-um-Stromsteuer/!6230772/",
+   "motivo": "Nota vieja: del 20/11."
+  },
+  {
+   "url": "https://www.jungewelt.de/artikel/534008.schlussdebatte-zum-haushalt-2027.html&gsessionid=9HnuiQBPFXcDmd6XTacA_60wYn3NsTmm8lKWRMy-qKdwFtrl6pEo4g",
+   "motivo": "URL dudosa: arrastra un parámetro de sesión (&gsessionid=...) pegado a la ruta. Sin eso sería https://www.jungewelt.de/artikel/534008.schlussdebatte-zum-haushalt-2027.html; el tema ya queda cubierto con taz."
+  },
+  {
+   "url": "https://www.jungewelt.de/artikel/534057.ehrliche-kriegslust.html",
+   "motivo": "Comentario de opinión de firmante no identificado; cupo de izquierda cubierto."
+  },
+  {
+   "url": "https://jungewelt.de/artikel/533936.die-linke-in-berlin-die-parteispitze-ebnet-den-rechten-den-weg.html",
+   "motivo": "Fecha fuera de rango: del 24/11. Interna partidaria local."
+  },
+  {
+   "url": "https://www.jungewelt.de/artikel/534072.femizide-zuhause-ist-nicht-sicher.html",
+   "motivo": "Repetida: mismo medio y mismo tema (25N) que la nota aprobada sobre violencia contra las mujeres."
+  },
+  {
+   "url": "https://jungefreiheit.de/meinung/der-kanzler-kapituliert-vor-der-spd.html",
+   "motivo": "Columna de opinión de firmante no identificado; cupo de derecha cubierto."
+  }
+ ],
+ "correcciones": [
+  {
+   "url": "https://www.jungewelt.de/artikel/534061.beseitigung-von-gewalt-gegen-frauen-es-braucht-mehr-als-lippenbekenntnisse.html",
+   "campo": "es",
+   "antes": "Eliminación de la violencia contra las mujeres: 'Hace falta más que declaraciones'",
+   "despues": "Eliminación de la violencia contra las mujeres: 'Hace falta más que promesas de boca para afuera'",
+   "nota": "'Lippenbekenntnisse' es compromiso vacío, de palabra; 'declaraciones' perdía el reproche."
+  }
+ ]
+}
