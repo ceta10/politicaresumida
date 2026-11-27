@@ -116,9 +116,66 @@ dialog.ficha::backdrop{background:rgb(0 0 0/.55)}
 .propia figcaption{font:400 13.5px/1.45 "Libre Franklin",sans-serif;color:var(--soft);margin-top:6px}.propia figcaption span{display:block;font-size:12px;opacity:.85;margin-top:2px}
 .propia::after{content:"";display:block;clear:both}
 @media (max-width:760px){.destacada{grid-template-columns:1fr;gap:14px}.destacada h2{font-size:26px}.propia figure.alta{float:none;width:60%;margin:14px auto}}
+.home .lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:center;padding:6px 0 30px;border-bottom:1px solid var(--line,#ddd)}
+.home img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.home .foto{display:block;cursor:pointer}
+.home .lead h2{font:700 40px/1.1 "Source Serif 4",Georgia,serif;margin:8px 0 14px}
+.home h2 a{cursor:pointer;color:inherit}
+.home .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-top:28px}
+.home .card h2{font:700 22px/1.2 "Source Serif 4",Georgia,serif;margin:10px 0 8px}
+.home .card .bajada{font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.home .card .lado,.home .lead .lado{margin-top:12px}
+.home .firma a,.paises .lado a{color:inherit}
+.ultimo{margin:6px 0 4px}
+.paises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px}
+.destacada img{aspect-ratio:16/9}
+.home .lead .lado::before,.home .card .lado::before,.destacada .lado::before,.lado.sin::before{display:none}
+@media (max-width:900px){.home .cards,.paises{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.home .lead{grid-template-columns:1fr;gap:12px}.home .lead h2{font-size:28px}.home .cards,.paises{grid-template-columns:1fr}}
+.seccion-pais{padding:6px 0 26px}
+.pais-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:3px solid var(--ink);padding-top:12px;margin:18px 0 18px;font:800 20px/1 "Libre Franklin",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.pais-t a{color:inherit}.pais-t .ver{font:600 13px/1 "Libre Franklin",sans-serif;text-transform:none;letter-spacing:0;color:var(--soft)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
+.dos .col{padding:0;border:0}
+.dos h3{font:700 27px/1.15 "Source Serif 4",Georgia,serif;margin:6px 0 10px}
+.dos .rel{margin-top:12px}
+@media (max-width:760px){.dos{grid-template-columns:1fr;gap:22px}.dos h3{font-size:23px}.dos .rel{display:none}}
+
+.hoy-strip{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font:400 13.5px/1 "Libre Franklin",sans-serif;padding:12px max(3vw,16px);color:#444;white-space:nowrap;max-width:1280px;margin:0 auto}
+.hoy-strip>*{flex:none}.hoy-strip b{font-weight:700;color:#111}.hoy-strip a{color:#444}
+nav{background:#1f3f73;border:0}nav .menu{padding:0 max(3vw,16px)}nav .menu a{color:#fff;text-transform:none;font:500 16px/1 "Libre Franklin",sans-serif;border-bottom-color:transparent}
+nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
+.opH{--az:#1f5fbf;--ro:#c62f2f}
+.h-banda{display:grid;grid-template-columns:230px repeat(3,minmax(0,1fr));align-items:center;background:#eaf0f9;padding:16px 18px;gap:0}
+.h-banda .h-bt{font:800 21px/1.15 "Libre Franklin",sans-serif;margin:0;color:#111}
+.h-banda a{display:flex;gap:10px;padding:0 18px;border-left:1px dotted #8aa;font:400 16px/1.35 "Libre Franklin",sans-serif;color:#111;cursor:pointer}
+.h-ico{flex:none;width:20px;height:20px;border:1.5px solid #111;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;margin-top:1px}
+.h-dots{border:0;border-top:2px dotted #b9b9b9;margin:22px 0}
+.h-lead{text-align:center}.h-lead h2{font:700 64px/1.07 "Source Serif 4",Georgia,serif;letter-spacing:-.015em;margin:8px auto 14px;max-width:1150px}.h-lead .h-rel{margin-left:auto;margin-right:auto}.h-lead h2 a{color:#111}
+.h-by{font:500 15px/1.3 "Libre Franklin",sans-serif;color:#666;margin:0}
+.h-l{display:inline-block;font:700 11px/1 "Libre Franklin",sans-serif;color:#fff;padding:3px 6px;vertical-align:2px;margin-left:4px}.h-l.der{background:var(--az)}.h-l.izq{background:var(--ro)}
+.h-rel{font:700 20px/1.3 "Libre Franklin",sans-serif;margin:16px 0 0;max-width:980px}.h-rel a,.h-gris a,.h-rel2 a{color:#111}
+.h-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.h-art{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.h-art .h-gris{align-self:stretch;display:grid;grid-template-columns:31% 1fr;padding:0;margin-top:18px}.h-lat{width:100%;height:100%;min-height:150px;object-fit:cover;display:block}.h-gt{padding:22px 22px 22px 24px;font:700 20px/1.35 "Libre Franklin",sans-serif}.h-gt:only-child{grid-column:1/-1}.h-art .h-by{margin-bottom:18px}.h-k2{font:700 13px/1 "Libre Franklin",sans-serif;color:#1f3f73;margin-right:6px}
+.h-art img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer}
+.h-art h3{font:400 27px/1.2 "Source Serif 4",Georgia,serif;margin:12px 0 8px}.h-art h3 a{color:#111;cursor:pointer}
+.h-gris{background:#f1f1f1;padding:14px 16px;margin:18px 0 0;font:700 17px/1.3 "Libre Franklin",sans-serif}
+.h-paises{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 30px}
+.h-pais{border-bottom:2px dotted #d0d0d0;padding-bottom:20px}
+.h-k{font:700 14px/1 "Libre Franklin",sans-serif;margin:0 0 8px}.h-k a{color:#1f3f73}
+.h-pais h4{font:400 22px/1.22 "Source Serif 4",Georgia,serif;margin:0 0 8px}.h-pais h4 a{color:#111}
+.h-rel2{font:700 15px/1.3 "Libre Franklin",sans-serif;margin:12px 0 0}
+@media (max-width:900px){.h-paises{grid-template-columns:1fr 1fr}.h-banda{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.h-fila,.h-paises,.h-banda{grid-template-columns:1fr}.h-banda a{border:0;border-top:1px dotted #8aa;padding:10px 0}.h-lead h2{font-size:36px}.h-rel{font-size:17px}}
+.h-fila2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.h-chica{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.h-chica img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer}.h-rel3{font:700 18px/1.35 "Libre Franklin",sans-serif;margin:22px 0 0}.h-rel3 a{color:#111}
+.h-chica h4{margin-top:12px!important}.h-chica h4{font:400 25px/1.22 "Source Serif 4",Georgia,serif;margin:0 0 6px}.h-chica h4 a{color:#111;cursor:pointer}
+@media (max-width:760px){.h-fila2{grid-template-columns:1fr}}
+.h-ph{display:grid;place-items:center;background:#d9dde3;color:#5b6472;font:600 13px/1.3 "Libre Franklin",sans-serif;text-align:center;padding:8px;box-sizing:border-box}.h-ph2{aspect-ratio:16/9;width:100%}
 </style>
 </head>
 <body>
+<div class="hoy-strip"><b>Hoy hablamos de…</b><a href="#argentina">Argentina</a><a href="#espana">España</a><a href="#estados-unidos">Estados Unidos</a><a href="#brasil">Brasil</a><a href="#alemania">Alemania</a><a href="#reino-unido">Reino Unido</a><a href="#mexico">México</a><a href="#chile">Chile</a><a href="#israel">Israel</a><a href="#venezuela">Venezuela</a><a href="#colombia">Colombia</a></div>
 <header class="w">
 <div class="util"><span id="hoy">26 nov 2026</span><span class="sep">|</span><span>Relevamiento del jueves</span><span class="sep">|</span>
 <label>Seleccione: <select id="sel" aria-label="País"></select></label></div>
@@ -215,7 +272,7 @@ function cuerpo(n){
 }
 function abrirPropia(n){
   dIn.innerHTML = `<button class="x" aria-label="Cerrar" onclick="ficha.close()">×</button>
-   <div class="lado">${esc(n.seccion || n.p)}</div><h2>${esc(n.titulo)}</h2>
+   <div class="lado sin">${esc(n.seccion || n.p)}</div><h2>${esc(n.titulo)}</h2>
    ${n.bajada ? `<p class="bajada">${esc(n.bajada)}</p>` : ''}<span class="firma"><b>Nota de la redacción</b> | <span>${fecha(n.f)}</span></span>
    <div class="propia">${cuerpo(n)}</div>
    ${n.fuentes && n.fuentes.length ? `<h5>Fuentes consultadas</h5><ul class="fuentes">${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
@@ -251,8 +308,8 @@ const O = r => r.es ? `<span class="orig" lang="${r.l||'en'}" dir="${r.l==='he'?
 const firma = r => `<span class="firma"><b>${esc(r.m)}</b> | <span>${fecha(r.f)}</span></span>`;
 const sel = document.getElementById('sel');
 function armarMenu(){
-  document.getElementById('menu').innerHTML = PAISES.map(p => `<a href="#${slug(p)}" data-p="${esc(p)}">${esc(p)}</a>`).join('');
-  sel.innerHTML = PAISES.map(p => `<option value="${slug(p)}">${esc(p)}</option>`).join('');
+  document.getElementById('menu').innerHTML = `<a href="#portada" data-p="Portada">Portada</a>` + PAISES.map(p => `<a href="#${slug(p)}" data-p="${esc(p)}">${esc(p)}</a>`).join('');
+  sel.innerHTML = `<option value="portada">Portada</option>` + PAISES.map(p => `<option value="${slug(p)}">${esc(p)}</option>`).join('');
 }
 armarMenu();
 sel.addEventListener('change', () => { location.hash = sel.value; });
@@ -268,8 +325,42 @@ function todo(rows, o){
   return `<div class="${o}"><h5>${L[o]}: todos los títulos</h5>` + medios.map(m => `<div class="medio"><h6>${esc(m)}</h6><ul>` +
     rows.filter(r => r.m === m).map(r => `<li><time datetime="${r.f}">${fecha(r.f)}</time><div><a ${link(r)}>${T(r)}</a>${O(r)}</div></li>`).join('') + `</ul></div>`).join('') + `</div>`;
 }
+let propiasCargadas = false;
+function tarjeta(n, grande){
+  const f = (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0];
+  const id = esc(n.id);
+  return `<article class="${grande ? 'lead' : 'card'}">${f ? `<a class="abre-p foto" role="button" tabindex="0" data-id="${id}"><img src="${esc(f.src)}" alt="${esc(f.epi)}" loading="lazy"></a>` : ''}
+   <div><div class="lado">${esc(n.seccion || n.p)}</div><h2><a class="abre-p" role="button" tabindex="0" data-id="${id}">${esc(n.titulo)}</a></h2>
+   ${n.bajada ? `<p class="bajada">${esc(n.bajada)}</p>` : ''}<span class="firma"><a href="#${slug(n.p)}">${esc(n.p)}</a> | ${fecha(n.f)}</span></div></article>`;
+}
+function portada(){
+  sel.value = 'portada';
+  document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.dataset.p === 'Portada'));
+  const notas = [...PROPIAS].sort((a, b) => (b.f || '').localeCompare(a.f || ''));
+  const rec = [...DATA].sort(byDate);
+  const foto = n => { const f = (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0]; return f ? f.src : ''; };
+  const abre = n => `class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"`;
+  const tagL = r => `<span class="h-l ${r.o}">${L[r.o]}</span>`;
+  const top = (p, o) => rec.find(r => r.p === p && r.o === o);
+  const d = top('Argentina','der'), i = top('Argentina','izq');
+  const usados = new Set([d, i]);
+  const banda = notas.length ? `<div class="h-banda"><p class="h-bt">Notas de la redacción</p>${notas.slice(0,3).map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div>` : '';
+  const lead = d ? `<section class="h-lead"><h2><a ${link(d)}>${T(d)}</a></h2><p class="h-by">${esc(d.m)} · Argentina ${tagL(d)}</p>
+     ${i ? `<p class="h-rel">— <a ${link(i)}>${T(i)}</a> <span class="h-by">${esc(i.m)}</span> ${tagL(i)}</p>` : ''}</section>` : '';
+  const fila = notas.slice(0,3).map(n => { const r = rec.find(x => x.p === n.p && !usados.has(x)) || rec.find(x => !usados.has(x) && x.p !== 'Argentina'); if (r) usados.add(r);
+     return `<article class="h-art"><a ${abre(n)}><img src="${esc(foto(n))}" alt=""></a><h3><a ${abre(n)}>${esc(n.titulo)}</a></h3><p class="h-by">Redacción · ${esc(n.p)}</p>
+     ${r ? `<p class="h-gris"><span class="h-lat h-ph">Foto de ${esc(r.m)}</span><span class="h-gt">${r.p !== n.p ? `<span class="h-k2">${esc(r.p)}</span>` : ''}— <a ${link(r)}>${T(r)}</a> ${tagL(r)}</span></p>` : ''}</article>`; }).join('');
+  const vistos = new Set(['Argentina']); const extra = [];
+  for (const r of rec) { if (extra.length === 4) break; if (usados.has(r) || vistos.has(r.p)) continue; vistos.add(r.p); usados.add(r); extra.push(r); }
+  const fila2 = extra.map(r => { const o = rec.find(x => x.p === r.p && x.o !== r.o && !usados.has(x)); if (o) usados.add(o);
+    return `<article class="h-chica"><a ${link(r)}><span class="h-ph h-ph2">Foto de ${esc(r.m)}</span></a><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)} · ${esc(r.p)} ${tagL(r)}</p>${o ? `<p class="h-rel3">— <a ${link(o)}>${T(o)}</a> ${tagL(o)}</p>` : '<p></p>'}</article>`; }).join('');
+  const paises = PAISES.filter(p => p !== 'Argentina').map(p => { const x = top(p,'der') || top(p,'izq'); if (!x) return ''; const y = x.o === 'der' ? top(p,'izq') : null;
+     return `<article class="h-pais"><p class="h-k"><a href="#${slug(p)}">${esc(p)}</a></p><h4><a ${link(x)}>${T(x)}</a></h4><p class="h-by">${esc(x.m)} ${tagL(x)}</p>${y ? `<p class="h-rel2">— <a ${link(y)}>${T(y)}</a> <span class="h-by">${esc(y.m)}</span> ${tagL(y)}</p>` : ''}</article>`; }).join('');
+  document.getElementById('main').innerHTML = `<div class="opH">${banda}<hr class="h-dots">${lead}<hr class="h-dots"><div class="h-fila">${fila}</div>${fila2 ? `<hr class="h-dots"><div class="h-fila2">${fila2}</div>` : ''}<hr class="h-dots"><div class="h-paises">${paises}</div></div>`;
+}
 function show(){
   const h = location.hash.slice(1);
+  if (!h || h === 'portada') return portada();
   const p = PAISES.find(x => slug(x) === h) || PAISES[0];
   sel.value = slug(p);
   document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.dataset.p === p));
@@ -293,8 +384,9 @@ fetch(NOTAS_URL + 'propias.json?v=' + Math.floor(Date.now() / 60000)).then(r => 
   let nuevos = false;
   PROPIAS.forEach(n => { if (!PAISES.includes(n.p)) { PAISES.push(n.p); nuevos = true; } });
   if (nuevos) armarMenu();
+  propiasCargadas = true;
   show();
-}).catch(() => {});
+}).catch(() => { propiasCargadas = true; if (!location.hash.slice(1) || location.hash === '#portada') show(); });
 }
 </script>
 </body>
