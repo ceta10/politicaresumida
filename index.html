@@ -430,13 +430,22 @@ function notaPagina(n){
       ${n.fuentes && n.fuentes.length ? `<div class="np-fuentes"><h5>Fuentes consultadas</h5><ul>${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <p class="np-tags"><a href="#${slug(n.p)}">Más de ${esc(n.p)}</a></p></div>
       <aside class="np-lat">
-        <section class="np-ult"><h4>Lo último</h4><ol>${otras.slice(0, 6).map(x => `<li><a class="abre-p" role="button" tabindex="0" data-id="${esc(x.id)}"><span class="np-k">${esc(x.p)} <i>${fecha(x.f)}</i></span>${esc(x.titulo)}</a></li>`).join('')}</ol></section>
-        <section class="np-rec"><h4>Te lo recomendamos</h4>${RECOMENDADOS.map(pais => {
-          const pr = PROPIAS.filter(x => x.p === pais && x.id !== n.id).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
-          if (pr) { const f = (pr.fotos||[]).find(y => !y.vertical) || (pr.fotos||[])[0]; return `<a class="np-r abre-p" role="button" tabindex="0" data-id="${esc(pr.id)}">${f ? `<img src="${esc(f.src)}" alt="">` : `<span class="np-ph">Foto</span>`}<span><span class="np-k">${esc(pais)}</span><b>${esc(pr.titulo)}</b></span></a>`; }
-          const r = DATA.filter(x => x.p === pais).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
-          return r ? `<a ${link(r).replace('class="abre"', 'class="np-r abre"')}><span class="np-ph">Foto de ${esc(r.m)}</span><span><span class="np-k">${esc(pais)}</span><b>${T(r)}</b></span></a>` : '';
-        }).join('')}</section>
+        <section class="np-ult"><h4>Lo último</h4><ol>${(() => {
+          const propias = otras.slice(0, 5).map(x => `<li><a class="abre-p" role="button" tabindex="0" data-id="${esc(x.id)}"><span class="np-k">${esc(x.p)} <i>${fecha(x.f)}</i></span>${esc(x.titulo)}</a></li>`);
+          const tit = [...DATA].sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, 5 - propias.length).map(r => `<li><a ${link(r)}><span class="np-k">${esc(r.p)} <i>${fecha(r.f)}</i></span>${T(r)}</a></li>`);
+          return propias.concat(tit).join('');
+        })()}</ol></section>
+        <section class="np-rec"><h4>Te lo recomendamos</h4>${(() => {
+          const usadas = new Set([n.id]), usadosT = new Set([...DATA].sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, Math.max(0, 5 - otras.length)).map(r => r.i)), items = [];
+          for (let vuelta = 0; vuelta < 5 && items.length < 5; vuelta++) for (const pais of RECOMENDADOS) {
+            if (items.length >= 5) break;
+            const pr = PROPIAS.filter(x => x.p === pais && !usadas.has(x.id)).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
+            if (pr) { usadas.add(pr.id); const f = (pr.fotos||[]).find(y => !y.vertical) || (pr.fotos||[])[0]; items.push(`<a class="np-r abre-p" role="button" tabindex="0" data-id="${esc(pr.id)}">${f ? `<img src="${esc(f.src)}" alt="">` : `<span class="np-ph">Foto</span>`}<span><span class="np-k">${esc(pais)}</span><b>${esc(pr.titulo)}</b></span></a>`); continue; }
+            const r = DATA.filter(x => x.p === pais && !usadosT.has(x.i)).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
+            if (r) { usadosT.add(r.i); items.push(`<a ${link(r).replace('class="abre"', 'class="np-r abre"')}><span class="np-ph">Foto de ${esc(r.m)}</span><span><span class="np-k">${esc(pais)}</span><b>${T(r)}</b></span></a>`); }
+          }
+          return items.join('');
+        })()}</section>
       </aside></div>
     ${otras.length ? `<section class="np-mas"><h3>Seguí leyendo</h3><div class="np-mas-g">${otras.slice(0, 3).map(mini).join('')}</div></section>` : ''}
   </article>`;
