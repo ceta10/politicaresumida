@@ -172,6 +172,19 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .h-chica h4{margin-top:12px!important}.h-chica h4{font:400 25px/1.22 "Source Serif 4",Georgia,serif;margin:0 0 6px}.h-chica h4 a{color:#111;cursor:pointer}
 @media (max-width:760px){.h-fila2{grid-template-columns:1fr}}
 .h-ph{display:grid;place-items:center;background:#d9dde3;color:#5b6472;font:600 13px/1.3 "Libre Franklin",sans-serif;text-align:center;padding:8px;box-sizing:border-box}.h-ph2{aspect-ratio:16/9;width:100%}
+.h-sect{font:800 20px/1 "Libre Franklin",sans-serif;margin:0 0 18px}
+.h-frases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.h-frase{margin:0;padding-top:4px}.h-frase blockquote{margin:0;position:relative;padding-top:30px}
+.h-frase blockquote::before{content:"\201C";position:absolute;top:-14px;left:-4px;font:700 72px/1 "Source Serif 4",Georgia,serif;color:#1f3f73}
+.h-frase blockquote a{font:italic 400 23px/1.3 "Source Serif 4",Georgia,serif;color:#111}
+.h-frase figcaption{font:600 14px/1.35 "Libre Franklin",sans-serif;color:#111;margin-top:12px}
+.h-grande{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:34px}
+.h-gmain img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer}
+.h-gmain .h-k{margin-top:12px;font-size:17px;color:#1f3f73}.h-gmain h3{font:700 40px/1.1 "Source Serif 4",Georgia,serif;margin:4px 0 12px}.h-gmain h3 a{color:#111;cursor:pointer}
+.h-baj{font:400 18px/1.45 "Source Serif 4",Georgia,serif;color:#333;margin:0 0 10px;max-width:760px}
+.h-glat h4{font:400 25px/1.22 "Source Serif 4",Georgia,serif;margin:12px 0 8px}.h-glat h4 a{color:#111}.h-glat .h-dots{margin:18px 0}
+@media (max-width:900px){.h-frases{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.h-frases,.h-grande{grid-template-columns:1fr}.h-gmain h3{font-size:28px}}
 </style>
 </head>
 <body>
@@ -356,7 +369,17 @@ function portada(){
     return `<article class="h-chica"><a ${link(r)}><span class="h-ph h-ph2">Foto de ${esc(r.m)}</span></a><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)} · ${esc(r.p)} ${tagL(r)}</p>${o ? `<p class="h-rel3">— <a ${link(o)}>${T(o)}</a> ${tagL(o)}</p>` : '<p></p>'}</article>`; }).join('');
   const paises = PAISES.filter(p => p !== 'Argentina').map(p => { const x = top(p,'der') || top(p,'izq'); if (!x) return ''; const y = x.o === 'der' ? top(p,'izq') : null;
      return `<article class="h-pais"><p class="h-k"><a href="#${slug(p)}">${esc(p)}</a></p><h4><a ${link(x)}>${T(x)}</a></h4><p class="h-by">${esc(x.m)} ${tagL(x)}</p>${y ? `<p class="h-rel2">— <a ${link(y)}>${T(y)}</a> <span class="h-by">${esc(y.m)}</span> ${tagL(y)}</p>` : ''}</article>`; }).join('');
-  document.getElementById('main').innerHTML = `<div class="opH">${banda}<hr class="h-dots">${lead}<hr class="h-dots"><div class="h-fila">${fila}</div>${fila2 ? `<hr class="h-dots"><div class="h-fila2">${fila2}</div>` : ''}<hr class="h-dots"><div class="h-paises">${paises}</div></div>`;
+    const qre = /[«“"]([^»”"]{22,140})[»”"]/;
+  const frases = []; const vf = new Set();
+  for (const r of rec) { if (frases.length === 4) break; const m = (r.es || r.t).match(qre); if (!m || vf.has(r.p)) continue; vf.add(r.p);
+    const antes = (r.es || r.t).slice(0, m.index).replace(/[:,\s]+$/, '');
+    frases.push(`<figure class="h-frase"><blockquote><a ${link(r)}>${esc(m[1])}</a></blockquote><figcaption>${antes ? esc(antes) + ' · ' : ''}${esc(r.p)}<span class="h-by"> ${esc(r.m)}</span> ${tagL(r)}</figcaption></figure>`); }
+  const g = notas[1] || notas[0];
+  const gf = g ? ((g.fotos||[]).find(x => !x.vertical && !/hemiciclo|probab|comparacion/i.test(x.src)) || (g.fotos||[])[0]) : null;
+  const lat = rec.filter(r => !usados.has(r) && r.p !== 'Argentina').slice(0, 2); lat.forEach(r => usados.add(r));
+  const grande = g ? `<div class="h-grande"><article class="h-gmain"><a ${abre(g)}><img src="${esc(gf ? gf.src : '')}" alt=""></a><p class="h-k">${esc(g.p)}</p><h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}<p class="h-by">Redacción</p></article>
+     <aside class="h-glat">${lat.map(r => `<article><a ${link(r)}><span class="h-ph h-ph2">Foto de ${esc(r.m)}</span></a><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)} · ${esc(r.p)} ${tagL(r)}</p></article>`).join('<hr class="h-dots">')}</aside></div>` : '';
+document.getElementById('main').innerHTML = `<div class="opH">${banda}<hr class="h-dots">${lead}<hr class="h-dots"><div class="h-fila">${fila}</div>${fila2 ? `<hr class="h-dots"><div class="h-fila2">${fila2}</div>` : ''}${frases.length ? `<hr class="h-dots"><h3 class="h-sect">Frases del día</h3><div class="h-frases">${frases.join('')}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}<hr class="h-dots"><div class="h-paises">${paises}</div></div>`;
 }
 function show(){
   const h = location.hash.slice(1);
