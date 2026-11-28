@@ -198,7 +198,15 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .np-cuerpo h6.sub{font:700 25px/1.25 "Source Serif 4",Georgia,serif;margin:36px 0 14px}
 .np-fuentes{border-top:3px solid #111;margin-top:36px;padding-top:12px}.np-fuentes h5{font:800 15px/1 "Libre Franklin",sans-serif;margin:0 0 10px}.np-fuentes li{font:400 14px/1.5 "Libre Franklin",sans-serif;color:#444;margin-bottom:6px}
 .np-tags a{display:inline-block;font:700 14px/1 "Libre Franklin",sans-serif;color:#1f3f73;border:1.5px solid #1f3f73;padding:9px 14px;margin-top:20px}
-.np-lat{position:sticky;top:20px;align-self:start}.np-lat h4,.np-mas h3{font:800 18px/1 "Libre Franklin",sans-serif;border-top:3px solid #111;padding-top:10px;margin:0 0 14px}
+.np-lat{align-self:start}
+.np-lat h4{font:800 18px/1 "Libre Franklin",sans-serif;border-top:3px solid #1f3f73;padding-top:10px;margin:0 0 6px;color:#1f3f73}
+.np-ult ol{list-style:none;margin:0 0 34px;padding:0}.np-ult li{border-bottom:1px solid #e2e2e2;padding:12px 0}
+.np-ult a{display:block;color:#111;cursor:pointer;font:400 17px/1.3 "Source Serif 4",Georgia,serif}.np-ult a:hover{color:#1f3f73}.np-ult i{font-style:normal;color:#888;font-weight:500;margin-left:6px}
+.np-r{display:grid;grid-template-columns:110px 1fr;gap:12px;color:#111;cursor:pointer;padding:12px 0;border-bottom:1px solid #e2e2e2;align-items:start}
+.np-r img,.np-r .np-ph{width:110px;aspect-ratio:4/3;object-fit:cover;display:block}
+.np-ph{background:#d9d9d9;color:#666;font:600 11px/1.2 "Libre Franklin",sans-serif;display:flex!important;align-items:center;justify-content:center;text-align:center;padding:4px}
+.np-r b{font:400 16.5px/1.28 "Source Serif 4",Georgia,serif}.np-r:hover b{color:#1f3f73}
+.np-mas h3{font:800 18px/1 "Libre Franklin",sans-serif;border-top:3px solid #111;padding-top:10px;margin:0 0 14px}
 .np-mini{display:block;color:#111;cursor:pointer;margin-bottom:22px}.np-mini img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:8px}.np-k{display:block;font:700 12.5px/1 "Libre Franklin",sans-serif;color:#1f3f73;margin-bottom:5px}.np-mini b{font:400 18px/1.25 "Source Serif 4",Georgia,serif}
 .np-mas{margin-top:46px}.np-mas-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.np-mas .np-mini b{font-size:21px}
 @media (max-width:900px){.np-grid{grid-template-columns:1fr;gap:20px}.np-lat{position:static}}
@@ -399,6 +407,7 @@ function portada(){
      <aside class="h-glat">${lat.map(r => `<article><a ${link(r)}><span class="h-ph h-ph2">Foto de ${esc(r.m)}</span></a><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)} · ${esc(r.p)} ${tagL(r)}</p></article>`).join('<hr class="h-dots">')}</aside></div>` : '';
 document.getElementById('main').innerHTML = `<div class="opH">${banda}<hr class="h-dots">${lead}<hr class="h-dots"><div class="h-fila">${fila}</div>${fila2 ? `<hr class="h-dots"><div class="h-fila2">${fila2}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}<hr class="h-dots"><div class="h-paises">${paises}</div></div>`;
 }
+const RECOMENDADOS = ['Estados Unidos', 'Argentina', 'Brasil', 'España'];
 function notaPagina(n){
   sel.value = slug(n.p);
   document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.dataset.p === n.p));
@@ -420,7 +429,15 @@ function notaPagina(n){
     <div class="np-grid"><div class="np-cuerpo propia">${cuerpo(resto)}
       ${n.fuentes && n.fuentes.length ? `<div class="np-fuentes"><h5>Fuentes consultadas</h5><ul>${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <p class="np-tags"><a href="#${slug(n.p)}">Más de ${esc(n.p)}</a></p></div>
-      <aside class="np-lat"><h4>Últimas notas</h4>${otras.slice(0, 4).map(mini).join('')}</aside></div>
+      <aside class="np-lat">
+        <section class="np-ult"><h4>Lo último</h4><ol>${otras.slice(0, 6).map(x => `<li><a class="abre-p" role="button" tabindex="0" data-id="${esc(x.id)}"><span class="np-k">${esc(x.p)} <i>${fecha(x.f)}</i></span>${esc(x.titulo)}</a></li>`).join('')}</ol></section>
+        <section class="np-rec"><h4>Te lo recomendamos</h4>${RECOMENDADOS.map(pais => {
+          const pr = PROPIAS.filter(x => x.p === pais && x.id !== n.id).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
+          if (pr) { const f = (pr.fotos||[]).find(y => !y.vertical) || (pr.fotos||[])[0]; return `<a class="np-r abre-p" role="button" tabindex="0" data-id="${esc(pr.id)}">${f ? `<img src="${esc(f.src)}" alt="">` : `<span class="np-ph">Foto</span>`}<span><span class="np-k">${esc(pais)}</span><b>${esc(pr.titulo)}</b></span></a>`; }
+          const r = DATA.filter(x => x.p === pais).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
+          return r ? `<a ${link(r).replace('class="abre"', 'class="np-r abre"')}><span class="np-ph">Foto de ${esc(r.m)}</span><span><span class="np-k">${esc(pais)}</span><b>${T(r)}</b></span></a>` : '';
+        }).join('')}</section>
+      </aside></div>
     ${otras.length ? `<section class="np-mas"><h3>Seguí leyendo</h3><div class="np-mas-g">${otras.slice(0, 3).map(mini).join('')}</div></section>` : ''}
   </article>`;
   window.scrollTo({top: 0});
