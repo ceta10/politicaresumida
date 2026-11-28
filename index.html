@@ -379,7 +379,7 @@ function portada(){
   const lat = rec.filter(r => !usados.has(r) && r.p !== 'Argentina').slice(0, 2); lat.forEach(r => usados.add(r));
   const grande = g ? `<div class="h-grande"><article class="h-gmain"><a ${abre(g)}><img src="${esc(gf ? gf.src : '')}" alt=""></a><p class="h-k">${esc(g.p)}</p><h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}<p class="h-by">Redacción</p></article>
      <aside class="h-glat">${lat.map(r => `<article><a ${link(r)}><span class="h-ph h-ph2">Foto de ${esc(r.m)}</span></a><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)} · ${esc(r.p)} ${tagL(r)}</p></article>`).join('<hr class="h-dots">')}</aside></div>` : '';
-document.getElementById('main').innerHTML = `<div class="opH">${banda}<hr class="h-dots">${lead}<hr class="h-dots"><div class="h-fila">${fila}</div>${fila2 ? `<hr class="h-dots"><div class="h-fila2">${fila2}</div>` : ''}${frases.length ? `<hr class="h-dots"><h3 class="h-sect">Frases del día</h3><div class="h-frases">${frases.join('')}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}<hr class="h-dots"><div class="h-paises">${paises}</div></div>`;
+document.getElementById('main').innerHTML = `<div class="opH">${banda}<hr class="h-dots">${lead}<hr class="h-dots"><div class="h-fila">${fila}</div>${fila2 ? `<hr class="h-dots"><div class="h-fila2">${fila2}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}<hr class="h-dots"><div class="h-paises">${paises}</div></div>`;
 }
 function show(){
   const h = location.hash.slice(1);
