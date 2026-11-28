@@ -398,7 +398,7 @@ function portada(){
   const fila2 = extra.map(r => { const o = rec.find(x => x.p === r.p && x.o !== r.o && !usados.has(x)); if (o) usados.add(o);
     return `<article class="h-chica"><a ${link(r)}><span class="h-ph h-ph2">Foto de ${esc(r.m)}</span></a><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)} · ${esc(r.p)} ${tagL(r)}</p>${o ? `<p class="h-rel3">— <a ${link(o)}>${T(o)}</a> ${tagL(o)}</p>` : '<p></p>'}</article>`; }).join('');
   const paises = PAISES.filter(p => p !== 'Argentina').slice(0, 8).map(p => { const x = top(p,'der') || top(p,'izq'); if (!x) return ''; const y = x.o === 'der' ? top(p,'izq') : null;
-     return `<article class="h-pais"><p class="h-k"><a href="#${slug(p)}">${esc(p)}</a></p><h4><a ${link(x)}>${T(x)}</a></h4><p class="h-by">${esc(x.m)} ${tagL(x)}</p>${y ? `<p class="h-rel2">— <a ${link(y)}>${T(y)}</a> <span class="h-by">${esc(y.m)}</span> ${tagL(y)}</p>` : ''}</article>`; }).join('');
+     return `<article class="h-pais"><p class="h-k"><a href="#${slug(p)}">${esc(p)}</a></p><h4><a ${link(x)}>${T(x)}</a></h4><p class="h-by">${esc(x.m)} ${tagL(x)}</p></article>`; }).join('');
     const qre = /[«“"]([^»”"]{22,140})[»”"]/;
   const frases = []; const vf = new Set();
   for (const r of rec) { if (frases.length === 4) break; const m = (r.es || r.t).match(qre); if (!m || vf.has(r.p)) continue; vf.add(r.p);
