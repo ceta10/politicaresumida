@@ -185,7 +185,7 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .h-glat h4{font:400 25px/1.22 "Source Serif 4",Georgia,serif;margin:12px 0 8px}.h-glat h4 a{color:#111}.h-glat .h-dots{margin:18px 0}
 @media (max-width:900px){.h-frases{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.h-frases,.h-grande{grid-template-columns:1fr}.h-gmain h3{font-size:28px}}
-.np{max-width:1180px;margin:0 auto}
+.np{max-width:1180px;margin:0 auto;--az:#1f5fbf;--ro:#c62f2f}
 .np-migas{font:500 14px/1 "Libre Franklin",sans-serif;color:#666;margin:6px 0 22px}.np-migas a{color:#1f3f73;font-weight:700}.np-migas span{margin:0 6px;color:#999}
 .np-t{font:700 50px/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.015em;margin:0 0 18px;max-width:980px}
 .np-b{font:400 22px/1.45 "Source Serif 4",Georgia,serif;color:#333;margin:0 0 24px;max-width:860px}
@@ -208,6 +208,11 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .np-r b{font:400 16.5px/1.28 "Source Serif 4",Georgia,serif}.np-r:hover b{color:#1f3f73}
 .np-mas h3{font:800 18px/1 "Libre Franklin",sans-serif;border-top:3px solid #111;padding-top:10px;margin:0 0 14px}
 .np-mini{display:block;color:#111;cursor:pointer;margin-bottom:22px}.np-mini img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:8px}.np-k{display:block;font:700 12.5px/1 "Libre Franklin",sans-serif;color:#1f3f73;margin-bottom:5px}.np-mini b{font:400 18px/1.25 "Source Serif 4",Georgia,serif}
+.np-lado{font:700 13px/1 "Libre Franklin",sans-serif;color:#555;margin:0 0 12px}.np-lado .h-l{margin-right:6px}
+.np .orig{display:block;font:italic 400 16px/1.4 "Source Serif 4",Georgia,serif;color:#777;margin:-8px 0 18px}
+.np-bot{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 10px}.np-bot a{font:700 15px/1 "Libre Franklin",sans-serif;padding:13px 18px;border:1.5px solid #1f3f73;color:#1f3f73}.np-bot a.pri{background:#1f3f73;color:#fff}
+.np-pie{font:400 13px/1.45 "Libre Franklin",sans-serif;color:#777}.np-cuerpo .redac{margin-top:30px}
+.np-ph3{width:100%;aspect-ratio:16/9;margin-bottom:8px}
 .np-mas{margin-top:46px}.np-mas-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.np-mas .np-mini b{font-size:21px}
 @media (max-width:900px){.np-grid{grid-template-columns:1fr;gap:20px}.np-lat{position:static}}
 @media (max-width:760px){.np-t{font-size:32px}.np-b{font-size:19px}.np-cuerpo p{font-size:18px}.np-mas-g{grid-template-columns:1fr}}
@@ -251,7 +256,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const slug = p => p.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-');
 const L = {der:'Derecha', izq:'Izquierda'};
 const byDate = (a,b) => b.f.localeCompare(a.f);
-DATA.forEach((r,i) => r.i = i);
+DATA.forEach((r,i) => { r.i = i; r.id = (slug(r.m) + '-' + slug(r.t)).replace(/^-+|-+$/g,'').slice(0, 90); });
 const link = r => `role="button" tabindex="0" class="abre" data-i="${r.i}"`;
 let PROPIAS = [];
 const NOTAS_URL = 'https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/';
@@ -337,9 +342,9 @@ function abrir(r){
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a.abre'); if (!a) return;
-  e.preventDefault(); abrir(DATA[+a.dataset.i]);
+  e.preventDefault(); location.hash = 'titular/' + DATA[+a.dataset.i].id;
 });
-document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('a.abre'); if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrir(DATA[+a.dataset.i]); } });
+document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('a.abre'); if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = 'titular/' + DATA[+a.dataset.i].id; } });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 const T = r => esc(r.es || r.t);
 const O = r => r.es ? `<span class="orig" lang="${r.l||'en'}" dir="${r.l==='he'?'rtl':'ltr'}">Original: ${esc(r.t)}</span>` : '';
@@ -406,6 +411,30 @@ function portada(){
      <aside class="h-glat">${lat.map(r => `<article><a ${link(r)}><span class="h-ph h-ph2">Foto de ${esc(r.m)}</span></a><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)} · ${esc(r.p)} ${tagL(r)}</p></article>`).join('<hr class="h-dots">')}</aside></div>` : '';
 document.getElementById('main').innerHTML = `<div class="opH">${banda}<hr class="h-dots">${lead}<hr class="h-dots"><div class="h-fila">${fila}</div>${fila2 ? `<hr class="h-dots"><div class="h-fila2">${fila2}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}<hr class="h-dots"><div class="h-paises">${paises}</div></div>`;
 }
+
+function lateral(idExcl, iExcl){
+  const otras = [...PROPIAS].filter(x => x.id !== idExcl).sort((a, b) => (b.f||'').localeCompare(a.f||''));
+  const n = { id: idExcl };
+  const DATAx = DATA.filter(x => x.i !== iExcl);
+  return `<aside class="np-lat">
+        <section class="np-ult"><h4>Lo último</h4><ol>${(() => {
+          const propias = otras.slice(0, 5).map(x => `<li><a class="abre-p" role="button" tabindex="0" data-id="${esc(x.id)}"><span class="np-k">${esc(x.p)} <i>${fecha(x.f)}</i></span>${esc(x.titulo)}</a></li>`);
+          const tit = [...DATAx].sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, 5 - propias.length).map(r => `<li><a ${link(r)}><span class="np-k">${esc(r.p)} <i>${fecha(r.f)}</i></span>${T(r)}</a></li>`);
+          return propias.concat(tit).join('');
+        })()}</ol></section>
+        <section class="np-rec"><h4>Te lo recomendamos</h4>${(() => {
+          const usadas = new Set([n.id]), usadosT = new Set([...DATAx].sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, Math.max(0, 5 - otras.length)).map(r => r.i)), items = [];
+          for (let vuelta = 0; vuelta < 5 && items.length < 5; vuelta++) for (const pais of RECOMENDADOS) {
+            if (items.length >= 5) break;
+            const pr = PROPIAS.filter(x => x.p === pais && !usadas.has(x.id)).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
+            if (pr) { usadas.add(pr.id); const f = (pr.fotos||[]).find(y => !y.vertical) || (pr.fotos||[])[0]; items.push(`<a class="np-r abre-p" role="button" tabindex="0" data-id="${esc(pr.id)}">${f ? `<img src="${esc(f.src)}" alt="">` : `<span class="np-ph">Foto</span>`}<span><span class="np-k">${esc(pais)}</span><b>${esc(pr.titulo)}</b></span></a>`); continue; }
+            const r = DATAx.filter(x => x.p === pais && !usadosT.has(x.i)).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
+            if (r) { usadosT.add(r.i); items.push(`<a ${link(r).replace('class="abre"', 'class="np-r abre"')}><span class="np-ph">Foto de ${esc(r.m)}</span><span><span class="np-k">${esc(pais)}</span><b>${T(r)}</b></span></a>`); }
+          }
+          return items.join('');
+        })()}</section>
+      </aside>`;
+}
 const RECOMENDADOS = ['Estados Unidos', 'Argentina', 'Brasil', 'España'];
 function notaPagina(n){
   sel.value = slug(n.p);
@@ -428,31 +457,39 @@ function notaPagina(n){
     <div class="np-grid"><div class="np-cuerpo propia">${cuerpo(resto)}
       ${n.fuentes && n.fuentes.length ? `<div class="np-fuentes"><h5>Fuentes consultadas</h5><ul>${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <p class="np-tags"><a href="#${slug(n.p)}">Más de ${esc(n.p)}</a></p></div>
-      <aside class="np-lat">
-        <section class="np-ult"><h4>Lo último</h4><ol>${(() => {
-          const propias = otras.slice(0, 5).map(x => `<li><a class="abre-p" role="button" tabindex="0" data-id="${esc(x.id)}"><span class="np-k">${esc(x.p)} <i>${fecha(x.f)}</i></span>${esc(x.titulo)}</a></li>`);
-          const tit = [...DATA].sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, 5 - propias.length).map(r => `<li><a ${link(r)}><span class="np-k">${esc(r.p)} <i>${fecha(r.f)}</i></span>${T(r)}</a></li>`);
-          return propias.concat(tit).join('');
-        })()}</ol></section>
-        <section class="np-rec"><h4>Te lo recomendamos</h4>${(() => {
-          const usadas = new Set([n.id]), usadosT = new Set([...DATA].sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, Math.max(0, 5 - otras.length)).map(r => r.i)), items = [];
-          for (let vuelta = 0; vuelta < 5 && items.length < 5; vuelta++) for (const pais of RECOMENDADOS) {
-            if (items.length >= 5) break;
-            const pr = PROPIAS.filter(x => x.p === pais && !usadas.has(x.id)).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
-            if (pr) { usadas.add(pr.id); const f = (pr.fotos||[]).find(y => !y.vertical) || (pr.fotos||[])[0]; items.push(`<a class="np-r abre-p" role="button" tabindex="0" data-id="${esc(pr.id)}">${f ? `<img src="${esc(f.src)}" alt="">` : `<span class="np-ph">Foto</span>`}<span><span class="np-k">${esc(pais)}</span><b>${esc(pr.titulo)}</b></span></a>`); continue; }
-            const r = DATA.filter(x => x.p === pais && !usadosT.has(x.i)).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
-            if (r) { usadosT.add(r.i); items.push(`<a ${link(r).replace('class="abre"', 'class="np-r abre"')}><span class="np-ph">Foto de ${esc(r.m)}</span><span><span class="np-k">${esc(pais)}</span><b>${T(r)}</b></span></a>`); }
-          }
-          return items.join('');
-        })()}</section>
-      </aside></div>
+      ${lateral(n.id)}</div>
     ${otras.length ? `<section class="np-mas"><h3>Seguí leyendo</h3><div class="np-mas-g">${otras.slice(0, 3).map(mini).join('')}</div></section>` : ''}
+  </article>`;
+  window.scrollTo({top: 0});
+}
+function titularPagina(r){
+  sel.value = slug(r.p);
+  document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.dataset.p === r.p));
+  const url = location.origin + location.pathname + '#titular/' + r.id;
+  const t = encodeURIComponent((r.es || r.t) + ' ' + url);
+  const mas = DATA.filter(x => x.p === r.p && x.i !== r.i).sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, 3);
+  document.getElementById('main').innerHTML = `<article class="np">
+    <div class="np-migas"><a href="#portada">Portada</a> <span>›</span> <a href="#${slug(r.p)}">${esc(r.p)}</a></div>
+    <p class="np-lado"><span class="h-l ${r.o}">${L[r.o]}</span> Titular de ${esc(r.m)}</p>
+    <h1 class="np-t">${T(r)}</h1>${O(r)}
+    <div class="np-meta"><div><span class="np-autor">${esc(r.m)}</span><span class="np-f">${fecha(r.f)} · ${esc(r.p)}</span></div>
+      <div class="np-comp" aria-label="Compartir"><a href="https://wa.me/?text=${t}" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=${t}" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText('${url}'); this.textContent='¡Copiado!'">Copiar enlace</button></div></div>
+    <div class="np-grid"><div class="np-cuerpo">
+      <h6 class="sub">Resumen</h6>${r.r ? `<p>${esc(r.r)}</p>` : `<p>Todavía no cargamos el resumen de esta nota.</p>`}
+      ${notaRedaccion(r)}
+      ${CTX[r.p] ? `<h6 class="sub">Contexto</h6><p>${esc(CTX[r.p])}</p>` : ''}
+      <div class="np-bot">${r.l ? `<a class="pri" href="${esc(tr(r.u))}" target="_blank" rel="noopener">Leer completo en castellano</a>` : ''}<a href="${esc(r.u)}" target="_blank" rel="noopener">Ver nota original en ${esc(r.m)}</a></div>
+      <p class="np-pie">Resumen y contexto de elaboración propia; no reemplazan la nota. ${r.l ? 'La versión en castellano es una traducción automática de Google.' : ''}</p>
+      <p class="np-tags"><a href="#${slug(r.p)}">Más de ${esc(r.p)}</a></p></div>
+      ${lateral(null, r.i)}</div>
+    ${mas.length ? `<section class="np-mas"><h3>Seguí leyendo</h3><div class="np-mas-g">${mas.map(x => `<a ${link(x).replace('class="abre"', 'class="np-mini abre"')}><span class="np-ph np-ph3">Foto de ${esc(x.m)}</span><span class="np-k">${esc(x.p)}</span><b>${T(x)}</b></a>`).join('')}</div></section>` : ''}
   </article>`;
   window.scrollTo({top: 0});
 }
 function show(){
   const h = location.hash.slice(1);
   if (!h || h === 'portada') return portada();
+  if (h.startsWith('titular/')) { const r = DATA.find(x => x.id === h.slice(8)); if (r) return titularPagina(r); }
   if (h.startsWith('nota/')) { const n = PROPIAS.find(x => x.id === h.slice(5)); if (n) return notaPagina(n); if (!propiasCargadas) { document.getElementById('main').innerHTML = '<p class="nota">Cargando la nota…</p>'; return; } }
   const p = PAISES.find(x => slug(x) === h) || PAISES[0];
   sel.value = slug(p);
