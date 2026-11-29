@@ -380,7 +380,7 @@ const O = r => r.es ? `<span class="orig" lang="${r.l||'en'}" dir="${r.l==='he'?
 const firma = r => `<span class="firma"><b>${esc(r.m)}</b> | <span>${fecha(r.f)}</span></span>`;
 const sel = document.getElementById('sel');
 function armarMenu(){
-  document.getElementById('menu').innerHTML = `<a href="#portada" data-p="Portada">Portada</a>` + MENU().map(p => GRUPOS[p] && GRUPOS[p].length > 1
+  document.getElementById('menu').innerHTML = `<a href="#portada" data-p="Portada">Portada</a>` + MENU().map(p => GRUPOS[p]
     ? `<div class="it"><a href="#${slug(p)}" data-p="${esc(p)}" aria-haspopup="true">${esc(p)}</a><div class="drop"><a href="#${slug(p)}" data-d="${esc(p)}">Todo</a>${GRUPOS[p].map(x => `<a href="#${slug(x)}" data-d="${esc(x)}">${esc(x)}</a>`).join('')}</div></div>`
     : `<a href="#${slug(p)}" data-p="${esc(p)}">${esc(p)}</a>`).join('');
   sel.innerHTML = `<option value="portada">Portada</option>` + MENU().map(p => GRUPOS[p] ? `<optgroup label="${esc(p)}"><option value="${slug(p)}">Todo ${esc(p)}</option>${GRUPOS[p].map(x => `<option value="${slug(x)}">${esc(x)}</option>`).join('')}</optgroup>` : `<option value="${slug(p)}">${esc(p)}</option>`).join('');
