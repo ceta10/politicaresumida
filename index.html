@@ -266,7 +266,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const slug = p => p.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-');
 const L = {der:'Derecha', izq:'Izquierda'};
 const byDate = (a,b) => b.f.localeCompare(a.f);
-const GRUPOS = { 'Latam': ['Bolivia','Cuba','Ecuador','El Salvador','Guatemala'], 'Europa': ['Alemania','Reino Unido'] };
+const GRUPOS = { 'Latam': ['Bolivia','Colombia','Cuba','Ecuador','El Salvador','Guatemala','Paraguay','Uruguay'], 'Europa': ['Alemania','Reino Unido'] };
 const grupoDe = p => Object.keys(GRUPOS).find(g => GRUPOS[g].includes(p));
 // orden del menú: cada grupo va después del país indicado
 const DESPUES_DE = { 'Latam': 'Venezuela', 'Europa': 'España' };
