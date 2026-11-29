@@ -255,7 +255,7 @@ nav .menu .mm-g a.mm-c{display:block;padding:0;cursor:pointer}
 </header>
 <nav><div class="w menu" id="menu" aria-label="Secciones"></div></nav>
 <main class="w" id="main"></main>
-<footer class="w"><p>Política Resumida reúne los títulos que publica cada medio, con link a la nota original. La clasificación derecha/izquierda es aproximada; en Cuba y Venezuela el eje real es oposición vs. oficialismo.</p>
+<footer class="w"><p>Política Resumida reúne los títulos que publica cada medio, con link a la nota original.</p>
 <details class="legal" id="aviso-legal"><summary>Aviso legal</summary>
 <p>Los títulos, las notas y las marcas pertenecen a cada medio, que figura junto a cada título con un enlace a la publicación original. Este sitio no reproduce artículos.</p>
 <p>Los resúmenes, las traducciones de los títulos y los textos de contexto son de elaboración propia y no reemplazan la lectura de la nota. Pueden simplificar u omitir matices.</p>
@@ -342,7 +342,7 @@ function notaRedaccion(r){
   const t = r.g && TEMAS[r.g]; if (!t) return '';
   const fuentes = DATA.filter(d => d.g === r.g);
   return `<div class="redac"><h5>Nota de la redacción</h5><h4>${esc(t.titulo)}</h4>${(t.texto||'').split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}
-   <h5>Fuentes</h5><ul class="fuentes">${fuentes.map(d => `<li><span class="lado ${d.o}">${L[d.o]}</span> <a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.m)}: ${T(d)}</a></li>`).join('')}</ul></div>`;
+   <h5>Fuentes</h5><ul class="fuentes">${fuentes.map(d => `<li><a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.m)}: ${T(d)}</a></li>`).join('')}</ul></div>`;
 }
 function fotoHTML(f, cls){ return f ? `<figure class="${cls||''}"><img src="${esc(f.src)}" alt="${esc(f.epi)}" loading="lazy"><figcaption>${esc(f.epi)} <span>${esc(f.cred)}</span></figcaption></figure>` : ''; }
 function cuerpo(n){
@@ -370,7 +370,7 @@ document.addEventListener('click', e => { const a = e.target.closest('.abre-p');
 document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('.abre-p'); if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const n = PROPIAS.find(x => x.id === a.dataset.id); if (n) location.hash = 'nota/' + n.id; } });
 function abrir(r){
   dIn.innerHTML = `<button class="x" aria-label="Cerrar" onclick="ficha.close()">×</button>
-   <div class="lado ${r.o}">${esc(r.p)} · ${L[r.o]}</div><h2>${T(r)}</h2>${O(r)}${firma(r)}
+   <div class="lado">${esc(r.p)}</div><h2>${T(r)}</h2>${O(r)}${firma(r)}
    <h5>Resumen</h5>${r.r ? `<p class="res">${esc(r.r)}</p>` : `<p class="ctx">Todavía no cargamos el resumen de esta nota.</p>`}
    ${notaRedaccion(r)}
    ${CTX[r.p] ? `<h5>Contexto</h5><p class="ctx">${esc(CTX[r.p])}</p>` : ''}
@@ -410,15 +410,15 @@ document.getElementById('menu').addEventListener('mouseover', e => { const it = 
 document.getElementById('menu').addEventListener('focusin', e => { const it = e.target.closest('.it'); if (it && e.target.parentElement === it && !it.contains(e.relatedTarget)) { it.classList.remove('cerrado'); llenarDrop(it); } });
 sel.addEventListener('change', () => { location.hash = sel.value; });
 function apertura(rows, o){
-  if (!rows.length) return `<section class="col ${o}"><div class="lado">${L[o]}</div><p class="vacio">No hay notas recientes de este lado.</p></section>`;
+  if (!rows.length) return `<section class="col ${o}"><p class="vacio">No hay notas recientes de este lado.</p></section>`;
   const [r, ...rest] = rows;
-  return `<section class="col ${o}"><div class="lado">${L[o]}</div><h2><a ${link(r)}>${T(r)}</a></h2>${O(r)}${firma(r)}
+  return `<section class="col ${o}"><h2><a ${link(r)}>${T(r)}</a></h2>${O(r)}${firma(r)}
   <ul class="rel">${rest.slice(0,3).map(x => `<li><div><a ${link(x)}>${T(x)}</a>${O(x)}<span class="firma">${esc(x.m)} | ${fecha(x.f)}</span></div></li>`).join('')}</ul></section>`;
 }
 function todo(rows, o){
-  if (!rows.length) return `<div class="${o}"><h5>${L[o]}</h5><p class="vacio">Sin notas recientes de este lado.</p></div>`;
+  if (!rows.length) return `<div class="${o}"><p class="vacio">Sin notas recientes de este lado.</p></div>`;
   const medios = [...new Set(rows.map(r => r.m))];
-  return `<div class="${o}"><h5>${L[o]}: todos los títulos</h5>` + medios.map(m => `<div class="medio"><h6>${esc(m)}</h6><ul>` +
+  return `<div class="${o}"><h5>Todos los títulos</h5>` + medios.map(m => `<div class="medio"><h6>${esc(m)}</h6><ul>` +
     rows.filter(r => r.m === m).map(r => `<li><time datetime="${r.f}">${fecha(r.f)}</time><div><a ${link(r)}>${T(r)}</a>${O(r)}</div></li>`).join('') + `</ul></div>`).join('') + `</div>`;
 }
 let propiasCargadas = false;
@@ -441,7 +441,7 @@ function portadaPais(p, paises){
   const quedan = () => pool.filter(x => !usados.has(x)).length;
   const foto = n => { const f = (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0]; return f ? f.src : ''; };
   const abre = n => `class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"`;
-  const tagL = r => `<span class="h-l ${r.o}">${L[r.o]}</span>`;
+  const tagL = r => ''; // sin etiqueta derecha/izquierda
   const banda = notas.length ? `<div class="h-banda"><p class="h-bt">Notas de la redacción</p>${notas.slice(0,3).map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${varios ? esc(n.p) + ': ' : ''}${esc(n.titulo)}</a>`).join('')}</div>` : '';
   const d = toma('der') || toma(), i = toma('izq');
   const lead = d ? `<section class="h-lead"><h2><a ${link(d)}>${T(d)}</a></h2><p class="h-by">${esc(d.m)} · ${esc(d.p)} ${tagL(d)}</p>
@@ -474,7 +474,7 @@ function portada(){
   const rec = [...DATA].sort(byDate);
   const foto = n => { const f = (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0]; return f ? f.src : ''; };
   const abre = n => `class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"`;
-  const tagL = r => `<span class="h-l ${r.o}">${L[r.o]}</span>`;
+  const tagL = r => ''; // sin etiqueta derecha/izquierda
   const top = (p, o) => rec.find(r => r.p === p && r.o === o);
   const d = top('Argentina','der'), i = top('Argentina','izq');
   const usados = new Set([d, i]);
@@ -561,7 +561,7 @@ function titularPagina(r){
   const mas = DATA.filter(x => x.p === r.p && x.i !== r.i).sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, 3);
   document.getElementById('main').innerHTML = `<article class="np">
     <div class="np-migas"><a href="#portada">Portada</a> <span>›</span> <a href="#${slug(r.p)}">${esc(r.p)}</a></div>
-    <p class="np-lado"><span class="h-l ${r.o}">${L[r.o]}</span> Titular de ${esc(r.m)}</p>
+    <p class="np-lado">Titular de ${esc(r.m)}</p>
     <h1 class="np-t">${T(r)}</h1>${O(r)}
     <div class="np-meta"><div><span class="np-autor">${esc(r.m)}</span><span class="np-f">${fecha(r.f)} · ${esc(r.p)}</span></div>
       <div class="np-comp" aria-label="Compartir"><a href="https://wa.me/?text=${t}" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=${t}" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText('${url}'); this.textContent='¡Copiado!'">Copiar enlace</button></div></div>
@@ -579,7 +579,7 @@ function titularPagina(r){
 }
 function grupoPagina(g){
   marcar(g); sel.value = slug(g);
-  const tagL = r => `<span class="h-l ${r.o}">${L[r.o]}</span>`;
+  const tagL = r => ''; // sin etiqueta derecha/izquierda
   const bloques = GRUPOS[g].map(p => {
     const der = DATA.filter(d => d.p === p && d.o === 'der').sort(byDate).slice(0, 2);
     const izq = DATA.filter(d => d.p === p && d.o === 'izq').sort(byDate).slice(0, 2);
