@@ -213,6 +213,16 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .np-bot{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 10px}.np-bot a{font:700 15px/1 "Libre Franklin",sans-serif;padding:13px 18px;border:1.5px solid #1f3f73;color:#1f3f73}.np-bot a.pri{background:#1f3f73;color:#fff}
 .np-pie{font:400 13px/1.45 "Libre Franklin",sans-serif;color:#777}.np-cuerpo .redac{margin-top:30px}
 .np-ph3{width:100%;aspect-ratio:16/9;margin-bottom:8px}
+#submenu .sub{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 max(3vw,16px);background:#16305a}
+#submenu .sub a{flex:none;color:#dfe6f2;font:500 14px/1 "Libre Franklin",sans-serif;padding:12px 10px;border-bottom:2px solid transparent}
+#submenu .sub a[aria-current=true]{color:#fff;font-weight:700;border-bottom-color:#fff}
+.g-pag{max-width:1180px;margin:0 auto}.g-t{font:700 44px/1.1 "Source Serif 4",Georgia,serif;margin:28px 0 22px}
+.g-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px;margin-top:10px}
+.g-pais h3{font:800 20px/1 "Libre Franklin",sans-serif;border-top:3px solid #1f3f73;padding-top:10px;margin:0 0 6px}.g-pais h3 a{color:#1f3f73}
+.g-it{border-bottom:1px solid #e2e2e2;padding:12px 0}.g-it h4{font:400 19px/1.28 "Source Serif 4",Georgia,serif;margin:0 0 6px}.g-it h4 a{color:#111}
+.g-mas{display:inline-block;margin-top:12px;font:700 14px/1 "Libre Franklin",sans-serif;color:#1f3f73}
+.g-pag .h-by{font:400 15px/1.3 "Libre Franklin",sans-serif;color:#777;margin:0}.g-pag{--az:#1f5fbf;--ro:#c62f2f}
+@media (max-width:900px){.g-grid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.g-grid{grid-template-columns:1fr}.g-t{font-size:34px}}
 .np-mas{margin-top:46px}.np-mas-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.np-mas .np-mini b{font-size:21px}
 @media (max-width:900px){.np-grid{grid-template-columns:1fr;gap:20px}.np-lat{position:static}}
 @media (max-width:760px){.np-t{font-size:32px}.np-b{font-size:19px}.np-cuerpo p{font-size:18px}.np-mas-g{grid-template-columns:1fr}}
@@ -224,7 +234,7 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 <label>Seleccione: <select id="sel" aria-label="País"></select></label></div>
 <a class="cab" href="/" aria-label="Política Resumida, ir a la portada"><h1>Política Resumida</h1><span class="bar" aria-hidden="true"></span><svg class="isotipo" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r)"><rect width="32" height="64" fill="#1f5fbf"/><rect x="32" width="32" height="64" fill="#c62f2f"/></g><rect x="13" y="17" width="38" height="6" rx="3" fill="#fff"/><rect x="13" y="29" width="30" height="6" rx="3" fill="#fff"/><rect x="13" y="41" width="20" height="6" rx="3" fill="#fff"/></svg></a>
 </header>
-<nav><div class="w menu" id="menu" aria-label="Países"></div></nav>
+<nav><div class="w menu" id="menu" aria-label="Países"></div><div id="submenu"></div></nav>
 <main class="w" id="main"></main>
 <footer class="w"><p>Política Resumida reúne los títulos que publica cada medio, con link a la nota original. La clasificación derecha/izquierda es aproximada; en Cuba y Venezuela el eje real es oposición vs. oficialismo.</p>
 <details class="legal" id="aviso-legal"><summary>Aviso legal</summary>
@@ -256,6 +266,17 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const slug = p => p.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-');
 const L = {der:'Derecha', izq:'Izquierda'};
 const byDate = (a,b) => b.f.localeCompare(a.f);
+const GRUPOS = { 'Latam': ['Bolivia','Cuba','Ecuador','El Salvador','Guatemala'], 'Europa': ['Alemania','Reino Unido'] };
+const grupoDe = p => Object.keys(GRUPOS).find(g => GRUPOS[g].includes(p));
+// orden del menú: cada grupo va después del país indicado
+const DESPUES_DE = { 'Latam': 'Venezuela', 'Europa': 'España' };
+const MENU = () => { const out = []; PAISES.forEach(p => { if (!grupoDe(p)) out.push(p); Object.keys(DESPUES_DE).forEach(g => { if (DESPUES_DE[g] === p) out.push(g); }); }); Object.keys(GRUPOS).forEach(g => { if (!out.includes(g)) out.push(g); }); return out; };
+function marcar(p){
+  const g = grupoDe(p);
+  document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.dataset.p === p || a.dataset.p === g));
+  const sub = document.getElementById('submenu'); const grupo = GRUPOS[p] ? p : g;
+  sub.innerHTML = grupo ? `<div class="w sub"><a href="#${slug(grupo)}" ${grupo === p ? 'aria-current="true"' : ''}>Todo ${esc(grupo)}</a>${GRUPOS[grupo].map(x => `<a href="#${slug(x)}" ${x === p ? 'aria-current="true"' : ''}>${esc(x)}</a>`).join('')}</div>` : '';
+}
 DATA.forEach((r,i) => { r.i = i; r.id = (slug(r.m) + '-' + slug(r.t)).replace(/^-+|-+$/g,'').slice(0, 90); });
 const link = r => `role="button" tabindex="0" class="abre" data-i="${r.i}"`;
 let PROPIAS = [];
@@ -351,8 +372,8 @@ const O = r => r.es ? `<span class="orig" lang="${r.l||'en'}" dir="${r.l==='he'?
 const firma = r => `<span class="firma"><b>${esc(r.m)}</b> | <span>${fecha(r.f)}</span></span>`;
 const sel = document.getElementById('sel');
 function armarMenu(){
-  document.getElementById('menu').innerHTML = `<a href="#portada" data-p="Portada">Portada</a>` + PAISES.map(p => `<a href="#${slug(p)}" data-p="${esc(p)}">${esc(p)}</a>`).join('');
-  sel.innerHTML = `<option value="portada">Portada</option>` + PAISES.map(p => `<option value="${slug(p)}">${esc(p)}</option>`).join('');
+  document.getElementById('menu').innerHTML = `<a href="#portada" data-p="Portada">Portada</a>` + MENU().map(p => `<a href="#${slug(p)}" data-p="${esc(p)}">${esc(p)}</a>`).join('');
+  sel.innerHTML = `<option value="portada">Portada</option>` + MENU().map(p => GRUPOS[p] ? `<optgroup label="${esc(p)}"><option value="${slug(p)}">Todo ${esc(p)}</option>${GRUPOS[p].map(x => `<option value="${slug(x)}">${esc(x)}</option>`).join('')}</optgroup>` : `<option value="${slug(p)}">${esc(p)}</option>`).join('');
 }
 armarMenu();
 sel.addEventListener('change', () => { location.hash = sel.value; });
@@ -378,7 +399,7 @@ function tarjeta(n, grande){
 }
 function portada(){
   sel.value = 'portada';
-  document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.dataset.p === 'Portada'));
+  marcar('Portada');
   const notas = [...PROPIAS].sort((a, b) => (b.f || '').localeCompare(a.f || ''));
   const rec = [...DATA].sort(byDate);
   const foto = n => { const f = (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0]; return f ? f.src : ''; };
@@ -438,7 +459,7 @@ function lateral(idExcl, iExcl){
 const RECOMENDADOS = ['Estados Unidos', 'Argentina', 'Brasil', 'España'];
 function notaPagina(n){
   sel.value = slug(n.p);
-  document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.dataset.p === n.p));
+  marcar(n.p);
   const fotos = n.fotos || [];
   const portadaF = fotos.find(x => !x.vertical) || fotos[0];
   const resto = { ...n, texto: (n.texto||'').split(/\n\s*\n/).filter(x => !(portadaF && x === `[[foto:${fotos.indexOf(portadaF)}]]`)).join('\n\n') };
@@ -464,7 +485,7 @@ function notaPagina(n){
 }
 function titularPagina(r){
   sel.value = slug(r.p);
-  document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.dataset.p === r.p));
+  marcar(r.p);
   const url = location.origin + location.pathname + '#titular/' + r.id;
   const t = encodeURIComponent((r.es || r.t) + ' ' + url);
   const mas = DATA.filter(x => x.p === r.p && x.i !== r.i).sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, 3);
@@ -486,14 +507,27 @@ function titularPagina(r){
   </article>`;
   window.scrollTo({top: 0});
 }
+function grupoPagina(g){
+  marcar(g); sel.value = slug(g);
+  const tagL = r => `<span class="h-l ${r.o}">${L[r.o]}</span>`;
+  const bloques = GRUPOS[g].map(p => {
+    const der = DATA.filter(d => d.p === p && d.o === 'der').sort(byDate).slice(0, 2);
+    const izq = DATA.filter(d => d.p === p && d.o === 'izq').sort(byDate).slice(0, 2);
+    const rows = [...der, ...izq].sort(byDate);
+    if (!rows.length && !PROPIAS.some(n => n.p === p)) return '';
+    return `<section class="g-pais"><h3><a href="#${slug(p)}">${esc(p)}</a></h3>${rows.map(r => `<article class="g-it"><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)} ${tagL(r)}</p></article>`).join('')}<a class="g-mas" href="#${slug(p)}">Más de ${esc(p)}</a></section>`;
+  }).join('');
+  document.getElementById('main').innerHTML = `<div class="g-pag"><h1 class="g-t">${esc(g)}</h1>${GRUPOS[g].map(p => destacadas(p)).join('')}<div class="g-grid">${bloques}</div></div>`;
+}
 function show(){
   const h = location.hash.slice(1);
   if (!h || h === 'portada') return portada();
+  const gr = Object.keys(GRUPOS).find(g => slug(g) === h); if (gr) return grupoPagina(gr);
   if (h.startsWith('titular/')) { const r = DATA.find(x => x.id === h.slice(8)); if (r) return titularPagina(r); }
   if (h.startsWith('nota/')) { const n = PROPIAS.find(x => x.id === h.slice(5)); if (n) return notaPagina(n); if (!propiasCargadas) { document.getElementById('main').innerHTML = '<p class="nota">Cargando la nota…</p>'; return; } }
   const p = PAISES.find(x => slug(x) === h) || PAISES[0];
   sel.value = slug(p);
-  document.querySelectorAll('#menu a').forEach(a => a.setAttribute('aria-current', a.dataset.p === p));
+  marcar(p);
   const der = DATA.filter(d => d.p === p && d.o === 'der').sort(byDate);
   const izq = DATA.filter(d => d.p === p && d.o === 'izq').sort(byDate);
   const otras = PAISES.filter(x => x !== p).map(x => DATA.filter(d => d.p === x).sort(byDate)[0]).filter(Boolean).sort(byDate).slice(0, 5);
