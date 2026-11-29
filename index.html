@@ -243,6 +243,19 @@ nav .menu .mm-g a.mm-c{display:block;padding:0;cursor:pointer}
 .g-mas{display:inline-block;margin-top:12px;font:700 14px/1 "Libre Franklin",sans-serif;color:#1f3f73}
 .g-pag .h-by{font:400 15px/1.3 "Libre Franklin",sans-serif;color:#777;margin:0}.g-pag{--az:#1f5fbf;--ro:#c62f2f}
 @media (max-width:900px){.g-grid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.g-grid{grid-template-columns:1fr}.g-t{font-size:34px}}
+.tb{max-width:900px;margin:0 auto;padding:30px 0 60px}.tb h1{font:700 44px/1.1 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+.tb-sub{font:400 16px/1.5 "Libre Franklin",sans-serif;color:#666;margin:0 0 26px}
+.tb-res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}.tb-res div{background:#eef2f8;padding:18px 20px}
+.tb-res b{display:block;font:800 38px/1 "Libre Franklin",sans-serif;color:#1f3f73}.tb-res span{font:500 14px/1.3 "Libre Franklin",sans-serif;color:#555}
+.tb h2{font:800 18px/1 "Libre Franklin",sans-serif;border-top:3px solid #1f3f73;padding-top:10px;margin:30px 0 6px;color:#1f3f73}
+.tb-f summary{display:grid;grid-template-columns:1fr 90px 1fr 90px;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #e2e2e2;cursor:pointer;list-style:none;font:500 17px/1.2 "Libre Franklin",sans-serif}
+.tb-f summary::-webkit-details-marker{display:none}.tb-n::before{content:"›";display:inline-block;width:16px;color:#1f3f73;transition:transform .15s}.tb-f[open] .tb-n::before{transform:rotate(90deg)}
+.tb-c{font-weight:800;text-align:right}.tb-c i{font-style:normal;font-weight:400;color:#888}
+.tb-b{height:10px;background:#e4e7ec;display:block}.tb-b span{display:block;height:100%;background:#1f3f73}.tb-b span.ok{background:#2e7d4f}.tb-b.vacia{background:none}
+.tb-x{font-size:14px;color:#666;text-align:right}
+.tb-f ol{margin:8px 0 14px;padding-left:40px}.tb-f li{padding:6px 0;font:400 16px/1.35 "Source Serif 4",Georgia,serif}.tb-f li a{color:#111}.tb-f li span{font:400 13px "Libre Franklin",sans-serif;color:#888;margin-left:6px}
+.tb-v{margin:8px 0 14px 16px;color:#888;font:400 15px "Libre Franklin",sans-serif}.tb-e{font:400 15px/1.8 "Libre Franklin",sans-serif}
+@media (max-width:600px){.tb-res{grid-template-columns:1fr}.tb-f summary{grid-template-columns:1fr 70px;}.tb-b,.tb-x{grid-column:span 1}}
 .np-mas{margin-top:46px}.np-mas-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.np-mas .np-mini b{font-size:21px}
 @media (max-width:900px){.np-grid{grid-template-columns:1fr;gap:20px}.np-lat{position:static}}
 @media (max-width:760px){.np-t{font-size:32px}.np-b{font-size:19px}.np-cuerpo p{font-size:18px}.np-mas-g{grid-template-columns:1fr}}
@@ -590,9 +603,41 @@ function grupoPagina(g){
   }).join('');
   document.getElementById('main').innerHTML = `<div class="g-pag"><h1 class="g-t">${esc(g)}</h1>${GRUPOS[g].map(p => destacadas(p)).join('')}<div class="g-grid">${bloques}</div></div>`;
 }
+const METAS = [
+  ['Argentina', ['Argentina']], ['España', ['España']], ['Israel', ['Israel']], ['Estados Unidos', ['Estados Unidos']],
+  ['Resto de Medio Oriente', ['Irán','Líbano','Siria','Arabia Saudita']], ['Chile', ['Chile']], ['Uruguay', ['Uruguay']], ['Alemania', ['Alemania']]
+];
+const META_POR_SECCION = 16;
+function tableroPagina(){
+  marcar(''); sel.value = '';
+  const porPais = p => PROPIAS.filter(n => n.p === p).sort((a, b) => (b.f||'').localeCompare(a.f||''));
+  const conMeta = new Set(METAS.flatMap(m => m[1]));
+  const otras = [...new Set(PROPIAS.map(n => n.p))].filter(p => !conMeta.has(p)).map(p => [p, [p]]);
+  const fila = ([nombre, paises], meta) => {
+    const ns = paises.flatMap(porPais).sort((a, b) => (b.f||'').localeCompare(a.f||''));
+    const pct = meta ? Math.min(100, Math.round(ns.length / meta * 100)) : 0;
+    return `<details class="tb-f"><summary><span class="tb-n">${esc(nombre)}</span><span class="tb-c">${ns.length}${meta ? ` <i>de ${meta}</i>` : ''}</span>
+      ${meta ? `<span class="tb-b"><span style="width:${pct}%" class="${ns.length >= meta ? 'ok' : ''}"></span></span><span class="tb-x">${ns.length >= meta ? 'Completa' : 'Faltan ' + (meta - ns.length)}</span>` : '<span class="tb-b vacia"></span><span class="tb-x">Sin meta</span>'}</summary>
+      ${ns.length ? `<ol>${ns.map(n => `<li><a href="#nota/${esc(n.id)}">${esc(n.titulo)}</a> <span>${paises.length > 1 ? esc(n.p) + ' · ' : ''}${fecha(n.f)}</span></li>`).join('')}</ol>` : '<p class="tb-v">Todavía no hay notas.</p>'}</details>`;
+  };
+  const total = METAS.reduce((t, m) => t + Math.min(META_POR_SECCION, m[1].flatMap(porPais).length), 0), metaTotal = METAS.length * META_POR_SECCION;
+  document.getElementById('main').innerHTML = `<div class="tb"><h1>Tablero de notas</h1>
+    <p class="tb-sub">Notas de la redacción publicadas en cada sección. Se actualiza solo cada vez que se publica una nota.</p>
+    <div class="tb-res"><div><b>${total}</b><span>de ${metaTotal} para completar las metas</span></div><div><b>${PROPIAS.length}</b><span>notas publicadas en total</span></div><div><b id="tb-espera">…</b><span>esperando revisión</span></div></div>
+    <h2>Secciones con meta</h2>${METAS.map(m => fila(m, META_POR_SECCION)).join('')}
+    ${otras.length ? `<h2>Otras secciones</h2>${otras.map(m => fila(m, 0)).join('')}` : ''}
+    <div id="tb-lista"></div></div>`;
+  window.scrollTo({top: 0});
+  fetch('https://api.github.com/repos/ceta10/politicaresumida-notas/contents/entrada').then(r => r.ok ? r.json() : []).then(l => {
+    const fs = (Array.isArray(l) ? l : []).filter(x => x.type === 'file' && /\.(docx|md)$/i.test(x.name));
+    const b = document.getElementById('tb-espera'); if (!b) return; b.textContent = fs.length;
+    if (fs.length) document.getElementById('tb-lista').innerHTML = `<h2>Esperando revisión</h2><ul class="tb-e">${fs.map(x => `<li>${esc(x.name)}</li>`).join('')}</ul>`;
+  }).catch(() => { const b = document.getElementById('tb-espera'); if (b) b.textContent = '?'; });
+}
 function show(){
   const h = location.hash.slice(1);
   if (!h || h === 'portada') return portada();
+  if (h === 'tablero') return tableroPagina();
   if (h === 'latam') { location.replace('#america-latina'); return; }
   const gr = Object.keys(GRUPOS).find(g => slug(g) === h); if (gr) return portadaPais(gr, GRUPOS[gr]);
   if (h.startsWith('titular/')) { const r = DATA.find(x => x.id === h.slice(8)); if (r) return titularPagina(r); }
