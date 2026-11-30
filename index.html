@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 a:focus-visible,select:focus-visible{outline:3px solid var(--der);outline-offset:2px}
 .w{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
 .util{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:18px 0 0;font-size:15px}
-.util .sep{color:var(--line)}#elecc{display:block;white-space:nowrap}#elecc .sep{margin:0 10px 0 0}header.w>.util{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header.w>.util::-webkit-scrollbar{display:none}header.w>.util>*{flex:none}#elecc b{font-weight:700}#elecc .ef{color:#666}#elecc .pt{color:#aaa}
+.util .sep{color:var(--line)}#elecc{display:block;white-space:nowrap}#elecc .sep{margin:0 10px 0 0}header.w>.util{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header.w>.util::-webkit-scrollbar{display:none}header.w>.util>*{flex:none}#elecc b{font-weight:700}#elecc .ef{color:#666}#elecc .dn{color:#1f3f73;font-weight:800}#elecc .el-link,#elecc .el-link *{color:inherit;text-decoration:none}#elecc .el-link .dn{color:#1f3f73}#elecc .el-link:hover b:first-child{text-decoration:underline}#elecc .pt{color:#aaa}
 .util label{display:flex;align-items:center;gap:8px}
 select{font:700 14px "Libre Franklin",sans-serif;text-transform:uppercase;height:40px;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.08)}
 .cab{color:inherit;text-decoration:none;display:flex;justify-content:center;align-items:center;gap:16px;padding:26px 0 30px}
@@ -243,6 +243,19 @@ nav .menu .mm-g a.mm-c{display:block;padding:0;cursor:pointer}
 .g-mas{display:inline-block;margin-top:12px;font:700 14px/1 "Libre Franklin",sans-serif;color:#1f3f73}
 .g-pag .h-by{font:400 15px/1.3 "Libre Franklin",sans-serif;color:#777;margin:0}.g-pag{--az:#1f5fbf;--ro:#c62f2f}
 @media (max-width:900px){.g-grid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.g-grid{grid-template-columns:1fr}.g-t{font-size:34px}}
+.cr{max-width:1180px;margin:0 auto;padding:10px 0 50px}.cr h1{font:700 44px/1.1 "Source Serif 4",Georgia,serif;margin:14px 0 8px}
+.cr-sub{font:400 16px/1.5 "Libre Franklin",sans-serif;color:#666;margin:0 0 28px}
+.cr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cr-t{background:#fff;border:1px solid #e2e5ea;border-top:4px solid #1f3f73;padding:20px 22px}
+.cr-t.cr-prim{grid-column:span 3;background:#eef2f8;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:30px}
+.cr-t.cr-prim .cr-r,.cr-t.cr-prim h2,.cr-t.cr-prim .cr-f,.cr-t.cr-prim .cr-x{grid-column:1}.cr-t.cr-prim .cr-n{grid-column:2;grid-row:1/span 4}
+.cr-r{font:700 12px/1 "Libre Franklin",sans-serif;color:#1f3f73;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.cr-t h2{font:700 26px/1.1 "Source Serif 4",Georgia,serif;margin:0 0 14px}.cr-prim h2{font-size:40px}
+.cr-n{display:flex;gap:14px;margin-bottom:14px}.cr-n span{display:flex;flex-direction:column;align-items:center;min-width:54px}
+.cr-n b{font:800 34px/1 "Libre Franklin",sans-serif;color:#1f3f73}.cr-prim .cr-n b{font-size:56px}.cr-n i{font:500 12px/1.4 "Libre Franklin",sans-serif;font-style:normal;color:#666}
+.cr-f{font:600 15px/1.3 "Libre Franklin",sans-serif;margin:0 0 4px}.cr-x{font:400 14px/1.4 "Libre Franklin",sans-serif;color:#555;margin:0}
+.cr-prov{display:inline-block;font-size:11px;font-weight:700;background:#fff4e5;color:#b45309;padding:2px 6px;margin-left:4px}
+@media (max-width:900px){.cr-g{grid-template-columns:1fr 1fr}.cr-t.cr-prim{grid-column:span 2}}@media (max-width:600px){.cr-g{grid-template-columns:1fr}.cr-t.cr-prim{grid-column:span 1;display:block}.cr h1{font-size:32px}}
 .np-mas{margin-top:46px}.np-mas-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.np-mas .np-mini b{font-size:21px}
 @media (max-width:900px){.np-grid{grid-template-columns:1fr;gap:20px}.np-lat{position:static}}
 @media (max-width:760px){.np-t{font-size:32px}.np-b{font-size:19px}.np-cuerpo p{font-size:18px}.np-mas-g{grid-template-columns:1fr}}
@@ -398,7 +411,7 @@ const ELECCIONES = [
 { const M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'], hoy = new Date(); hoy.setHours(0,0,0,0);
   const prox = ELECCIONES.map(([f, p]) => [new Date(f + 'T12:00:00'), p]).filter(([d]) => d >= hoy);
   const el = document.getElementById('elecc');
-  if (prox.length) el.innerHTML = '<span class="sep">|</span><b>Próximas elecciones:</b> ' + prox.map(([d, p]) => `${esc(p)} <span class="ef">${d.getDate()} ${M[d.getMonth()]}${d.getFullYear() !== prox[0][0].getFullYear() ? ' ' + d.getFullYear() : ''}</span>`).join('<span class="pt"> · </span>'); }
+  if (prox.length) el.innerHTML = '<span class="sep">|</span><a class="el-link" href="#elecciones" title="Ver todas las cuentas regresivas"><b>Próximas elecciones:</b> ' + prox.map(([d, p]) => `${esc(p)} <span class="ef">en <b class="dn">${Math.floor((new Date(d.toISOString().slice(0,10) + 'T08:00:00') - new Date()) / 864e5)}</b> días</span>`).join('<span class="pt"> · </span>') + '</a>'; }
 
 function llenarDrop(it){
   const g = it.dataset.g, paises = GRUPOS[g] || [g];
@@ -602,9 +615,46 @@ function grupoPagina(g){
   }).join('');
   document.getElementById('main').innerHTML = `<div class="g-pag"><h1 class="g-t">${esc(g)}</h1>${GRUPOS[g].map(p => destacadas(p)).join('')}<div class="g-grid">${bloques}</div></div>`;
 }
+
+// Próximas elecciones presidenciales del mundo (página #elecciones)
+const ELECCIONES_MUNDO = [
+  { f: '2026-12-05', p: 'Gambia', r: 'África', n: 'Presidenciales' },
+  { f: '2026-12-13', p: 'Haití', r: 'América Latina', n: 'Presidenciales y legislativas, 1ª vuelta', prov: true },
+  { f: '2026-12-27', p: 'Serbia', r: 'Europa', n: 'Presidenciales', prov: true },
+  { f: '2027-01-16', p: 'Nigeria', r: 'África', n: 'Presidenciales y legislativas' },
+  { f: '2027-01-27', p: 'Kirguistán', r: 'Asia', n: 'Presidenciales', prov: true },
+  { f: '2027-01-30', p: 'Alemania', r: 'Europa', n: 'Presidencial indirecta: elige la Asamblea Federal' },
+  { f: '2027-04-18', p: 'Francia', r: 'Europa', n: 'Presidenciales, 1ª vuelta' },
+  { f: '2027-06-27', p: 'Guatemala', r: 'América Latina', n: 'Generales, 1ª vuelta' },
+  { f: '2027-08-10', p: 'Kenia', r: 'África', n: 'Presidenciales y legislativas' },
+  { f: '2027-10-24', p: 'Argentina', r: 'América Latina', n: 'Presidenciales' },
+  { f: '2028-11-07', p: 'Estados Unidos', r: 'América del Norte', n: 'Presidenciales' }
+];
+let relojElecc = null;
+function eleccionesPagina(){
+  marcar('');
+  const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const ahora = new Date();
+  const lista = ELECCIONES_MUNDO.map(e => ({ ...e, d: new Date(e.f + 'T08:00:00') })).filter(e => e.d > ahora).sort((a, b) => a.d - b.d);
+  const tarjeta = e => `<article class="cr-t${e === lista[0] ? ' cr-prim' : ''}" data-f="${e.d.toISOString()}">
+      <p class="cr-r">${esc(e.r)}</p><h2>${esc(e.p)}</h2>
+      <div class="cr-n"><span><b class="cr-d">–</b><i>días</i></span><span><b class="cr-h">–</b><i>horas</i></span><span><b class="cr-m">–</b><i>min</i></span></div>
+      <p class="cr-f">${e.d.getDate()} de ${MES[e.d.getMonth()]} de ${e.d.getFullYear()}${e.prov ? ' <span class="cr-prov">fecha provisional</span>' : ''}</p>
+      <p class="cr-x">${esc(e.n)}</p></article>`;
+  document.getElementById('main').innerHTML = `<div class="cr"><div class="np-migas"><a href="#portada">Portada</a> <span>›</span> Elecciones</div>
+    <h1>Próximas elecciones presidenciales</h1>
+    <p class="cr-sub">Cuánto falta para cada una. Las fechas provisionales todavía pueden cambiar.</p>
+    <div class="cr-g">${lista.map(tarjeta).join('')}</div></div>`;
+  const tic = () => { const t = Date.now(); document.querySelectorAll('.cr-t').forEach(c => { let ms = Math.max(0, new Date(c.dataset.f) - t);
+    const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4);
+    c.querySelector('.cr-d').textContent = d; c.querySelector('.cr-h').textContent = h; c.querySelector('.cr-m').textContent = m; }); };
+  tic(); clearInterval(relojElecc); relojElecc = setInterval(() => { if (!document.querySelector('.cr')) return clearInterval(relojElecc); tic(); }, 15000);
+  window.scrollTo({top: 0});
+}
 function show(){
   const h = location.hash.slice(1);
   if (!h || h === 'portada') return portada();
+  if (h === 'elecciones') return eleccionesPagina();
   if (h === 'latam') { location.replace('#america-latina'); return; }
   const gr = Object.keys(GRUPOS).find(g => slug(g) === h); if (gr) return portadaPais(gr, GRUPOS[gr]);
   if (h.startsWith('titular/')) { const r = DATA.find(x => x.id === h.slice(8)); if (r) return titularPagina(r); }
