@@ -638,7 +638,7 @@ function eleccionesPagina(){
   const lista = ELECCIONES_MUNDO.map(e => ({ ...e, d: new Date(e.f + 'T08:00:00') })).filter(e => e.d > ahora).sort((a, b) => a.d - b.d);
   const tarjeta = e => `<article class="cr-t${e === lista[0] ? ' cr-prim' : ''}" data-f="${e.d.toISOString()}">
       <p class="cr-r">${esc(e.r)}</p><h2>${esc(e.p)}</h2>
-      <div class="cr-n"><span><b class="cr-d">–</b><i>días</i></span><span><b class="cr-h">–</b><i>horas</i></span><span><b class="cr-m">–</b><i>min</i></span></div>
+      <div class="cr-n"><span><b class="cr-d">–</b><i>días</i></span><span><b class="cr-h">–</b><i>horas</i></span><span><b class="cr-m">–</b><i>min</i></span><span><b class="cr-s">–</b><i>seg</i></span></div>
       <p class="cr-f">${e.d.getDate()} de ${MES[e.d.getMonth()]} de ${e.d.getFullYear()}${e.prov ? ' <span class="cr-prov">fecha provisional</span>' : ''}</p>
       <p class="cr-x">${esc(e.n)}</p></article>`;
   document.getElementById('main').innerHTML = `<div class="cr"><div class="np-migas"><a href="#portada">Portada</a> <span>›</span> Elecciones</div>
@@ -646,9 +646,9 @@ function eleccionesPagina(){
     <p class="cr-sub">Cuánto falta para cada una. Las fechas provisionales todavía pueden cambiar.</p>
     <div class="cr-g">${lista.map(tarjeta).join('')}</div></div>`;
   const tic = () => { const t = Date.now(); document.querySelectorAll('.cr-t').forEach(c => { let ms = Math.max(0, new Date(c.dataset.f) - t);
-    const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4);
-    c.querySelector('.cr-d').textContent = d; c.querySelector('.cr-h').textContent = h; c.querySelector('.cr-m').textContent = m; }); };
-  tic(); clearInterval(relojElecc); relojElecc = setInterval(() => { if (!document.querySelector('.cr')) return clearInterval(relojElecc); tic(); }, 15000);
+    const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4); ms -= m * 6e4; const sg = Math.floor(ms / 1e3);
+    c.querySelector('.cr-d').textContent = d; c.querySelector('.cr-h').textContent = h; c.querySelector('.cr-m').textContent = m; c.querySelector('.cr-s').textContent = String(sg).padStart(2, '0'); }); };
+  tic(); clearInterval(relojElecc); relojElecc = setInterval(() => { if (!document.querySelector('.cr')) return clearInterval(relojElecc); tic(); }, 1000);
   window.scrollTo({top: 0});
 }
 function show(){
