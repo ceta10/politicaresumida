@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 a:focus-visible,select:focus-visible{outline:3px solid var(--der);outline-offset:2px}
 .w{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
 .util{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:18px 0 0;font-size:15px}
-.util .sep{color:var(--line)}
+.util .sep{color:var(--line)}#elecc{display:block;white-space:nowrap}#elecc .sep{margin:0 10px 0 0}header.w>.util{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header.w>.util::-webkit-scrollbar{display:none}header.w>.util>*{flex:none}#elecc b{font-weight:700}#elecc .ef{color:#666}#elecc .pt{color:#aaa}
 .util label{display:flex;align-items:center;gap:8px}
 select{font:700 14px "Libre Franklin",sans-serif;text-transform:uppercase;height:40px;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.08)}
 .cab{color:inherit;text-decoration:none;display:flex;justify-content:center;align-items:center;gap:16px;padding:26px 0 30px}
@@ -218,7 +218,7 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 nav .menu{justify-content:safe center;gap:0}
 nav .menu a{font:700 16px/1 "Libre Franklin",sans-serif;padding:18px 22px;letter-spacing:.01em;border-bottom:0}
 nav .menu a[aria-current=true]{background:#fff;color:#1f3f73;border-bottom:0}
-nav{position:relative;z-index:20}.it{display:flex}
+nav{position:relative;z-index:20}nav .menu>*{flex:none}.it{display:flex}
 .drop{visibility:hidden;opacity:0;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:4px solid #1f3f73;transition:visibility 0s .18s,opacity 0s .18s}
 .drop::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:rgba(0,0,0,.38);pointer-events:none}
 nav .menu .it:hover > a,nav .menu .it:focus-within > a{background:#fff;color:#1f3f73}
@@ -250,7 +250,7 @@ nav .menu .mm-g a.mm-c{display:block;padding:0;cursor:pointer}
 </head>
 <body>
 <header class="w">
-<div class="util"><span id="hoy"></span></div>
+<div class="util"><span id="hoy"></span><span id="elecc"></span></div>
 <a class="cab" href="/" aria-label="Política Resumida, ir a la portada"><h1>Política Resumida</h1><span class="bar" aria-hidden="true"></span><svg class="isotipo" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r)"><rect width="32" height="64" fill="#1f5fbf"/><rect x="32" width="32" height="64" fill="#c62f2f"/></g><rect x="13" y="17" width="38" height="6" rx="3" fill="#fff"/><rect x="13" y="29" width="30" height="6" rx="3" fill="#fff"/><rect x="13" y="41" width="20" height="6" rx="3" fill="#fff"/></svg></a>
 </header>
 <nav><div class="w menu" id="menu" aria-label="Secciones"></div></nav>
@@ -390,6 +390,16 @@ const O = r => r.es ? `<span class="orig" lang="${r.l||'en'}" dir="${r.l==='he'?
 const firma = r => `<span class="firma"><b>${esc(r.m)}</b> | <span>${fecha(r.f)}</span></span>`;
 const sel = document.getElementById('sel') || { value: '', innerHTML: '', addEventListener(){} }; // el selector de países se quitó del encabezado
 { const d = new Date(), M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']; document.getElementById('hoy').textContent = d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear(); }
+// Próximas elecciones: se muestran solo las que todavía no pasaron
+const ELECCIONES = [
+  ['2027-01-30', 'Alemania'], ['2027-04-18', 'Francia'], ['2027-06-27', 'Guatemala'],
+  ['2027-10-24', 'Argentina'], ['2028-11-07', 'EE.UU.']
+];
+{ const M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'], hoy = new Date(); hoy.setHours(0,0,0,0);
+  const prox = ELECCIONES.map(([f, p]) => [new Date(f + 'T12:00:00'), p]).filter(([d]) => d >= hoy);
+  const el = document.getElementById('elecc');
+  if (prox.length) el.innerHTML = '<span class="sep">|</span><b>Próximas elecciones:</b> ' + prox.map(([d, p]) => `${esc(p)} <span class="ef">${d.getDate()} ${M[d.getMonth()]}${d.getFullYear() !== prox[0][0].getFullYear() ? ' ' + d.getFullYear() : ''}</span>`).join('<span class="pt"> · </span>'); }
+
 function llenarDrop(it){
   const g = it.dataset.g, paises = GRUPOS[g] || [g];
   const props = PROPIAS.filter(n => paises.includes(n.p)).sort((a, b) => (b.f||'').localeCompare(a.f||''));
