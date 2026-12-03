@@ -268,6 +268,12 @@ nav .menu .mm-g a.mm-c{display:block;padding:0;cursor:pointer}
 .h-art .h-gris{grid-template-columns:1fr!important;align-content:start;padding:0!important}
 .h-art .h-gris .h-lat{width:100%!important;height:auto!important}
 .h-art .h-gris .h-gt{padding:14px 18px 18px}
+
+/* Marco fijo: la foto entera, sin recortes, sobre un fondo desenfocado de la misma foto, para que todas las de una fila midan lo mismo. */
+a[data-fx]{display:block;position:relative;overflow:hidden;aspect-ratio:3/2;background-size:cover;background-position:center;cursor:pointer}
+a[data-fx]::before{content:"";position:absolute;inset:0;backdrop-filter:blur(22px) brightness(.9);-webkit-backdrop-filter:blur(22px) brightness(.9)}
+a[data-fx] img{position:relative;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;min-height:0!important;display:block}
+.h-gmain a[data-fx],.h-glat a[data-fx]{aspect-ratio:16/10}
 </style>
 </head>
 <body>
@@ -470,7 +476,7 @@ function armarPropias(notas, conFranja, vacio){
   const foto = n => { const f = (n.fotos||[]).find(x => !x.vertical && !/hemiciclo|probab|comparacion/i.test(x.src)) || (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0]; return f ? f.src : ''; };
   const abre = n => `class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"`;
   const pais = (n, c) => `<p class="h-k${c ? ' ' + c : ''}"><a href="#${slug(n.p)}">${esc(n.p)}</a></p>`;
-  const img = n => foto(n) ? `<a ${abre(n)}><img src="${esc(foto(n))}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`;
+  const img = n => foto(n) ? `<a ${abre(n)} data-fx style="background-image:url('${esc(foto(n))}')"><img src="${esc(foto(n))}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`;
   if (!notas.length) return `<div class="opH"><p class="h-vacio">${vacio}</p></div>`;
   const pool = [...notas], usadas = new Set();
   const tienePar = x => pool.some(y => y.id !== x.id && !usadas.has(y.id) && y.p === x.p);
@@ -488,7 +494,7 @@ function armarPropias(notas, conFranja, vacio){
   const banda = conFranja ? `<div class="h-banda"><p class="h-bt">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div><hr class="h-dots">` : '';
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
   const lead = `<section class="h-lead">${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : ''}</section>`;
-  const f1 = fila.map(([n, x]) => `<article class="h-art">${img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${x ? `<p class="h-gris">${foto(x) ? `<a ${abre(x)}><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt">${otroPais(n, x)}— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>` : '<p></p>'}</article>`).join('');
+  const f1 = fila.map(([n, x]) => `<article class="h-art">${img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${x ? `<p class="h-gris">${foto(x) ? `<a ${abre(x)} data-fx style="background-image:url('${esc(foto(x))}')"><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt">${otroPais(n, x)}— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>` : '<p></p>'}</article>`).join('');
   const f2 = fila2.map(([n, x]) => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4>${x ? `<p class="h-rel3">— ${otroPais(n, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>` : '<p></p>'}</article>`).join('');
   const grande = g ? `<div class="h-grande"><article class="h-gmain">${img(g)}${pais(g)}<h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}</article>
      <aside class="h-glat">${lat.map(n => `<article>${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4></article>`).join('<hr class="h-dots">')}</aside></div>` : '';
