@@ -151,7 +151,7 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .h-banda a{display:flex;gap:10px;padding:0 18px;border-left:1px dotted #8aa;font:400 16px/1.35 "Libre Franklin",sans-serif;color:#111;cursor:pointer}
 .h-ico{flex:none;width:20px;height:20px;border:1.5px solid #111;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;margin-top:1px}
 .h-dots{border:0;border-top:2px dotted #b9b9b9;margin:22px 0}
-.h-lead{text-align:center}.h-lead h2{font:700 64px/1.07 "Source Serif 4",Georgia,serif;letter-spacing:-.015em;margin:8px auto 14px;max-width:1150px}.h-lead .h-rel{margin-left:auto;margin-right:auto}.h-lead h2 a{color:#111}
+.h-lead{text-align:center}.h-glat img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer}.h-lead .h-k{font-size:17px;margin-top:6px}.h-lead .h-baj{max-width:820px;font-size:20px}.h-kf{margin:12px 0 0!important;font-size:13px!important}.h-art .h-kf+h3,.h-chica .h-kf+h4,.h-glat .h-kf+h4{margin-top:6px!important}.h-lead h2{font:700 64px/1.07 "Source Serif 4",Georgia,serif;letter-spacing:-.015em;margin:8px auto 14px;max-width:1150px}.h-lead .h-rel{margin-left:auto;margin-right:auto}.h-lead h2 a{color:#111}
 .h-by{font:500 15px/1.3 "Libre Franklin",sans-serif;color:#666;margin:0}
 .h-l{display:inline-block;font:700 11px/1 "Libre Franklin",sans-serif;color:#fff;padding:3px 6px;vertical-align:2px;margin-left:4px}.h-l.der{background:var(--az)}.h-l.izq{background:var(--ro)}
 .h-rel{font:700 20px/1.3 "Libre Franklin",sans-serif;margin:16px 0 0;max-width:980px}.h-rel a,.h-gris a,.h-rel2 a{color:#111}
@@ -259,6 +259,12 @@ nav .menu .mm-g a.mm-c{display:block;padding:0;cursor:pointer}
 .np-mas{margin-top:46px}.np-mas-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.np-mas .np-mini b{font-size:21px}
 @media (max-width:900px){.np-grid{grid-template-columns:1fr;gap:20px}.np-lat{position:static}}
 @media (max-width:760px){.np-t{font-size:32px}.np-b{font-size:19px}.np-cuerpo p{font-size:18px}.np-mas-g{grid-template-columns:1fr}}
+
+/* Fotos: nunca recortadas. Se muestran completas, con su proporción original. */
+.destacada img,.home img,.h-glat img,.h-art img,.h-chica img,.h-gmain img,.np-r img,.np-mini img,.mm-c img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
+.h-lat{height:auto!important;min-height:0!important;object-fit:contain!important;align-self:start}
+.h-gris{align-items:start}
+.np-foto img{max-height:680px;width:100%;object-fit:contain!important;background:#f3f3f3}
 </style>
 </head>
 <body>
@@ -268,7 +274,7 @@ nav .menu .mm-g a.mm-c{display:block;padding:0;cursor:pointer}
 </header>
 <nav><div class="w menu" id="menu" aria-label="Secciones"></div></nav>
 <main class="w" id="main"></main>
-<footer class="w"><p>Política Resumida reúne los títulos que publica cada medio, con link a la nota original.</p>
+<footer class="w"><p>Política Resumida publica notas de su propia redacción sobre la política de cada país.</p>
 <details class="legal" id="aviso-legal"><summary>Aviso legal</summary>
 <p>Los títulos, las notas y las marcas pertenecen a cada medio, que figura junto a cada título con un enlace a la publicación original. Este sitio no reproduce artículos.</p>
 <p>Los resúmenes, las traducciones de los títulos y los textos de contexto son de elaboración propia y no reemplazan la lectura de la nota. Pueden simplificar u omitir matices.</p>
@@ -453,8 +459,43 @@ function tarjeta(n, grande){
    <div><div class="lado">${esc(n.seccion || n.p)}</div><h2><a class="abre-p" role="button" tabindex="0" data-id="${id}">${esc(n.titulo)}</a></h2>
    ${n.bajada ? `<p class="bajada">${esc(n.bajada)}</p>` : ''}<span class="firma"><a href="#${slug(n.p)}">${esc(n.p)}</a> | ${fecha(n.f)}</span></div></article>`;
 }
+// Desde diciembre de 2026 el sitio publica solo notas de la redacción: sin titulares de otros medios.
+const SOLO_PROPIAS = true;
+function intercalar(lista){ const orden = [...lista].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
+  const listas = Object.values(grupos), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; }
+function armarPropias(notas, conFranja, vacio){
+  const foto = n => { const f = (n.fotos||[]).find(x => !x.vertical && !/hemiciclo|probab|comparacion/i.test(x.src)) || (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0]; return f ? f.src : ''; };
+  const abre = n => `class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"`;
+  const pais = (n, c) => `<p class="h-k${c ? ' ' + c : ''}"><a href="#${slug(n.p)}">${esc(n.p)}</a></p>`;
+  const img = n => foto(n) ? `<a ${abre(n)}><img src="${esc(foto(n))}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`;
+  if (!notas.length) return `<div class="opH"><p class="h-vacio">${vacio}</p></div>`;
+  const pool = [...notas], usadas = new Set();
+  const tienePar = x => pool.some(y => y.id !== x.id && !usadas.has(y.id) && y.p === x.p);
+  const toma = conPar => { const n = (conPar && pool.find(x => !usadas.has(x.id) && tienePar(x))) || pool.find(x => !usadas.has(x.id)); if (n) usadas.add(n.id); return n; };
+  const pal = n => new Set(((n.titulo || '') + ' ' + (n.bajada || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]{5,}/g) || []);
+  const tema = n => (n.seccion || '').split('·')[1]?.trim().toLowerCase() || '';
+  const parecido = (a, b) => { const A = pal(a); let k = 0; pal(b).forEach(w => { if (A.has(w)) k++; }); return k + (tema(a) && tema(a) === tema(b) ? 3 : 0); };
+  const rel = n => { const c = pool.filter(y => !usadas.has(y.id) && y.id !== n.id && y.p === n.p).sort((x, y) => parecido(n, y) - parecido(n, x)); const x = c[0]; if (x) usadas.add(x.id); return x; };
+  const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
+  const a = pool.slice(0, 8).filter(tienePar).sort((x, y) => mejor(y) - mejor(x))[0] || toma(); usadas.add(a.id); const aR = rel(a);
+  const fila = []; for (let k = 0; k < 3; k++) { const n = toma(true); if (n) fila.push([n, rel(n)]); }
+  const fila2 = []; for (let k = 0; k < 4; k++) { const n = toma(true); if (n) fila2.push([n, rel(n)]); }
+  const g = toma(), lat = [toma(), toma()].filter(Boolean), mas = []; for (let k = 0; k < 8; k++) { const n = toma(); if (n) mas.push(n); }
+  const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
+  const banda = conFranja ? `<div class="h-banda"><p class="h-bt">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div><hr class="h-dots">` : '';
+  const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
+  const lead = `<section class="h-lead">${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : ''}</section>`;
+  const f1 = fila.map(([n, x]) => `<article class="h-art">${img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${x ? `<p class="h-gris">${foto(x) ? `<a ${abre(x)}><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt">${otroPais(n, x)}— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>` : '<p></p>'}</article>`).join('');
+  const f2 = fila2.map(([n, x]) => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4>${x ? `<p class="h-rel3">— ${otroPais(n, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>` : '<p></p>'}</article>`).join('');
+  const grande = g ? `<div class="h-grande"><article class="h-gmain">${img(g)}${pais(g)}<h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}</article>
+     <aside class="h-glat">${lat.map(n => `<article>${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4></article>`).join('<hr class="h-dots">')}</aside></div>` : '';
+  const tira = mas.map(n => `<article class="h-pais">${pais(n)}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4></article>`).join('');
+  return `<div class="opH">${banda}${lead}${f1 ? `<hr class="h-dots"><div class="h-fila">${f1}</div>` : ''}${f2 ? `<hr class="h-dots"><div class="h-fila2">${f2}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}${tira ? `<hr class="h-dots"><div class="h-paises">${tira}</div>` : ''}</div>`;
+}
 function portadaPais(p, paises){
-  paises = paises || [p]; const varios = paises.length > 1;
+  paises = paises || [p];
+  if (SOLO_PROPIAS) { sel.value = slug(p); marcar(p); document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS.filter(n => paises.includes(n.p))), false, `Todavía no hay notas de ${esc(p)}. Pronto vas a encontrarlas acá.`); return; }
+ const varios = paises.length > 1;
   sel.value = slug(p); marcar(p);
   const dp = r => varios ? ` · ${esc(r.p)}` : '';
   const notas = PROPIAS.filter(n => paises.includes(n.p)).sort((a, b) => (b.f || '').localeCompare(a.f || ''));
@@ -494,6 +535,7 @@ function portadaPais(p, paises){
 function portada(){
   sel.value = 'portada';
   marcar('Portada');
+  if (SOLO_PROPIAS) { document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS), true, 'Estamos preparando las primeras notas.'); return; }
   // notas de la redacción intercaladas por país, para que la portada no quede de un solo país
   const notas = (() => { const orden = [...PROPIAS].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
     const listas = Object.values(grupos), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; })();
@@ -532,7 +574,7 @@ document.getElementById('main').innerHTML = `<div class="opH">${banda}<hr class=
 function lateral(idExcl, iExcl){
   const otras = [...PROPIAS].filter(x => x.id !== idExcl).sort((a, b) => (b.f||'').localeCompare(a.f||''));
   const n = { id: idExcl };
-  const DATAx = DATA.filter(x => x.i !== iExcl);
+  const DATAx = SOLO_PROPIAS ? [] : DATA.filter(x => x.i !== iExcl);
   return `<aside class="np-lat">
         <section class="np-ult"><h4>Lo último</h4><ol>${(() => {
           const propias = otras.slice(0, 5).map(x => `<li><a class="abre-p" role="button" tabindex="0" data-id="${esc(x.id)}"><span class="np-k">${esc(x.p)} <i>${fecha(x.f)}</i></span>${esc(x.titulo)}</a></li>`);
