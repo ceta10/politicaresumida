@@ -731,8 +731,8 @@ function show(){
 }
 window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); });
 show();
-var PORTADA_FIJAS = window.PORTADA_FIJAS || {};
-if (!window.PORTADA_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; if (propiasCargadas && (!location.hash.slice(1) || location.hash === '#portada')) show(); }).catch(() => {});
+var PORTADA_FIJAS = window.PR_FIJAS || {};
+if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; if (propiasCargadas && (!location.hash.slice(1) || location.hash === '#portada')) show(); }).catch(() => {});
 fetch(NOTAS_URL + 'propias.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : []).then(lista => {
   if (!Array.isArray(lista)) return;
   PROPIAS = lista.filter(n => n && n.id && n.p && n.titulo).map(n => ({...n, fotos: (n.fotos||[]).map(f => ({...f, src: /^https?:/.test(f.src) ? f.src : NOTAS_URL + f.src}))}));
