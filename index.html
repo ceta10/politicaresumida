@@ -472,13 +472,16 @@ function tarjeta(n, grande){
 const SOLO_PROPIAS = true;
 function intercalar(lista){ const orden = [...lista].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
   const listas = Object.values(grupos), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; }
-function armarPropias(notas, conFranja, vacio){
+function armarPropias(notas, conFranja, vacio, fijas){
+  fijas = fijas || {};
   const foto = n => { const f = (n.fotos||[]).find(x => !x.vertical && !/hemiciclo|probab|comparacion/i.test(x.src)) || (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0]; return f ? f.src : ''; };
   const abre = n => `class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"`;
   const pais = (n, c) => `<p class="h-k${c ? ' ' + c : ''}"><a href="#${slug(n.p)}">${esc(n.p)}</a></p>`;
   const img = n => foto(n) ? `<a ${abre(n)} data-fx style="background-image:url('${esc(foto(n))}')"><img src="${esc(foto(n))}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`;
   if (!notas.length) return `<div class="opH"><p class="h-vacio">${vacio}</p></div>`;
   const pool = [...notas], usadas = new Set();
+  const fija = k => { const n = fijas[k] && notas.find(x => x.id === fijas[k]); return n || null; };
+  Object.values(fijas).forEach(id => usadas.add(id));
   const tienePar = x => pool.some(y => y.id !== x.id && !usadas.has(y.id) && y.p === x.p);
   const toma = conPar => { const n = (conPar && pool.find(x => !usadas.has(x.id) && tienePar(x))) || pool.find(x => !usadas.has(x.id)); if (n) usadas.add(n.id); return n; };
   const pal = n => new Set(((n.titulo || '') + ' ' + (n.bajada || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]{5,}/g) || []);
@@ -486,10 +489,10 @@ function armarPropias(notas, conFranja, vacio){
   const parecido = (a, b) => { const A = pal(a); let k = 0; pal(b).forEach(w => { if (A.has(w)) k++; }); return k + (tema(a) && tema(a) === tema(b) ? 3 : 0); };
   const rel = n => { const c = pool.filter(y => !usadas.has(y.id) && y.id !== n.id && y.p === n.p).sort((x, y) => parecido(n, y) - parecido(n, x)); const x = c[0]; if (x) usadas.add(x.id); return x; };
   const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
-  const a = pool.slice(0, 8).filter(tienePar).sort((x, y) => mejor(y) - mejor(x))[0] || toma(); usadas.add(a.id); const aR = rel(a);
-  const fila = []; for (let k = 0; k < 3; k++) { const n = toma(true); if (n) fila.push([n, rel(n)]); }
-  const fila2 = []; for (let k = 0; k < 4; k++) { const n = toma(true); if (n) fila2.push([n, rel(n)]); }
-  const g = toma(), lat = [toma(), toma()].filter(Boolean), mas = []; for (let k = 0; k < 8; k++) { const n = toma(); if (n) mas.push(n); }
+  const a = fija(2) || pool.filter(x => !usadas.has(x.id)).slice(0, 8).filter(tienePar).sort((x, y) => mejor(y) - mejor(x))[0] || toma(); usadas.add(a.id); const aR = rel(a);
+  const fila = []; for (let k = 0; k < 3; k++) { const n = fija(3 + k) || toma(true); if (n) fila.push([n, rel(n)]); }
+  const fila2 = []; for (let k = 0; k < 4; k++) { const n = fija(6 + k) || toma(true); if (n) fila2.push([n, rel(n)]); }
+  const g = fija(10) || toma(), lat = [fija(11) || toma(), fija(12) || toma()].filter(Boolean), mas = []; for (let k = 0; k < 8; k++) { const n = fija(13 + k) || toma(); if (n) mas.push(n); }
   const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
   const banda = conFranja ? `<div class="h-banda"><p class="h-bt">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div><hr class="h-dots">` : '';
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
@@ -544,7 +547,7 @@ function portadaPais(p, paises){
 function portada(){
   sel.value = 'portada';
   marcar('Portada');
-  if (SOLO_PROPIAS) { document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS), true, 'Estamos preparando las primeras notas.'); return; }
+  if (SOLO_PROPIAS) { document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS), true, 'Estamos preparando las primeras notas.', PORTADA_FIJAS); return; }
   // notas de la redacción intercaladas por país, para que la portada no quede de un solo país
   const notas = (() => { const orden = [...PROPIAS].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
     const listas = Object.values(grupos), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; })();
@@ -728,6 +731,8 @@ function show(){
 }
 window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); });
 show();
+var PORTADA_FIJAS = window.PORTADA_FIJAS || {};
+if (!window.PORTADA_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; if (propiasCargadas && (!location.hash.slice(1) || location.hash === '#portada')) show(); }).catch(() => {});
 fetch(NOTAS_URL + 'propias.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : []).then(lista => {
   if (!Array.isArray(lista)) return;
   PROPIAS = lista.filter(n => n && n.id && n.p && n.titulo).map(n => ({...n, fotos: (n.fotos||[]).map(f => ({...f, src: /^https?:/.test(f.src) ? f.src : NOTAS_URL + f.src}))}));
