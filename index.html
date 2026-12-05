@@ -275,6 +275,7 @@ a[data-fx]::before{content:"";position:absolute;inset:0;backdrop-filter:blur(22p
 a[data-fx] img{position:relative;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;min-height:0!important;display:block}
 .h-gmain a[data-fx],.h-glat a[data-fx]{aspect-ratio:16/10}
 .h-gp{display:block;margin-bottom:6px;font:700 13px var(--sans,'Libre Franklin',Arial,sans-serif)}.h-gp a{color:#1f3f73!important;text-decoration:none}
+.h-lead .h-lbaj{max-width:820px;margin:10px auto 18px;font-size:20px;line-height:1.45}.h-lfoto{display:block;max-width:900px;margin:0 auto;cursor:pointer;text-align:center}.h-lfoto img{width:auto!important;max-width:100%!important;max-height:520px!important;height:auto!important;display:inline-block!important}
 </style>
 </head>
 <body>
@@ -497,7 +498,7 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
   const banda = conFranja ? `<div class="h-banda"><p class="h-bt">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div><hr class="h-dots">` : '';
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
-  const lead = `<section class="h-lead">${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : ''}</section>`;
+  const lead = `<section class="h-lead">${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}</section>`;
   const f1 = fila.map(([n, x]) => `<article class="h-art">${img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${x ? `<p class="h-gris">${foto(x) ? `<a ${abre(x)} data-fx style="background-image:url('${esc(foto(x))}')"><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt"><span class="h-gp"><a href="#${slug(x.p)}">${esc(x.p)}</a></span>— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>` : '<p></p>'}</article>`).join('');
   const f2 = fila2.map(([n, x]) => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4>${x ? `<p class="h-rel3">— ${otroPais(n, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>` : '<p></p>'}</article>`).join('');
   const grande = g ? `<div class="h-grande"><article class="h-gmain">${img(g)}${pais(g)}<h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}</article>
@@ -507,7 +508,7 @@ function armarPropias(notas, conFranja, vacio, fijas){
 }
 function portadaPais(p, paises){
   paises = paises || [p];
-  if (SOLO_PROPIAS) { sel.value = slug(p); marcar(p); document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS.filter(n => paises.includes(n.p))), false, `Todavía no hay notas de ${esc(p)}. Pronto vas a encontrarlas acá.`); return; }
+  if (SOLO_PROPIAS) { sel.value = slug(p); marcar(p); document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS.filter(n => paises.includes(n.p))), false, `Todavía no hay notas de ${esc(p)}. Pronto vas a encontrarlas acá.`, (PORTADA_SECCIONES || {})[slug(p)] || {}); return; }
  const varios = paises.length > 1;
   sel.value = slug(p); marcar(p);
   const dp = r => varios ? ` · ${esc(r.p)}` : '';
@@ -732,8 +733,8 @@ function show(){
 }
 window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); });
 show();
-var PORTADA_FIJAS = window.PR_FIJAS || {};
-if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; if (propiasCargadas && (!location.hash.slice(1) || location.hash === '#portada')) show(); }).catch(() => {});
+var PORTADA_FIJAS = window.PR_FIJAS || {}, PORTADA_SECCIONES = window.PR_SECC || {};
+if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; PORTADA_SECCIONES = (j && j.secciones) || {}; if (propiasCargadas && !location.hash.startsWith('#nota/')) show(); }).catch(() => {});
 fetch(NOTAS_URL + 'propias.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : []).then(lista => {
   if (!Array.isArray(lista)) return;
   PROPIAS = lista.filter(n => n && n.id && n.p && n.titulo).map(n => ({...n, fotos: (n.fotos||[]).map(f => ({...f, src: /^https?:/.test(f.src) ? f.src : NOTAS_URL + f.src}))}));
