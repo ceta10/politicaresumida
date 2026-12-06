@@ -474,8 +474,10 @@ function tarjeta(n, grande){
 }
 // Desde diciembre de 2026 el sitio publica solo notas de la redacción: sin titulares de otros medios.
 const SOLO_PROPIAS = true;
+const PRIO_FIJA = ['Estados Unidos','Argentina','España','Perú','Israel'], LATAM = ['Bolivia','Brasil','Chile','Colombia','Costa Rica','Cuba','Ecuador','El Salvador','Guatemala','Haití','Honduras','México','Nicaragua','Panamá','Paraguay','República Dominicana','Uruguay','Venezuela'], EUROPA = ['Alemania','Francia','Reino Unido','Italia','Portugal','Polonia','Ucrania','Rusia','Hungría','Países Bajos','Bélgica','Suiza','Grecia','Turquía'], MEDIO_ORIENTE = ['Irán','Líbano','Siria','Arabia Saudita','Irak','Jordania','Egipto','Catar','Emiratos Árabes Unidos','Yemen','Palestina','Kuwait'];
+const prioridad = p => { const i = PRIO_FIJA.indexOf(p); return i >= 0 ? i : LATAM.includes(p) ? 5 : EUROPA.includes(p) ? 6 : MEDIO_ORIENTE.includes(p) ? 7 : 8; };
 function intercalar(lista){ const orden = [...lista].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
-  const listas = Object.values(grupos), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; }
+  const listas = Object.values(grupos).sort((x, y) => prioridad(x[0].p) - prioridad(y[0].p)), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; }
 function armarPropias(notas, conFranja, vacio, fijas){
   fijas = fijas || {};
   const foto = n => { const f = (n.fotos||[]).find(x => !x.vertical && !/hemiciclo|probab|comparacion/i.test(x.src)) || (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0]; return f ? f.src : ''; };
@@ -493,7 +495,7 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const parecido = (a, b) => { const A = pal(a); let k = 0; pal(b).forEach(w => { if (A.has(w)) k++; }); return k + (tema(a) && tema(a) === tema(b) ? 3 : 0); };
   const rel = n => { const c = pool.filter(y => !usadas.has(y.id) && y.id !== n.id && y.p === n.p).sort((x, y) => parecido(n, y) - parecido(n, x)); const x = c[0]; if (x) usadas.add(x.id); return x; };
   const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
-  const a = fija(2) || pool.filter(x => !usadas.has(x.id)).slice(0, 8).filter(tienePar).sort((x, y) => mejor(y) - mejor(x))[0] || toma(); usadas.add(a.id); const aR = rel(a);
+  const a = fija(2) || toma(); usadas.add(a.id); const aR = rel(a);
   const fila = []; for (let k = 0; k < 3; k++) { const n = fija(3 + k) || toma(true); if (n) fila.push([n, rel(n)]); }
   const fila2 = []; for (let k = 0; k < 4; k++) { const n = fija(6 + k) || toma(true); if (n) fila2.push([n, rel(n)]); }
   const g = fija(10) || toma(), lat = [fija(11) || toma(), fija(12) || toma()].filter(Boolean), mas = []; for (let k = 0; k < 8; k++) { const n = fija(13 + k) || toma(); if (n) mas.push(n); }
@@ -554,7 +556,7 @@ function portada(){
   if (SOLO_PROPIAS) { document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS), true, 'Estamos preparando las primeras notas.', PORTADA_FIJAS); return; }
   // notas de la redacción intercaladas por país, para que la portada no quede de un solo país
   const notas = (() => { const orden = [...PROPIAS].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
-    const listas = Object.values(grupos), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; })();
+    const listas = Object.values(grupos).sort((x, y) => prioridad(x[0].p) - prioridad(y[0].p)), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; })();
   const rec = [...DATA].sort(byDate);
   const foto = n => { const f = (n.fotos||[]).find(x => !x.vertical) || (n.fotos||[])[0]; return f ? f.src : ''; };
   const abre = n => `class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"`;
