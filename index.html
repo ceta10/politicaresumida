@@ -255,6 +255,11 @@ nav .menu .mm-g a.mm-c{display:block;padding:0;cursor:pointer}
 .cr-n b{font:800 34px/1 "Libre Franklin",sans-serif;color:#1f3f73}.cr-prim .cr-n b{font-size:56px}.cr-n i{font:500 12px/1.4 "Libre Franklin",sans-serif;font-style:normal;color:#666}
 .cr-f{font:600 15px/1.3 "Libre Franklin",sans-serif;margin:0 0 4px}.cr-x{font:400 14px/1.4 "Libre Franklin",sans-serif;color:#555;margin:0}
 .cr-prov{display:inline-block;font-size:11px;font-weight:700;background:#fff4e5;color:#b45309;padding:2px 6px;margin-left:4px}
+a.cr-t{display:block;cursor:pointer;-webkit-tap-highlight-color:rgba(31,63,115,.12)}
+a.cr-t:hover,a.cr-t:focus-visible{border-color:#1f3f73;background:#f4f7fb}
+a.cr-t.cr-prim:hover,a.cr-t.cr-prim:focus-visible{background:#e4eaf3}
+.cr-leer{font:700 13px/1.4 "Libre Franklin",sans-serif;color:#1f3f73;margin:10px 0 0}
+.cr-t.cr-prim .cr-leer{grid-column:1}
 @media (max-width:900px){.cr-g{grid-template-columns:1fr 1fr}.cr-t.cr-prim{grid-column:span 2}}@media (max-width:600px){.cr-g{grid-template-columns:1fr}.cr-t.cr-prim{grid-column:span 1;display:block}.cr h1{font-size:32px}}
 .np-mas{margin-top:46px}.np-mas-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.np-mas .np-mini b{font-size:21px}
 @media (max-width:900px){.np-grid{grid-template-columns:1fr;gap:20px}.np-lat{position:static}}
@@ -679,16 +684,16 @@ function grupoPagina(g){
 // Próximas elecciones presidenciales del mundo (página #elecciones)
 const ELECCIONES_MUNDO = [
   { f: '2026-12-05', p: 'Gambia', r: 'África', n: 'Presidenciales' },
-  { f: '2026-12-13', p: 'Haití', r: 'América Latina', n: 'Presidenciales y legislativas, 1ª vuelta', prov: true },
-  { f: '2026-12-27', p: 'Serbia', r: 'Europa', n: 'Presidenciales', prov: true },
-  { f: '2027-01-16', p: 'Nigeria', r: 'África', n: 'Presidenciales y legislativas' },
-  { f: '2027-01-27', p: 'Kirguistán', r: 'Asia', n: 'Presidenciales', prov: true },
-  { f: '2027-01-30', p: 'Alemania', r: 'Europa', n: 'Presidencial indirecta: elige la Asamblea Federal' },
-  { f: '2027-04-18', p: 'Francia', r: 'Europa', n: 'Presidenciales, 1ª vuelta' },
-  { f: '2027-06-27', p: 'Guatemala', r: 'América Latina', n: 'Generales, 1ª vuelta' },
-  { f: '2027-08-10', p: 'Kenia', r: 'África', n: 'Presidenciales y legislativas' },
-  { f: '2027-10-24', p: 'Argentina', r: 'América Latina', n: 'Presidenciales' },
-  { f: '2028-11-07', p: 'Estados Unidos', r: 'América del Norte', n: 'Presidenciales' }
+  { f: '2027-07-18', p: 'Haití', r: 'América Latina', n: 'Presidenciales y legislativas, 1ª vuelta', nota: 'haiti-elecciones-2027-previa' },
+  { f: '2026-12-27', p: 'Serbia', r: 'Europa', n: 'Presidenciales', prov: true, nota: 'serbia-elecciones-presidenciales-2026-previa' },
+  { f: '2027-01-16', p: 'Nigeria', r: 'África', n: 'Presidenciales y legislativas', nota: 'nigeria-elecciones-2027-previa' },
+  { f: '2027-01-27', p: 'Kirguistán', r: 'Asia', n: 'Presidenciales', prov: true, nota: 'kirguistan-elecciones-presidenciales-2027-previa' },
+  { f: '2027-01-30', p: 'Alemania', r: 'Europa', n: 'Presidencial indirecta: elige la Asamblea Federal', nota: 'alemania-elecciones-presidente-2027-previa' },
+  { f: '2027-04-18', p: 'Francia', r: 'Europa', n: 'Presidenciales, 1ª vuelta', nota: 'francia-elecciones-presidenciales-2027-previa' },
+  { f: '2027-06-27', p: 'Guatemala', r: 'América Latina', n: 'Generales, 1ª vuelta', nota: 'guatemala-elecciones-2027-previa' },
+  { f: '2027-08-10', p: 'Kenia', r: 'África', n: 'Presidenciales y legislativas', nota: 'kenia-elecciones-2027-previa' },
+  { f: '2027-10-24', p: 'Argentina', r: 'América Latina', n: 'Presidenciales', nota: 'argentina-elecciones-2027-previa' },
+  { f: '2028-11-07', p: 'Estados Unidos', r: 'América del Norte', n: 'Presidenciales', nota: 'eeuu-elecciones-presidenciales-2028-previa' }
 ];
 let relojElecc = null;
 function eleccionesPagina(){
@@ -696,11 +701,17 @@ function eleccionesPagina(){
   const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   const ahora = new Date();
   const lista = ELECCIONES_MUNDO.map(e => ({ ...e, d: new Date(e.f + 'T08:00:00') })).filter(e => e.d > ahora).sort((a, b) => a.d - b.d);
-  const tarjeta = e => `<article class="cr-t${e === lista[0] ? ' cr-prim' : ''}" data-f="${e.d.toISOString()}">
+  const hayNota = e => e.nota && PROPIAS.some(n => n.id === e.nota);
+  const tarjeta = e => {
+    const nota = hayNota(e);
+    const tag = nota ? 'a' : 'article';
+    const href = nota ? ` href="#nota/${e.nota}"` : '';
+    return `<${tag} class="cr-t${e === lista[0] ? ' cr-prim' : ''}" data-f="${e.d.toISOString()}"${href}>
       <p class="cr-r">${esc(e.r)}</p><h2>${esc(e.p)}</h2>
       <div class="cr-n"><span><b class="cr-d">–</b><i>días</i></span><span><b class="cr-h">–</b><i>horas</i></span><span><b class="cr-m">–</b><i>min</i></span><span><b class="cr-s">–</b><i>seg</i></span></div>
       <p class="cr-f">${e.d.getDate()} de ${MES[e.d.getMonth()]} de ${e.d.getFullYear()}${e.prov ? ' <span class="cr-prov">fecha provisional</span>' : ''}</p>
-      <p class="cr-x">${esc(e.n)}</p></article>`;
+      <p class="cr-x">${esc(e.n)}</p>${nota ? '<p class="cr-leer">Leer la previa ›</p>' : ''}</${tag}>`;
+  };
   document.getElementById('main').innerHTML = `<div class="cr"><div class="np-migas"><a href="#portada">Portada</a> <span>›</span> Elecciones</div>
     <h1>Próximas elecciones presidenciales</h1>
     <p class="cr-sub">Cuánto falta para cada una. Las fechas provisionales todavía pueden cambiar.</p>
