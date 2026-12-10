@@ -348,11 +348,15 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const slug = p => p.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-');
 const L = {der:'Derecha', izq:'Izquierda'};
 const byDate = (a,b) => b.f.localeCompare(a.f);
-const GRUPOS = { 'América Latina': ['Brasil','Chile','México','Perú','Venezuela','Bolivia','Colombia','Cuba','Ecuador','El Salvador','Guatemala','Paraguay','Uruguay'], 'Europa': ['España','Francia','Alemania','Reino Unido'], 'Medio Oriente': ['Israel','Irán','Líbano','Siria','Arabia Saudita'] };
+const GRUPOS = { 'América Latina': ['Brasil','Chile','México','Perú','Venezuela','Bolivia','Colombia','Cuba','Ecuador','El Salvador','Guatemala','Haití','Paraguay','Uruguay'], 'Europa': ['España','Francia','Alemania','Reino Unido','Serbia'], 'Medio Oriente': ['Israel','Irán','Líbano','Siria','Arabia Saudita'] };
 const grupoDe = p => Object.keys(GRUPOS).find(g => GRUPOS[g].includes(p));
 // orden de la fila de arriba; los países nuevos que no estén en ningún grupo se suman al final
 const ORDEN = ['Argentina', 'América Latina', 'Estados Unidos', 'Europa', 'Medio Oriente'];
-const MENU = () => ORDEN.concat(PAISES.filter(p => !grupoDe(p) && !ORDEN.includes(p)));
+// Menú principal: solo las secciones de ORDEN (sin «Resto del mundo»). Los países sueltos (Serbia, Haití, Nigeria, Kirguistán, Kenia…) NO son entradas del menú:
+// van dentro de su región (las listas GRUPOS de arriba; los que no estén en ninguna lista caen en «Resto del mundo»). Sus notas se ven en la página de su región y en Elecciones.
+const RESTO = 'Resto del mundo';
+const enResto = p => !grupoDe(p) && !ORDEN.includes(p);
+const MENU = () => ORDEN.slice(); // sin países sueltos ni «Resto del mundo» en el menú
 function marcar(p){
   const g = grupoDe(p);
   document.querySelectorAll('#menu > a, #menu .it > a').forEach(a => a.setAttribute('aria-current', a.dataset.p === p || a.dataset.p === g));
@@ -471,7 +475,7 @@ const ELECCIONES = [
   if (prox.length) el.innerHTML = '<span class="sep">|</span><a class="el-link" href="#elecciones" title="Ver todas las cuentas regresivas"><b>Próximas elecciones:</b> ' + prox.map(([d, p]) => `${esc(p)} <span class="ef">en <b class="dn">${Math.floor((new Date(d.toISOString().slice(0,10) + 'T08:00:00') - new Date()) / 864e5)}</b> días</span>`).join('<span class="pt"> · </span>') + '</a>'; }
 
 function llenarDrop(it){
-  const g = it.dataset.g, paises = GRUPOS[g] || [g];
+  const g = it.dataset.g, paises = g === RESTO ? PAISES.filter(enResto) : (GRUPOS[g] || [g]);
   const props = PROPIAS.filter(n => paises.includes(n.p)).sort((a, b) => (b.f||'').localeCompare(a.f||''));
   const tits = DATA.filter(r => paises.includes(r.p)).sort(byDate);
   const vistos = new Set(); const tits1 = tits.filter(r => !vistos.has(r.p) && vistos.add(r.p)); // uno por país primero
@@ -833,6 +837,7 @@ function show(){
   if (h === 'elecciones') return eleccionesPagina();
   if (h === 'latam') { location.replace('#america-latina'); return; }
   const gr = Object.keys(GRUPOS).find(g => slug(g) === h); if (gr) return portadaPais(gr, GRUPOS[gr]);
+  if (h === slug(RESTO)) return portadaPais(RESTO, PAISES.filter(enResto));
   if (h.startsWith('titular/')) { const r = DATA.find(x => x.id === h.slice(8)); if (r) return titularPagina(r); }
   if (h.startsWith('nota/')) { const n = PROPIAS.find(x => x.id === h.slice(5)); if (n) return notaPagina(n); if (!propiasCargadas) { document.getElementById('main').innerHTML = '<p class="nota">Cargando la nota…</p>'; return; } }
   const p = PAISES.find(x => slug(x) === h) || PAISES[0];
