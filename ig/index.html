@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política Resumida · Últimas notas</title>
+<meta name="description" content="Las últimas notas de Política Resumida: política de América Latina, Estados Unidos, Europa y Medio Oriente.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2232%22%20height%3D%2264%22%20fill%3D%22%231f5fbf%22/%3E%3Crect%20x%3D%2232%22%20width%3D%2232%22%20height%3D%2264%22%20fill%3D%22%23c62f2f%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2217%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2229%22%20width%3D%2230%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2241%22%20width%3D%2220%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mut:#666;--line:#e3e3e3;--azul:#1f5fbf;--rojo:#c62f2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Libre Franklin",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.w{max-width:620px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 14px;text-align:center;border-bottom:3px double var(--ink)}
+.cab{display:inline-flex;align-items:center;gap:12px}
+.cab b{font:800 clamp(24px,7vw,34px)/1 "Source Serif 4",Georgia,serif;text-transform:uppercase;letter-spacing:-.02em}
+.cab svg{width:36px;height:36px;flex:none}
+header p{margin:10px 0 0;color:var(--mut);font-size:15px}
+main{padding:8px 0 30px}
+.n{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.n:first-child{grid-template-columns:1fr;gap:10px}
+.f{position:relative;aspect-ratio:1/1;overflow:hidden;background:#eee center/cover no-repeat;border-radius:3px}
+.n:first-child .f{aspect-ratio:16/10}
+.f::before{content:"";position:absolute;inset:0;backdrop-filter:blur(16px) brightness(.92);-webkit-backdrop-filter:blur(16px) brightness(.92)}
+.f img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.k{font:700 12px/1 "Libre Franklin",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--azul);margin:2px 0 6px}
+h2{margin:0;font:700 18px/1.25 "Source Serif 4",Georgia,serif}
+.n:first-child h2{font-size:24px;line-height:1.15}
+.d{margin-top:6px;color:var(--mut);font-size:13px}
+.n:hover h2,.n:focus-visible h2{text-decoration:underline}
+.n:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.todo{display:block;margin:24px 0 0;padding:14px;text-align:center;font-weight:700;border:2px solid var(--ink);border-radius:3px}
+.todo:hover{background:var(--ink);color:var(--bg)}
+.vacio{padding:40px 0;text-align:center;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <a class="cab" href="/" aria-label="Ir a la portada de Política Resumida">
+    <b>Política Resumida</b>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r)"><rect width="32" height="64" fill="#1f5fbf"/><rect x="32" width="32" height="64" fill="#c62f2f"/></g><rect x="13" y="17" width="38" height="6" rx="3" fill="#fff"/><rect x="13" y="29" width="30" height="6" rx="3" fill="#fff"/><rect x="13" y="41" width="20" height="6" rx="3" fill="#fff"/></svg>
+  </a>
+  <p>Las últimas notas. Tocá una para leerla completa.</p>
+</header>
+<main id="lista"><p class="vacio">Cargando las últimas notas…</p></main>
+<a class="todo" href="/">Ver la portada completa</a>
+</div>
+<script>
+const BASE = 'https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/';
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fecha = f => { const [a, m, d] = (f || '').split('-'); return d ? `${+d} ${MESES[+m - 1]}` : ''; };
+const url = s => !s ? '' : /^https?:/.test(s) ? s : BASE + s.replace(/^\//, '');
+function foto(n){
+  const fs = n.fotos || [];
+  const f = fs.find(x => !x.vertical) || fs[0];
+  return f ? url(f.src) : '';
+}
+fetch(BASE + 'propias.json?v=' + Math.floor(Date.now() / 60000))
+  .then(r => r.json())
+  .then(notas => {
+    const lista = (Array.isArray(notas) ? notas : notas.notas || [])
+      .slice().sort((a, b) => (b.f || '').localeCompare(a.f || '')).slice(0, 30);
+    if (!lista.length) throw 0;
+    document.getElementById('lista').innerHTML = lista.map(n => {
+      const src = foto(n);
+      return `<a class="n" href="/#nota/${encodeURIComponent(n.id)}">
+        ${src ? `<span class="f" style="background-image:url('${esc(src)}')"><img src="${esc(src)}" alt="" loading="lazy"></span>` : '<span></span>'}
+        <span><div class="k">${esc(n.p)}</div><h2>${esc(n.titulo)}</h2><div class="d">${fecha(n.f)}</div></span>
+      </a>`;
+    }).join('');
+  })
+  .catch(() => { document.getElementById('lista').innerHTML = '<p class="vacio">No se pudieron cargar las notas. <a href="/" style="text-decoration:underline">Ir a la portada</a></p>'; });
+</script>
+</body>
+</html>
