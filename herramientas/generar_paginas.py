@@ -11,6 +11,7 @@ import os
 import re
 import shutil
 import sys
+import urllib.error
 import urllib.request
 
 BASE = "https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/"
@@ -18,6 +19,7 @@ SITIO = "https://politicaresumida.com"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, "n")
 ID_VALIDO = re.compile(r"^[a-z0-9-]{1,200}$")
+CARDS = BASE + "instagram/x-cards/"  # tarjetas horizontales 1200x630 para fotos verticales
 
 
 def cargar(origen):
@@ -42,27 +44,70 @@ def foto(n):
     return absoluta(f.get("src")) if f else ""
 
 
+def foto_vertical(n):
+    fotos = n.get("fotos") or []
+    f = next((x for x in fotos if not x.get("vertical")), None) or (fotos[0] if fotos else None)
+    return bool(f and f.get("vertical"))
+
+
+def existe_tarjeta(url):
+    """True/False si la tarjeta existe; None si no se pudo saber (error de red, etc.)."""
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        return False if e.code == 404 else None
+    except Exception:
+        return None
+
+
+def tarjeta(n, viejo):
+    """URL de la tarjeta horizontal si la nota tiene foto vertical y la tarjeta existe.
+    Si no se puede comprobar, se conserva lo que ya tenía la página (nunca rompe la generación)."""
+    if os.environ.get("SIN_TARJETAS") or not foto_vertical(n):
+        return ""
+    url = f"{CARDS}{n['id']}.jpg"
+    try:
+        hay = existe_tarjeta(url)
+    except Exception:
+        hay = None
+    if hay is None:
+        hay = bool(viejo) and url in viejo
+    return url if hay else ""
+
+
 def recortar(texto, largo):
     texto = re.sub(r"\s+", " ", texto or "").strip()
     return texto if len(texto) <= largo else texto[: largo - 1].rsplit(" ", 1)[0] + "…"
 
 
-def pagina(n):
+def pagina(n, viejo=None):
     e = lambda s: html.escape(s or "", quote=True)
     nid = n["id"]
     titulo = n.get("titulo", "").strip()
     desc = recortar(n.get("bajada", ""), 200)
     img = foto(n)
+    card = tarjeta(n, viejo)
     url = f"{SITIO}/n/{nid}/"
     destino = f"/#nota/{nid}"
     pais = n.get("p", "")
-    img_tags = (
-        f'<meta property="og:image" content="{e(img)}">\n'
-        f'<meta name="twitter:image" content="{e(img)}">\n'
-        f'<meta name="twitter:card" content="summary_large_image">\n'
-        if img
-        else '<meta name="twitter:card" content="summary">\n'
-    )
+    if card:
+        img_tags = (
+            f'<meta property="og:image" content="{e(card)}">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:image" content="{e(card)}">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+        )
+    else:
+        img_tags = (
+            f'<meta property="og:image" content="{e(img)}">\n'
+            f'<meta name="twitter:image" content="{e(img)}">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+            if img
+            else '<meta name="twitter:card" content="summary">\n'
+        )
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -107,9 +152,9 @@ def main():
         ids.add(n["id"])
         dest = os.path.join(CARPETA, n["id"])
         os.makedirs(dest, exist_ok=True)
-        nuevo = pagina(n)
         ruta = os.path.join(dest, "index.html")
         viejo = open(ruta, encoding="utf-8").read() if os.path.exists(ruta) else None
+        nuevo = pagina(n, viejo)
         if viejo != nuevo:
             with open(ruta, "w", encoding="utf-8") as f:
                 f.write(nuevo)
