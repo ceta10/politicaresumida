@@ -528,17 +528,23 @@ const PRIO_FIJA = ['Estados Unidos','Argentina','España','Perú','Israel'], LAT
 const prioridad = p => { const i = PRIO_FIJA.indexOf(p); return i >= 0 ? i : LATAM.includes(p) ? 5 : EUROPA.includes(p) ? 6 : MEDIO_ORIENTE.includes(p) ? 7 : 8; };
 /* PRIMERA PLANA AUTOMÁTICA (portada). Se recalcula en cada carga con las notas publicadas; no hay ningún slug escrito a mano.
    - Solo notas internacionales: la primera plana NUNCA lleva notas de Argentina (esas van más abajo en la portada).
-   - El dato de fecha de cada nota (f) es por día, así que "más reciente" = día más nuevo; el mismo día = la misma corrida (8, 14 o 20 h) = importancia parecida.
-   - Ventana: el día más nuevo con notas internacionales; si no alcanza para 6 países distintos, se suman días hacia atrás (24 h, 48 h, …).
-   - Orden: fecha más nueva primero; ante igual fecha gana el país con más prioridad: 1) España 2) Estados Unidos 3) Perú 4) Chile 5) Israel 6) Brasil 7) Paraguay 8) El Salvador 9) resto de Europa 10) resto de Medio Oriente 11) el resto. Último desempate: el orden de propias.json.
-   - Principal = la primera. Si el tablero fijó la posición 2 (portada.json, «fijas»), esa es la principal; las demás fijas siguen mandando en su lugar.
-   - Hermana (en negrita debajo de la principal) = nota del mismo país de los últimos 7 días con el título/slug más parecido; si no hay, la más parecida de la ventana de otro país.
-   - Resto: hasta 4 notas, cada una de un país distinto (y distintos de la principal y la hermana). Nunca más de un tema: principal + hermana y nada más. */
+   - El dato de fecha (f) es por día: "más reciente" = día más nuevo. Importancia parecida = el día más nuevo y el día anterior (calendario).
+   - Ventana de la primera plana: empieza en esos dos días; si no alcanza para 6 países distintos, se suman días hacia atrás para completar el resto.
+   - Orden de las notas: fecha más nueva primero; a igual fecha gana el país con más prioridad: 1) España 2) Estados Unidos 3) Perú 4) Chile 5) Israel 6) Brasil 7) Paraguay 8) El Salvador 9) resto de Europa 10) resto de Medio Oriente 11) el resto. Último desempate: el orden de propias.json.
+   - Principal: entre las candidatas de importancia parecida (día más nuevo y día anterior) se prefiere la que tiene HERMANA del mismo tema; entre ellas, el orden de arriba. Solo si ninguna tiene hermana, va la primera del orden sin hermana.
+   - Hermana (en negrita debajo de la principal): SIEMPRE del mismo país y con título/slug realmente parecido (>= PLANA_UMBRAL raíces de palabras clave compartidas, sin palabras vacías ni el nombre del país, últimos 7 días). Nunca una nota de otro país ni de otro tema: si no hay, no se muestra hermana.
+   - Resto: hasta 4 notas, cada una de un país distinto (y distinto del de la principal y la hermana). Como máximo principal + hermana de un mismo tema. */
 const PLANA_PRIO = ['España','Estados Unidos','Perú','Chile','Israel','Brasil','Paraguay','El Salvador'], PLANA_OTRAS = 4, PLANA_PAISES = PLANA_OTRAS + 2;
 const prioPlana = p => { const i = PLANA_PRIO.indexOf(p); return i >= 0 ? i : EUROPA.includes(p) ? 8 : MEDIO_ORIENTE.includes(p) ? 9 : 10; };
 const PLANA_VACIAS = new Set(['sobre','entre','desde','hasta','porque','cuando','donde','ahora','ademas','tambien','segun','tiene','tienen','nueva','nuevo','nuevos','nuevas','primer','primera','pais','ultimo','despues','antes','tras']);
 const palabrasNota = n => { const sinTilde = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const w = new Set(); (sinTilde((n.titulo || '') + ' ' + (n.bajada || '')).match(/[a-z0-9]{5,}/g) || []).forEach(x => w.add(x)); sinTilde(n.id).split('-').forEach(x => { if (x.length >= 5) w.add(x); }); PLANA_VACIAS.forEach(x => w.delete(x)); return w; };
 const parecidoNotas = (a, b) => { const A = palabrasNota(a); let k = 0; palabrasNota(b).forEach(w => { if (A.has(w)) k++; }); const t = n => (n.seccion || '').split('·')[1]?.trim().toLowerCase() || ''; return k + (t(a) && t(a) === t(b) ? 3 : 0); };
+const PLANA_UMBRAL = 3, PLANA_HERMANA_DIAS = 7; // mínimo de raíces de palabras clave compartidas para que dos notas del mismo país sean "el mismo tema"
+const PLANA_VACIAS_EXTRA = ['para','como','pero','este','esta','estos','estas','sera','sera','son','con','por','una','uno','unos','unas','mas','menos','todos','todas','otro','otra','otros','otras','puede','pueden','hacia','cada','ante','ayer','hoy'];
+const raizNota = w => { for (const suf of ['ciones','cion','es','s']) if (w.endsWith(suf) && w.length - suf.length >= 4) return w.slice(0, -suf.length); return w; };
+const clavesNota = n => { const sinTilde = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const pais = new Set((sinTilde(n.p).match(/[a-z0-9]{4,}/g) || []).map(raizNota)); const w = new Set([...(sinTilde(n.titulo).match(/[a-z0-9]{4,}/g) || []), ...sinTilde(n.id).split('-').filter(x => x.length >= 4)].map(raizNota)); [...PLANA_VACIAS, ...PLANA_VACIAS_EXTRA].forEach(x => w.delete(raizNota(x))); pais.forEach(x => w.delete(x)); return w; };
+const clavesComunes = (a, b) => { const A = clavesNota(a); let k = 0; clavesNota(b).forEach(w => { if (A.has(w)) k++; }); return k; };
+const restaDias = (f, k) => { const t = new Date((f || '1970-01-01') + 'T00:00:00'); t.setDate(t.getDate() - k); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
 function primeraPlana(notas, fijas){
   fijas = fijas || {};
   const dia = n => n.f || '', pos = new Map(notas.map((n, i) => [n.id, i]));
@@ -547,18 +553,30 @@ function primeraPlana(notas, fijas){
   const otrasFijas = new Set(Object.entries(fijas).filter(([k]) => +k !== 2).map(([, id]) => id));
   const cand = notas.filter(n => n.p !== 'Argentina' && !otrasFijas.has(n.id) && (!fijaPrincipal || n.id !== fijaPrincipal.id));
   if (!cand.length && !fijaPrincipal) return {};
+  // Hermana de una nota: otra nota del MISMO país, de los últimos PLANA_HERMANA_DIAS, con >= PLANA_UMBRAL palabras clave compartidas. Sin candidatas así: null.
+  const hermanaDe = a => {
+    const lim = restaDias(dia(a), PLANA_HERMANA_DIAS);
+    const lista = notas.filter(x => x.id !== a.id && x.p === a.p && x.p !== 'Argentina' && !otrasFijas.has(x.id) && dia(x) >= lim)
+      .map(x => [x, clavesComunes(a, x)]).filter(([, k]) => k >= PLANA_UMBRAL)
+      .sort((p, q) => q[1] - p[1] || rank(p[0], q[0]));
+    return lista.length ? lista[0][0] : null;
+  };
+  let principal, hermana;
+  if (fijaPrincipal) { principal = fijaPrincipal; hermana = hermanaDe(principal); }
+  else {
+    const masNuevo = [...new Set(cand.map(dia))].sort().reverse()[0];
+    const reciente = cand.filter(n => dia(n) >= restaDias(masNuevo, 1)).sort(rank); // día más nuevo y día anterior
+    principal = reciente.find(n => hermanaDe(n));
+    hermana = principal ? hermanaDe(principal) : null;
+    if (!principal) principal = reciente[0];
+  }
+  // Ventana para el resto de la primera plana (otros países)
   const dias = [...new Set(cand.map(dia))].sort().reverse();
   let ventana = cand;
   for (const d of dias) { const v = cand.filter(n => dia(n) >= d); ventana = v; if (new Set(v.map(n => n.p)).size >= PLANA_PAISES) break; }
   ventana = [...ventana].sort(rank);
-  const principal = fijaPrincipal || ventana[0];
-  if (!principal) return {};
-  const lim = new Date(dia(principal) + 'T00:00:00'); lim.setDate(lim.getDate() - 7);
-  const mejorDe = lista => lista.map(x => [x, parecidoNotas(principal, x)]).sort((p, q) => q[1] - p[1] || rank(p[0], q[0]))[0]?.[0];
-  const resto = ventana.filter(n => n.id !== principal.id);
-  const hermana = mejorDe(cand.filter(n => n.p === principal.p && n.id !== principal.id && new Date(dia(n) + 'T00:00:00') >= lim)) || mejorDe(resto);
   const usados = new Set([principal.p, hermana && hermana.p]), otras = [];
-  for (const n of resto) { if (otras.length >= PLANA_OTRAS) break; if (n.id === (hermana && hermana.id) || usados.has(n.p)) continue; usados.add(n.p); otras.push(n); }
+  for (const n of ventana) { if (otras.length >= PLANA_OTRAS) break; if (n.id === principal.id || n.id === (hermana && hermana.id) || usados.has(n.p)) continue; usados.add(n.p); otras.push(n); }
   return { principal, hermana, otras };
 }
 function intercalar(lista){ const orden = [...lista].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
