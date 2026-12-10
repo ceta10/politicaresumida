@@ -287,10 +287,6 @@ a[data-fx] img{position:relative;width:100%!important;height:100%!important;aspe
 a[data-fx][data-vert] img{object-fit:cover!important;object-position:top center!important}
 .h-lfoto.h-vert{aspect-ratio:16/9;overflow:hidden;width:100%}
 .h-lfoto.h-vert img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:top center!important;display:block!important}
-/* Titular de tapa: la foto de la nota principal, a todo el ancho y con buena altura en tablet y celular. */
-.h-lead .h-lfoto,.h-lead .h-lfoto.h-vert{max-width:none;width:100%;margin:4px 0 18px;aspect-ratio:3/2;min-height:min(36vh,420px);overflow:hidden;text-align:left}
-.h-lead .h-lfoto img,.h-lead .h-lfoto.h-vert img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:top center!important;display:block!important}
-.np-foto img{max-height:none!important;width:100%;height:auto;object-fit:contain!important}
 </style>
 </head>
 <body>
@@ -537,8 +533,7 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
   const banda = conFranja ? `<div class="h-banda"><p class="h-bt">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div>` : '';
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
-  const fotoLead = foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : '';
-  const lead = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${!aR ? fotoLead : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}`}</section>`;
+  const lead = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}</section>`;
   const f1 = fila.map(([n, x]) => `<article class="h-art">${img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${x ? `<p class="h-gris">${foto(x) ? `<a ${abre(x)} data-fx style="background-image:url('${esc(foto(x))}')"><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt"><span class="h-gp"><a href="#${slug(x.p)}">${esc(x.p)}</a></span>— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>` : '<p></p>'}</article>`).join('');
   const f2 = fila2.map(([n, x]) => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4>${x ? `<p class="h-rel3">— ${otroPais(n, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>` : '<p></p>'}</article>`).join('');
   const grande = g ? `<div class="h-grande"><article class="h-gmain">${img(g)}${pais(g)}<h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}</article>
