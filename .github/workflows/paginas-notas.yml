@@ -1,0 +1,46 @@
+name: Páginas de notas para redes
+
+# Genera n/<id>/index.html con foto, título y bajada de cada nota,
+# para que los links se vean como tarjeta en X, WhatsApp y Facebook.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: paginas-notas
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar páginas
+        run: python3 herramientas/generar_paginas.py
+      - name: Subir cambios
+        id: subir
+        run: |
+          git config user.name "Páginas de notas"
+          git config user.email "actions@users.noreply.github.com"
+          git add n
+          if git diff --cached --quiet; then
+            echo "cambios=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -q -m "Páginas de notas para redes"
+          for i in 1 2 3; do
+            git pull -q --rebase && git push -q && break
+            sleep 5
+          done
+          echo "cambios=si" >> "$GITHUB_OUTPUT"
+      - name: Publicar en GitHub Pages
+        if: steps.subir.outputs.cambios == 'si'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
