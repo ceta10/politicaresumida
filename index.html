@@ -307,6 +307,8 @@ a[data-fx] img,.h-art .h-gris a[data-fx] img.h-lat,a[data-fx][data-vert] img{wid
 .np-foto,.np-cuerpo figure{text-align:center}
 .np-foto img,.np-cuerpo figure img,.propia figure img{display:block!important;margin:0 auto!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:var(--foto-max-nota)!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important}
 .np-foto figcaption,.np-cuerpo figure figcaption{text-align:center}
+/* Primera plana: la nota hermana va en negrita, centrada, debajo de la principal. */
+.h-lead .h-hermana{margin:18px auto 0;font-weight:700}.h-lead .h-hermana a{font-weight:700}
 </style>
 </head>
 <body>
@@ -521,9 +523,44 @@ function tarjeta(n, grande){
 }
 // Desde diciembre de 2026 el sitio publica solo notas de la redacción: sin titulares de otros medios.
 const SOLO_PROPIAS = true;
-const PRIMERA_PLANA = ['israel-eisenkot-anuncia-gobierno','israel-quien-es-gadi-eisenkot','israel-netanyahu-aliados-frenan-eisenkot','israel-eisenkot-agenda-gaza-iran','israel-eisenkot-gobierno-minoria-voto-kneset']; // primera plana de la portada: el primer slug es el titular; el resto va debajo. Lista vacía = portada normal.
-const PRIO_FIJA = ['Estados Unidos','Argentina','España','Perú','Israel'], LATAM = ['Bolivia','Brasil','Chile','Colombia','Costa Rica','Cuba','Ecuador','El Salvador','Guatemala','Haití','Honduras','México','Nicaragua','Panamá','Paraguay','República Dominicana','Uruguay','Venezuela'], EUROPA = ['Alemania','Francia','Reino Unido','Italia','Portugal','Polonia','Ucrania','Rusia','Hungría','Países Bajos','Bélgica','Suiza','Grecia','Turquía'], MEDIO_ORIENTE = ['Irán','Líbano','Siria','Arabia Saudita','Irak','Jordania','Egipto','Catar','Emiratos Árabes Unidos','Yemen','Palestina','Kuwait'];
+const PRIMERA_PLANA = []; // SIEMPRE vacía: la primera plana se arma sola (ver primeraPlana). Nunca escribir slugs acá; si hay que fijar algo, lo fija el director desde el tablero (portada.json, «fijas»). Si alguien la llena, manda sobre el armado automático: el primer slug es el titular y el resto va debajo.
+const PRIO_FIJA = ['Estados Unidos','Argentina','España','Perú','Israel'], LATAM = ['Bolivia','Brasil','Chile','Colombia','Costa Rica','Cuba','Ecuador','El Salvador','Guatemala','Haití','Honduras','México','Nicaragua','Panamá','Paraguay','República Dominicana','Uruguay','Venezuela'], EUROPA = ['Alemania','Francia','Reino Unido','Italia','Portugal','Polonia','Ucrania','Rusia','Hungría','Países Bajos','Bélgica','Suiza','Grecia','Turquía','Serbia','Rumania','Bulgaria','Croacia','Austria','Suecia','Noruega','Finlandia','Dinamarca','Irlanda','Bielorrusia','Moldavia','Georgia','Albania','Bosnia y Herzegovina','Montenegro','Macedonia del Norte','Kosovo','Eslovaquia','Eslovenia','República Checa','Lituania','Letonia','Estonia'], MEDIO_ORIENTE = ['Irán','Líbano','Siria','Arabia Saudita','Irak','Jordania','Egipto','Catar','Emiratos Árabes Unidos','Yemen','Palestina','Kuwait','Baréin','Omán'];
 const prioridad = p => { const i = PRIO_FIJA.indexOf(p); return i >= 0 ? i : LATAM.includes(p) ? 5 : EUROPA.includes(p) ? 6 : MEDIO_ORIENTE.includes(p) ? 7 : 8; };
+/* PRIMERA PLANA AUTOMÁTICA (portada). Se recalcula en cada carga con las notas publicadas; no hay ningún slug escrito a mano.
+   - Solo notas internacionales: la primera plana NUNCA lleva notas de Argentina (esas van más abajo en la portada).
+   - El dato de fecha de cada nota (f) es por día, así que "más reciente" = día más nuevo; el mismo día = la misma corrida (8, 14 o 20 h) = importancia parecida.
+   - Ventana: el día más nuevo con notas internacionales; si no alcanza para 6 países distintos, se suman días hacia atrás (24 h, 48 h, …).
+   - Orden: fecha más nueva primero; ante igual fecha gana el país con más prioridad: 1) España 2) Estados Unidos 3) Perú 4) Chile 5) Israel 6) Brasil 7) Paraguay 8) El Salvador 9) resto de Europa 10) resto de Medio Oriente 11) el resto. Último desempate: el orden de propias.json.
+   - Principal = la primera. Si el tablero fijó la posición 2 (portada.json, «fijas»), esa es la principal; las demás fijas siguen mandando en su lugar.
+   - Hermana (en negrita debajo de la principal) = nota del mismo país de los últimos 7 días con el título/slug más parecido; si no hay, la más parecida de la ventana de otro país.
+   - Resto: hasta 4 notas, cada una de un país distinto (y distintos de la principal y la hermana). Nunca más de un tema: principal + hermana y nada más. */
+const PLANA_PRIO = ['España','Estados Unidos','Perú','Chile','Israel','Brasil','Paraguay','El Salvador'], PLANA_OTRAS = 4, PLANA_PAISES = PLANA_OTRAS + 2;
+const prioPlana = p => { const i = PLANA_PRIO.indexOf(p); return i >= 0 ? i : EUROPA.includes(p) ? 8 : MEDIO_ORIENTE.includes(p) ? 9 : 10; };
+const PLANA_VACIAS = new Set(['sobre','entre','desde','hasta','porque','cuando','donde','ahora','ademas','tambien','segun','tiene','tienen','nueva','nuevo','nuevos','nuevas','primer','primera','pais','ultimo','despues','antes','tras']);
+const palabrasNota = n => { const sinTilde = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const w = new Set(); (sinTilde((n.titulo || '') + ' ' + (n.bajada || '')).match(/[a-z0-9]{5,}/g) || []).forEach(x => w.add(x)); sinTilde(n.id).split('-').forEach(x => { if (x.length >= 5) w.add(x); }); PLANA_VACIAS.forEach(x => w.delete(x)); return w; };
+const parecidoNotas = (a, b) => { const A = palabrasNota(a); let k = 0; palabrasNota(b).forEach(w => { if (A.has(w)) k++; }); const t = n => (n.seccion || '').split('·')[1]?.trim().toLowerCase() || ''; return k + (t(a) && t(a) === t(b) ? 3 : 0); };
+function primeraPlana(notas, fijas){
+  fijas = fijas || {};
+  const dia = n => n.f || '', pos = new Map(notas.map((n, i) => [n.id, i]));
+  const rank = (x, y) => dia(y).localeCompare(dia(x)) || prioPlana(x.p) - prioPlana(y.p) || pos.get(x.id) - pos.get(y.id);
+  const fijaPrincipal = fijas[2] && notas.find(x => x.id === fijas[2]);
+  const otrasFijas = new Set(Object.entries(fijas).filter(([k]) => +k !== 2).map(([, id]) => id));
+  const cand = notas.filter(n => n.p !== 'Argentina' && !otrasFijas.has(n.id) && (!fijaPrincipal || n.id !== fijaPrincipal.id));
+  if (!cand.length && !fijaPrincipal) return {};
+  const dias = [...new Set(cand.map(dia))].sort().reverse();
+  let ventana = cand;
+  for (const d of dias) { const v = cand.filter(n => dia(n) >= d); ventana = v; if (new Set(v.map(n => n.p)).size >= PLANA_PAISES) break; }
+  ventana = [...ventana].sort(rank);
+  const principal = fijaPrincipal || ventana[0];
+  if (!principal) return {};
+  const lim = new Date(dia(principal) + 'T00:00:00'); lim.setDate(lim.getDate() - 7);
+  const mejorDe = lista => lista.map(x => [x, parecidoNotas(principal, x)]).sort((p, q) => q[1] - p[1] || rank(p[0], q[0]))[0]?.[0];
+  const resto = ventana.filter(n => n.id !== principal.id);
+  const hermana = mejorDe(cand.filter(n => n.p === principal.p && n.id !== principal.id && new Date(dia(n) + 'T00:00:00') >= lim)) || mejorDe(resto);
+  const usados = new Set([principal.p, hermana && hermana.p]), otras = [];
+  for (const n of resto) { if (otras.length >= PLANA_OTRAS) break; if (n.id === (hermana && hermana.id) || usados.has(n.p)) continue; usados.add(n.p); otras.push(n); }
+  return { principal, hermana, otras };
+}
 function intercalar(lista){ const orden = [...lista].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
   const listas = Object.values(grupos).sort((x, y) => prioridad(x[0].p) - prioridad(y[0].p)), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; }
 function armarPropias(notas, conFranja, vacio, fijas){
@@ -534,8 +571,10 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const img = n => { const f = fotoDeTarjeta(n); return f ? `<a ${abre(n)} data-fx${f.vertical ? ' data-vert' : ''} style="background-image:url('${esc(f.src)}')"><img src="${esc(f.src)}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`; };
   if (!notas.length) return `<div class="opH"><p class="h-vacio">${vacio}</p></div>`;
   const usadas = new Set();
-  const plana = (conFranja ? PRIMERA_PLANA : []).map(id => notas.find(x => x.id === id)).filter(Boolean);
-  plana.forEach(n => usadas.add(n.id));
+  const manual = (conFranja ? PRIMERA_PLANA : []).map(id => notas.find(x => x.id === id)).filter(Boolean);
+  const auto = conFranja && !manual.length ? primeraPlana(notas, fijas) : {};
+  const plana = manual.length ? manual : auto.principal ? [auto.principal, ...auto.otras] : [], hermana = auto.hermana || null;
+  plana.forEach(n => usadas.add(n.id)); if (hermana) usadas.add(hermana.id);
   const pool = plana.length ? intercalar(notas.filter(n => !usadas.has(n.id))) : [...notas];
   const fija = k => { const n = fijas[k] && notas.find(x => x.id === fijas[k]); return n || null; };
   Object.values(fijas).forEach(id => usadas.add(id));
@@ -553,7 +592,7 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
   const banda = conFranja ? `<div class="h-banda"><p class="h-bt">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div>` : '';
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
-  const lead = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}</section>`;
+  const lead = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}${hermana ? `<p class="h-rel h-hermana">— ${otroPais(a, hermana)}<a ${abre(hermana)}>${esc(hermana.titulo)}</a></p>` : ''}</section>`;
   const f1 = fila.map(([n, x]) => `<article class="h-art">${img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${x ? `<p class="h-gris">${foto(x) ? `<a ${abre(x)} data-fx style="background-image:url('${esc(foto(x))}')"><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt"><span class="h-gp"><a href="#${slug(x.p)}">${esc(x.p)}</a></span>— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>` : '<p></p>'}</article>`).join('');
   const f2 = fila2.map(([n, x]) => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4>${x ? `<p class="h-rel3">— ${otroPais(n, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>` : '<p></p>'}</article>`).join('');
   const grande = g ? `<div class="h-grande"><article class="h-gmain">${img(g)}${pais(g)}<h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}</article>
