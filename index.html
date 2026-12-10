@@ -593,11 +593,16 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const img = n => { const f = fotoDeTarjeta(n); return f ? `<a ${abre(n)} data-fx${f.vertical ? ' data-vert' : ''} style="background-image:url('${esc(f.src)}')"><img src="${esc(f.src)}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`; };
   if (!notas.length) return `<div class="opH"><p class="h-vacio">${vacio}</p></div>`;
   const usadas = new Set();
+  // MODO de la portada. NORMAL = diseño del 3/12 (franja «Lo último», titular grande solo con texto, fila de 3, fila de 4, bloque grande con foto, tira por país).
+  // BREAKING NEWS = «Primera plana» (titular con bajada, foto centrada, nota hermana en negrita, fila de 4 y «Lo último» más abajo). Se activa SOLO cuando el director fija
+  // una nota en el lugar 2 («Apertura») desde el tablero (portada.json → fijas["2"]); o si PRIMERA_PLANA (que debe quedar vacía) trajera slugs. Sin eso, diseño normal.
   const manual = (conFranja ? PRIMERA_PLANA : []).map(id => notas.find(x => x.id === id)).filter(Boolean);
+  const breaking = !!(conFranja && (manual.length || (fijas[2] && notas.some(x => x.id === fijas[2]))));
   const auto = conFranja && !manual.length ? primeraPlana(notas, fijas) : {};
-  const plana = manual.length ? manual : auto.principal ? [auto.principal, ...auto.otras] : [], hermana = auto.hermana || null;
-  plana.forEach(n => usadas.add(n.id)); if (hermana) usadas.add(hermana.id);
-  const pool = plana.length ? intercalar(notas.filter(n => !usadas.has(n.id))) : [...notas];
+  const normal = conFranja && !breaking && auto.principal ? auto : null; // portada normal: la principal y su hermana salen de la misma selección automática (internacional, sin Argentina, por prioridad de países)
+  const plana = manual.length ? manual : (breaking && auto.principal) ? [auto.principal, ...auto.otras] : [], hermana = auto.hermana || null;
+  plana.forEach(n => usadas.add(n.id)); if (hermana) usadas.add(hermana.id); if (normal) usadas.add(normal.principal.id);
+  const pool = plana.length || normal ? intercalar(notas.filter(n => !usadas.has(n.id))) : [...notas];
   const fija = k => { const n = fijas[k] && notas.find(x => x.id === fijas[k]); return n || null; };
   Object.values(fijas).forEach(id => usadas.add(id));
   const tienePar = x => pool.some(y => y.id !== x.id && !usadas.has(y.id) && y.p === x.p);
@@ -607,14 +612,16 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const parecido = (a, b) => { const A = pal(a); let k = 0; pal(b).forEach(w => { if (A.has(w)) k++; }); return k + (tema(a) && tema(a) === tema(b) ? 3 : 0); };
   const rel = n => { const c = pool.filter(y => !usadas.has(y.id) && y.id !== n.id && y.p === n.p).sort((x, y) => parecido(n, y) - parecido(n, x)); const x = c[0]; if (x) usadas.add(x.id); return x; };
   const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
-  const a = plana[0] || fija(2) || toma(); usadas.add(a.id); const aR = plana[0] ? null : rel(a);
+  const a = plana[0] || (normal && normal.principal) || fija(2) || toma(); usadas.add(a.id); const aR = plana[0] || normal ? null : rel(a);
   const fila = []; for (let k = 0; k < 3; k++) { const n = fija(3 + k) || toma(true); if (n) fila.push([n, rel(n)]); }
   const fila2 = []; for (let k = 0; k < 4; k++) { const n = fija(6 + k) || toma(true); if (n) fila2.push([n, rel(n)]); }
   const g = fija(10) || toma(), lat = [fija(11) || toma(), fija(12) || toma()].filter(Boolean), mas = []; for (let k = 0; k < 8; k++) { const n = fija(13 + k) || toma(); if (n) mas.push(n); }
   const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
   const banda = conFranja ? `<div class="h-banda"><p class="h-bt">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div>` : '';
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
-  const lead = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}${hermana ? `<p class="h-rel h-hermana">— ${otroPais(a, hermana)}<a ${abre(hermana)}>${esc(hermana.titulo)}</a></p>` : ''}</section>`;
+  const leadBreaking = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}${hermana ? `<p class="h-rel h-hermana">— ${otroPais(a, hermana)}<a ${abre(hermana)}>${esc(hermana.titulo)}</a></p>` : ''}</section>`;
+  const leadNormal = `<section class="h-lead">${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${hermana ? `<p class="h-rel h-hermana">— <a ${abre(hermana)}>${esc(hermana.titulo)}</a></p>` : a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}</section>`;
+  const lead = normal ? leadNormal : leadBreaking;
   const f1 = fila.map(([n, x]) => `<article class="h-art">${img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${x ? `<p class="h-gris">${foto(x) ? `<a ${abre(x)} data-fx style="background-image:url('${esc(foto(x))}')"><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt"><span class="h-gp"><a href="#${slug(x.p)}">${esc(x.p)}</a></span>— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>` : '<p></p>'}</article>`).join('');
   const f2 = fila2.map(([n, x]) => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4>${x ? `<p class="h-rel3">— ${otroPais(n, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>` : '<p></p>'}</article>`).join('');
   const grande = g ? `<div class="h-grande"><article class="h-gmain">${img(g)}${pais(g)}<h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}</article>
