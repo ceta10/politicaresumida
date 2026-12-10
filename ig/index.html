@@ -59,11 +59,21 @@ function foto(n){
   const f = fs.find(x => !x.vertical) || fs[0];
   return f ? url(f.src) : '';
 }
-fetch(BASE + 'propias.json?v=' + Math.floor(Date.now() / 60000))
-  .then(r => r.json())
-  .then(notas => {
-    const lista = (Array.isArray(notas) ? notas : notas.notas || [])
-      .slice().sort((a, b) => (b.f || '').localeCompare(a.f || '')).slice(0, 30);
+const v = Math.floor(Date.now() / 60000);
+Promise.all([
+  fetch(BASE + 'propias.json?v=' + v).then(r => r.json()),
+  fetch(BASE + 'instagram/publicadas.json?v=' + v).then(r => r.ok ? r.json() : []).catch(() => [])
+])
+  .then(([notas, ig]) => {
+    const todas = (Array.isArray(notas) ? notas : notas.notas || []).slice()
+      .sort((a, b) => (b.f || '').localeCompare(a.f || ''));
+    const porId = new Map(todas.map(n => [n.id, n]));
+    // Primero, las notas que Roger publicó en Instagram (la más reciente arriba); después, el resto.
+    const enIg = (Array.isArray(ig) ? ig : ig.publicadas || []).slice()
+      .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')))
+      .map(x => porId.get(x.nota)).filter(Boolean);
+    const vistas = new Set();
+    const lista = [...enIg, ...todas].filter(n => !vistas.has(n.id) && vistas.add(n.id)).slice(0, 30);
     if (!lista.length) throw 0;
     document.getElementById('lista').innerHTML = lista.map(n => {
       const src = foto(n);
