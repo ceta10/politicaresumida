@@ -94,11 +94,21 @@ dialog.ficha::backdrop{background:rgb(0 0 0/.55)}
 
 .video{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .video .lado{margin-bottom:10px;color:var(--ink)!important}.video .lado::before{background:var(--ink)!important}
-.video .marco{position:relative;aspect-ratio:16/9;background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .marco,.h-vd .marco,.np-video .marco{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.video iframe,.h-vd iframe,.np-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video p{font:600 15px/1.35 "Source Serif 4",Georgia,serif;margin:10px 0 4px}
 .video .en{font:400 12px "Libre Franklin",sans-serif;color:var(--mut)}
 .video a.yt{font:400 12px "Libre Franklin",sans-serif;color:var(--mut)}
+/* Video del día: bloque editorial de la portada (entre la fila de 3 y la de 4) y reproductor dentro de la nota. No es una foto: no le aplica el tope de altura de las imágenes. */
+.h-vd{max-width:960px;margin:0 auto}
+.h-vd-k{font:800 13px/1 "Libre Franklin",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1f3f73;margin:0 0 14px;text-align:center}
+.h-vd h3{font:600 26px/1.25 "Source Serif 4",Georgia,serif;margin:14px 0 6px;text-align:center;color:#111}
+.h-vd-cred{font:400 14px/1.4 "Libre Franklin",sans-serif;color:#666;margin:0;text-align:center}
+.h-vd-leer{margin:12px 0 0;text-align:center}
+.h-vd-leer a{font:700 15px/1 "Libre Franklin",sans-serif;color:#1f3f73;text-decoration:underline;text-underline-offset:3px}
+.np-video{margin:4px 0 28px;clear:both}
+.np-video figcaption{font:400 14px/1.45 "Libre Franklin",sans-serif;color:#555;margin-top:8px;text-align:center}
+@media (max-width:760px){.h-vd h3{font-size:22px}}
 
 .redac{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .redac h4{font:700 21px/1.25 "Source Serif 4",Georgia,serif;margin:6px 0 4px}.redac .autor{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
@@ -365,6 +375,7 @@ function marcar(p){
 DATA.forEach((r,i) => { r.i = i; r.id = (slug(r.m) + '-' + slug(r.t)).replace(/^-+|-+$/g,'').slice(0, 90); });
 const link = r => `role="button" tabindex="0" class="abre" data-i="${r.i}"`;
 let PROPIAS = [];
+let VIDEO_DIA = null;
 const NOTAS_URL = 'https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/';
 function urlFoto(f){
   const base = /^https?:/.test(f.src) ? f.src : NOTAS_URL + f.src;
@@ -425,6 +436,29 @@ function cuerpo(n){
     if (x.startsWith('## ')) return `<h6 class="sub">${esc(x.slice(3))}</h6>`;
     return `<p>${esc(x)}</p>`;
   }).join('');
+}
+function tomarVideoDia(j){
+  if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
+  const id = typeof j.id === 'string' ? j.id.trim() : '';
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+  const texto = k => typeof j[k] === 'string' ? j[k].trim() : '';
+  return { id, titulo: texto('titulo'), fuente: texto('fuente'), fecha: texto('fecha'), notaSlug: texto('notaSlug') };
+}
+function videoNotaHTML(n){
+  const v = VIDEO_DIA; if (!v || !n || v.notaSlug !== n.id) return '';
+  const epi = v.titulo && v.fuente ? `${v.titulo} · Video: ${v.fuente}` : (v.fuente ? `Video: ${v.fuente}` : v.titulo);
+  return `<figure class="np-video"><div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.titulo || 'Video del día')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>${epi ? `<figcaption>${esc(epi)}</figcaption>` : ''}</figure>`;
+}
+function cuerpoNota(n){
+  const html = cuerpo(n), video = videoNotaHTML(n); if (!video) return html;
+  const i = html.indexOf('</p>');
+  return i === -1 ? html + video : html.slice(0, i + 4) + video + html.slice(i + 4);
+}
+function bloqueVideoPortada(){
+  const v = VIDEO_DIA; if (!v) return '';
+  const slug = v.notaSlug && PROPIAS.some(n => n.id === v.notaSlug) ? v.notaSlug : '';
+  const leer = slug ? `<p class="h-vd-leer"><a href="#nota/${esc(slug)}">Leer la nota completa</a></p>` : '';
+  return `<hr class="h-dots"><section class="h-vd" aria-label="Video del día"><p class="h-vd-k">Video del día</p><div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.titulo || 'Video del día')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>${v.titulo ? `<h3>${esc(v.titulo)}</h3>` : ''}${v.fuente ? `<p class="h-vd-cred">Video: ${esc(v.fuente)}</p>` : ''}${leer}</section>`;
 }
 function abrirPropia(n){
   dIn.innerHTML = `<button class="x" aria-label="Cerrar" onclick="ficha.close()">×</button>
@@ -593,7 +627,7 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const img = n => { const f = fotoDeTarjeta(n); return f ? `<a ${abre(n)} data-fx${f.vertical ? ' data-vert' : ''} style="background-image:url('${esc(f.src)}')"><img src="${esc(f.src)}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`; };
   if (!notas.length) return `<div class="opH"><p class="h-vacio">${vacio}</p></div>`;
   const usadas = new Set();
-  // MODO de la portada. NORMAL = diseño del 3/12 (franja «Lo último», titular grande solo con texto, fila de 3, fila de 4, bloque grande con foto, tira por país).
+  // MODO de la portada. NORMAL = diseño del 3/12 (franja «Lo último», titular grande solo con texto, fila de 3, video del día, fila de 4, bloque grande con foto, tira por país).
   // BREAKING NEWS = «Primera plana» (titular con bajada, foto centrada, nota hermana en negrita, fila de 4 y «Lo último» más abajo). Se activa SOLO cuando el director fija
   // una nota en el lugar 2 («Apertura») desde el tablero (portada.json → fijas["2"]); o si PRIMERA_PLANA (que debe quedar vacía) trajera slugs. Sin eso, diseño normal.
   const manual = (conFranja ? PRIMERA_PLANA : []).map(id => notas.find(x => x.id === id)).filter(Boolean);
@@ -629,7 +663,8 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const tira = mas.map(n => `<article class="h-pais">${pais(n)}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4></article>`).join('');
   const serie = plana.length > 1 ? `<hr class="h-dots"><div class="h-fila2">${plana.slice(1).map(n => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4></article>`).join('')}</div>` : '';
   const cima = plana.length ? `${lead}${serie}${banda ? `<hr class="h-dots">${banda}` : ''}` : `${banda ? `${banda}<hr class="h-dots">` : ''}${lead}`;
-  return `<div class="opH">${cima}${f1 ? `<hr class="h-dots"><div class="h-fila">${f1}</div>` : ''}${f2 ? `<hr class="h-dots"><div class="h-fila2">${f2}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}${tira ? `<hr class="h-dots"><div class="h-paises">${tira}</div>` : ''}</div>`;
+  const videoPortada = conFranja ? bloqueVideoPortada() : '';
+  return `<div class="opH">${cima}${f1 ? `<hr class="h-dots"><div class="h-fila">${f1}</div>` : ''}${videoPortada}${f2 ? `<hr class="h-dots"><div class="h-fila2">${f2}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}${tira ? `<hr class="h-dots"><div class="h-paises">${tira}</div>` : ''}</div>`;
 }
 function portadaPais(p, paises){
   paises = paises || [p];
@@ -752,7 +787,7 @@ function notaPagina(n){
     <div class="np-meta"><div><span class="np-autor">${n.autor ? 'Por ' + esc(n.autor) : 'Redacción Política Resumida'}</span><span class="np-f">${fecha(n.f)} · ${Math.max(1, Math.round(palabras / 220))} min de lectura</span></div>
       <div class="np-comp" aria-label="Compartir"><a href="https://wa.me/?text=${t}" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=${t}" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText('${url}'); this.textContent='¡Copiado!'">Copiar enlace</button></div></div>
     ${portadaF ? `<figure class="np-foto"><img src="${esc(portadaF.src)}" alt="${esc(portadaF.epi)}"><figcaption>${esc(portadaF.epi)}${portadaF.cred ? ` <span>${esc(portadaF.cred)}</span>` : ''}</figcaption></figure>` : ''}
-    <div class="np-grid"><div class="np-cuerpo propia">${cuerpo(resto)}
+    <div class="np-grid"><div class="np-cuerpo propia">${cuerpoNota(resto)}
       ${n.fuentes && n.fuentes.length ? `<div class="np-fuentes"><h5>Fuentes consultadas</h5><ul>${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <p class="np-tags"><a href="#${slug(n.p)}">Más de ${esc(n.p)}</a></p></div>
       ${lateral(n.id)}</div>
@@ -867,6 +902,14 @@ window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); 
 show();
 var PORTADA_FIJAS = window.PR_FIJAS || {}, PORTADA_SECCIONES = window.PR_SECC || {};
 if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; PORTADA_SECCIONES = (j && j.secciones) || {}; if (propiasCargadas && !location.hash.startsWith('#nota/')) show(); }).catch(() => {});
+fetch('video-del-dia.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : null).then(j => {
+  VIDEO_DIA = tomarVideoDia(j);
+  if (!propiasCargadas || !VIDEO_DIA) return;
+  const h = location.hash.slice(1);
+  const enPortada = !h || h === 'portada';
+  const enNota = h.startsWith('nota/') && h.slice(5) === VIDEO_DIA.notaSlug;
+  if ((enPortada || enNota) && !document.querySelector('.h-vd iframe, .np-video iframe')) show();
+}).catch(() => {});
 fetch(NOTAS_URL + 'propias.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : []).then(lista => {
   if (!Array.isArray(lista)) return;
   PROPIAS = lista.filter(n => n && n.id && n.p && n.titulo).map(n => ({...n, fotos: (n.fotos||[]).map(f => ({...f, src: urlFoto(f)}))}));
