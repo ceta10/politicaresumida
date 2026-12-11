@@ -410,6 +410,7 @@ DATA.forEach((r,i) => { r.i = i; r.id = (slug(r.m) + '-' + slug(r.t)).replace(/^
 const link = r => `role="button" tabindex="0" class="abre" data-i="${r.i}"`;
 let PROPIAS = [];
 let VIDEO_DIA = null;
+let VIDEOS_NOTAS = {};
 const NOTAS_URL = 'https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/';
 function urlFoto(f){
   const base = /^https?:/.test(f.src) ? f.src : NOTAS_URL + f.src;
@@ -521,19 +522,57 @@ function notaRepiteVideo(n, tema){
   for (const w of clavesDeNotaVideo(n)) if (tema.claves.has(w)) return true;
   return false;
 }
-function videoNotaHTML(n){
-  const v = VIDEO_DIA; if (!v || !n || v.notaSlug !== n.id) return '';
-  const epi = v.titulo && v.fuente ? `${v.titulo} · Video: ${v.fuente}` : (v.fuente ? `Video: ${v.fuente}` : v.titulo);
-  return `<figure class="np-video"><div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.titulo || 'Video del día')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>${epi ? `<figcaption>${esc(epi)}</figcaption>` : ''}</figure>`;
+const RE_VIDEO_YOUTUBE = /^\[video-youtube:\s*([A-Za-z0-9_-]{11})(?:\s*\|\s*([^|\]]+?))?(?:\s*\|\s*([^\]]+?))?\s*\]$/;
+function tomarVideosNotas(j){
+  if (!j || typeof j !== 'object' || Array.isArray(j)) return {};
+  const out = {};
+  for (const slug of Object.keys(j)) {
+    const v = j[slug];
+    if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+    const id = typeof v.youtubeId === 'string' ? v.youtubeId.trim() : '';
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) continue;
+    const texto = k => typeof v[k] === 'string' ? v[k].trim() : '';
+    out[slug] = { id, titulo: texto('titulo'), fuente: texto('fuente') };
+  }
+  return out;
+}
+function playerNota(v, etiqueta, nocookie){
+  const titulo = v.titulo || '';
+  const fuente = v.fuente || '';
+  const epi = titulo && fuente ? `${titulo} · Video: ${fuente}` : (fuente ? `Video: ${fuente}` : titulo);
+  const host = nocookie ? 'https://www.youtube-nocookie.com/embed/' : 'https://www.youtube.com/embed/';
+  return `<figure class="np-video"><div class="marco"><iframe src="${host}${v.id}" title="${esc(titulo || etiqueta)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>${epi ? `<figcaption>${esc(epi)}</figcaption>` : ''}</figure>`;
+}
+function videoMedioNota(n){
+  if (!n) return null;
+  const e = VIDEOS_NOTAS[n.id];
+  if (e && /^[A-Za-z0-9_-]{11}$/.test(e.id)) return { id: e.id, titulo: e.titulo, fuente: e.fuente, etiqueta: 'Video', nocookie: false };
+  const v = VIDEO_DIA;
+  const slugDia = v && (v.notaSlug || v.nota_slug);
+  if (v && slugDia === n.id) return { id: v.id, titulo: v.titulo, fuente: v.fuente, etiqueta: 'Video del día', nocookie: true };
+  return null;
 }
 function cuerpoNota(n){
-  const video = videoNotaHTML(n); if (!video) return cuerpo(n);
+  const vistos = new Set();
+  let huboInline = false;
   const blocks = (n.texto||'').split(/\n\s*\n/).map(x => {
+    const marc = x.trim().match(RE_VIDEO_YOUTUBE);
+    if (marc) {
+      huboInline = true;
+      const id = marc[1];
+      if (vistos.has(id)) return null;
+      vistos.add(id);
+      return { k: 'video', html: playerNota({ id, titulo: (marc[2] || '').trim(), fuente: (marc[3] || '').trim() }, 'Video', false) };
+    }
     const m = x.match(/^\[\[foto:(\d+)\]\]$/);
     if (m) { const f = (n.fotos||[])[+m[1]]; return { k: 'foto', html: fotoHTML(f, f && f.vertical ? 'alta' : '') }; }
     if (x.startsWith('## ')) return { k: 'h', html: `<h6 class="sub">${esc(x.slice(3))}</h6>` };
     return { k: 'p', html: `<p>${esc(x)}</p>`, n: x.length };
-  });
+  }).filter(Boolean);
+  const medio = !huboInline ? videoMedioNota(n) : null;
+  const video = medio && !vistos.has(medio.id) ? playerNota(medio, medio.etiqueta, medio.nocookie) : '';
+  if (!huboInline && !video) return cuerpo(n);
+  if (!video) return blocks.map(b => b.html).join('');
   const total = blocks.reduce((s, b) => s + (b.n || 0), 0);
   let acc = 0, at = blocks.length;
   for (let i = 0; i < blocks.length; i++) { if (blocks[i].k === 'p') acc += blocks[i].n; if (total && acc >= total / 2) { at = i + 1; break; } }
@@ -1026,14 +1065,28 @@ window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); 
 show();
 var PORTADA_FIJAS = window.PR_FIJAS || {}, PORTADA_SECCIONES = window.PR_SECC || {};
 if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; PORTADA_SECCIONES = (j && j.secciones) || {}; if (propiasCargadas && !location.hash.startsWith('#nota/')) show(); }).catch(() => {});
-fetch('video-del-dia.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : null).then(j => {
-  VIDEO_DIA = tomarVideoDia(j);
-  if (!propiasCargadas || !VIDEO_DIA) return;
+function refrescarTrasVideos(){
+  if (!propiasCargadas) return;
   const h = location.hash.slice(1);
-  const enPortada = !h || h === 'portada';
-  const enNota = h.startsWith('nota/') && h.slice(5) === VIDEO_DIA.notaSlug;
-  if ((enPortada || enNota) && !document.querySelector('.h-vd iframe, .np-video iframe')) show();
+  if (!h || h === 'portada') {
+    if (VIDEO_DIA && !document.querySelector('.h-vd iframe')) show();
+    return;
+  }
+  if (!h.startsWith('nota/')) return;
+  if (document.querySelector('.np-video iframe')) return;
+  const n = PROPIAS.find(x => x.id === h.slice(5));
+  if (!n || (n.texto || '').split(/\n\s*\n/).some(x => RE_VIDEO_YOUTUBE.test(x.trim()))) return;
+  if (videoMedioNota(n)) show();
+}
+const cacheVideos = Math.floor(Date.now() / 60000);
+fetch('video-del-dia.json?v=' + cacheVideos).then(r => r.ok ? r.json() : null).then(j => {
+  VIDEO_DIA = tomarVideoDia(j);
+  refrescarTrasVideos();
 }).catch(() => {});
+fetch('videos-notas.json?v=' + cacheVideos).then(r => r.ok ? r.json() : {}).then(j => {
+  VIDEOS_NOTAS = tomarVideosNotas(j);
+  refrescarTrasVideos();
+}).catch(() => { VIDEOS_NOTAS = {}; });
 fetch(NOTAS_URL + 'propias.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : []).then(lista => {
   if (!Array.isArray(lista)) return;
   PROPIAS = lista.filter(n => n && n.id && n.p && n.titulo).map(n => ({...n, fotos: (n.fotos||[]).map(f => ({...f, src: urlFoto(f)}))}));
