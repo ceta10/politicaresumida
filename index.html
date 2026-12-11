@@ -474,7 +474,50 @@ function tomarVideoDia(j){
   const id = typeof j.id === 'string' ? j.id.trim() : '';
   if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
   const texto = k => typeof j[k] === 'string' ? j[k].trim() : '';
-  return { id, titulo: texto('titulo'), fuente: texto('fuente'), fecha: texto('fecha'), notaSlug: texto('notaSlug') };
+  return { id, titulo: texto('titulo'), fuente: texto('fuente'), fecha: texto('fecha'), notaSlug: texto('notaSlug') || texto('nota_slug'), pais: texto('pais') };
+}
+// Tema del video del día: país y palabras clave del título (y de la nota vinculada). Sirve para no repetir esa nota justo debajo del reproductor.
+const VIDEO_VACIAS = new Set(['sobre','entre','desde','hasta','contra','primer','primera','primeros','primeras','ministro','ministra','ministros','ministras','gobierno','gobiernos','presidente','presidenta','presidentes','presidentas','estado','estados','nuevo','nueva','nuevos','nuevas','porque','donde','cuando','quien','quienes','todos','todas','tambien','mientras','despues','antes','hacia','segun','pais','paises','mundo','nacional','internacional','politica','politico','politicas','politicos','video','videos','agencia','agencias','ademas','ahora','tiene','tienen','estos','estas','puede','pueden','otros','otras','menos','ultimo','ultima','ultimos','ultimas']);
+const sinTildeVideo = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const clavesTextoVideo = t => new Set((sinTildeVideo(t).match(/[a-z0-9]{5,}/g) || []).filter(w => !VIDEO_VACIAS.has(w)));
+const paisNormVideo = p => sinTildeVideo(p).replace(/\s+/g, ' ').trim();
+function temaVideoPortada(notas){
+  const v = VIDEO_DIA; if (!v) return { slug: '', paises: new Set(), claves: new Set() };
+  const slug = v.notaSlug || '';
+  const lista = notas || [];
+  const vinculada = slug ? lista.find(n => n && n.id === slug) : null;
+  const paises = new Set();
+  const sumarPais = p => { const n = paisNormVideo(p); if (n) paises.add(n); };
+  sumarPais(v.pais);
+  if (vinculada) sumarPais(vinculada.p || vinculada.pais);
+  // Respaldo: si la nota vinculada no está cargada y el json no trae país, ver si el título nombra el país de alguna nota.
+  if (!paises.size) {
+    const titulo = sinTildeVideo(v.titulo);
+    const vistos = new Set();
+    lista.forEach(n => {
+      const p = paisNormVideo(n && (n.p || n.pais));
+      if (!p || vistos.has(p)) return;
+      vistos.add(p);
+      const re = new RegExp('(?:^|[^a-z0-9])' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:[^a-z0-9]|$)');
+      if (re.test(titulo)) paises.add(p);
+    });
+  }
+  const claves = clavesTextoVideo(v.titulo);
+  if (vinculada) clavesTextoVideo(vinculada.titulo).forEach(w => claves.add(w));
+  return { slug, paises, claves };
+}
+function clavesDeNotaVideo(n){
+  const w = clavesTextoVideo(n && n.titulo);
+  sinTildeVideo(n && n.id).split('-').forEach(x => { if (x.length >= 5 && !VIDEO_VACIAS.has(x)) w.add(x); });
+  return w;
+}
+function notaRepiteVideo(n, tema){
+  if (!n || !tema) return false;
+  if (tema.slug && n.id === tema.slug) return true;
+  const p = paisNormVideo(n.p || n.pais);
+  if (p && tema.paises.has(p)) return true;
+  for (const w of clavesDeNotaVideo(n)) if (tema.claves.has(w)) return true;
+  return false;
 }
 function videoNotaHTML(n){
   const v = VIDEO_DIA; if (!v || !n || v.notaSlug !== n.id) return '';
@@ -709,10 +752,20 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
   const a = plana[0] || (normal && normal.principal) || fija(2) || toma(false, conFranja) || toma(); if (a) usadas.add(a.id); const aR = a && !(plana[0] || normal) ? rel(a) : null;
   const fila = []; for (let k = 0; k < 3; k++) { const n = fija(3 + k) || toma(true, conFranja); if (n) fila.push([n, rel(n)]); }
-  // Con video del día, la siguiente nota del pool (Argentina incluida) ocupa la columna 3 y la que sigue va debajo del video. Las dos salen del pool antes de la fila de 4. Sin video válido, siguen hacia la fila de 4 como antes.
+  // Columna derecha: la primera nota elegible del pool (Argentina incluida). Si fuera exactamente la nota del video, se salta y queda en el pool.
+  // Debajo del video: la primera del pool que no sea esa nota, ni del mismo país, ni del mismo tema. Solo esa sale del pool; las salteadas siguen (fila de 4 y más abajo). Si el filtro no deja ninguna, va la primera cuyo slug no es el del video.
   const videoEnPortada = !!(conFranja && VIDEO_DIA);
   let ladoVideo = null, bajoVideo = null;
-  if (videoEnPortada) { const n = toma(true); if (n) ladoVideo = [n, rel(n)]; bajoVideo = toma() || null; }
+  if (videoEnPortada) {
+    const temaV = temaVideoPortada(notas);
+    const sirveLado = x => !usadas.has(x.id) && x.id !== temaV.slug;
+    const n = pool.find(x => sirveLado(x) && tienePar(x)) || pool.find(sirveLado);
+    if (n) { usadas.add(n.id); ladoVideo = [n, rel(n)]; }
+    let b = pool.find(x => !usadas.has(x.id) && !notaRepiteVideo(x, temaV));
+    if (!b) b = pool.find(x => !usadas.has(x.id) && x.id !== temaV.slug);
+    if (b) usadas.add(b.id);
+    bajoVideo = b || null;
+  }
   const fila2 = []; for (let k = 0; k < 4; k++) { const n = fija(6 + k) || toma(true); if (n) fila2.push([n, rel(n)]); }
   const g = fija(10) || toma(), lat = [fija(11) || toma(), fija(12) || toma()].filter(Boolean), mas = []; for (let k = 0; k < 8; k++) { const n = fija(13 + k) || toma(); if (n) mas.push(n); }
   const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
