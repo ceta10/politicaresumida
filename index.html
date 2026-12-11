@@ -190,6 +190,8 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .opH{--az:#1f5fbf;--ro:#c62f2f}
 .h-banda{display:grid;grid-template-columns:230px repeat(3,minmax(0,1fr));align-items:center;background:#eaf0f9;padding:16px 18px;gap:0}
 .h-banda .h-bt{font:800 21px/1.15 "Libre Franklin",sans-serif;margin:0;color:#111}
+.h-banda .h-bt.h-vivo{display:inline-flex;align-items:center;gap:7px}
+.h-banda .h-bt.h-vivo::before{content:"";flex-shrink:0;box-sizing:border-box;width:12px;height:12px;border:3px solid #d6001c;border-radius:50%;background:transparent}
 .h-banda a{display:flex;gap:10px;padding:0 18px;border-left:1px dotted #8aa;font:400 16px/1.35 "Libre Franklin",sans-serif;color:#111;cursor:pointer}
 .h-ico{flex:none;width:20px;height:20px;border:1.5px solid #111;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;margin-top:1px}
 .h-dots{border:0;border-top:2px dotted #b9b9b9;margin:22px 0}
@@ -769,7 +771,7 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const fila2 = []; for (let k = 0; k < 4; k++) { const n = fija(6 + k) || toma(true); if (n) fila2.push([n, rel(n)]); }
   const g = fija(10) || toma(), lat = [fija(11) || toma(), fija(12) || toma()].filter(Boolean), mas = []; for (let k = 0; k < 8; k++) { const n = fija(13 + k) || toma(); if (n) mas.push(n); }
   const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
-  const banda = conFranja ? `<div class="h-banda"><p class="h-bt">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div>` : '';
+  const banda = conFranja ? `<div class="h-banda"><p class="h-bt h-vivo">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div>` : '';
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
   const leadBreaking = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}${hermana ? `<p class="h-rel h-hermana">— ${otroPais(a, hermana)}<a ${abre(hermana)}>${esc(hermana.titulo)}</a></p>` : ''}</section>`;
   const leadNormal = `<section class="h-lead">${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${hermana ? `<p class="h-rel h-hermana">— <a ${abre(hermana)}>${esc(hermana.titulo)}</a></p>` : a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}</section>`;
