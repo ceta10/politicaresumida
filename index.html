@@ -100,7 +100,7 @@ dialog.ficha::backdrop{background:rgb(0 0 0/.55)}
 .video .en{font:400 12px "Libre Franklin",sans-serif;color:var(--mut)}
 .video a.yt{font:400 12px "Libre Franklin",sans-serif;color:var(--mut)}
 /* Video del día: bloque editorial de la portada (entre la fila de 3 y la de 4) y reproductor dentro de la nota. No es una foto: no le aplica el tope de altura de las imágenes. */
-.h-vd{max-width:960px;margin:0 auto}
+.h-vd{max-width:640px;margin:0 auto}
 .h-vd-k{font:800 13px/1 "Libre Franklin",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1f3f73;margin:0 0 14px;text-align:center}
 .h-vd h3{font:600 26px/1.25 "Source Serif 4",Georgia,serif;margin:14px 0 6px;text-align:center;color:#111}
 .h-vd-cred{font:400 14px/1.4 "Libre Franklin",sans-serif;color:#666;margin:0;text-align:center}
@@ -450,9 +450,35 @@ function videoNotaHTML(n){
   return `<figure class="np-video"><div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.titulo || 'Video del día')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>${epi ? `<figcaption>${esc(epi)}</figcaption>` : ''}</figure>`;
 }
 function cuerpoNota(n){
-  const html = cuerpo(n), video = videoNotaHTML(n); if (!video) return html;
-  const i = html.indexOf('</p>');
-  return i === -1 ? html + video : html.slice(0, i + 4) + video + html.slice(i + 4);
+  const video = videoNotaHTML(n); if (!video) return cuerpo(n);
+  const blocks = (n.texto||'').split(/\n\s*\n/).map(x => {
+    const m = x.match(/^\[\[foto:(\d+)\]\]$/);
+    if (m) { const f = (n.fotos||[])[+m[1]]; return { k: 'foto', html: fotoHTML(f, f && f.vertical ? 'alta' : '') }; }
+    if (x.startsWith('## ')) return { k: 'h', html: `<h6 class="sub">${esc(x.slice(3))}</h6>` };
+    return { k: 'p', html: `<p>${esc(x)}</p>`, n: x.length };
+  });
+  const total = blocks.reduce((s, b) => s + (b.n || 0), 0);
+  let acc = 0, at = blocks.length;
+  for (let i = 0; i < blocks.length; i++) { if (blocks[i].k === 'p') acc += blocks[i].n; if (total && acc >= total / 2) { at = i + 1; break; } }
+  // Alrededor de la mitad, con al menos un párrafo entre el video y cualquier foto.
+  const separaFoto = i => {
+    const antes = blocks.slice(0, i), despues = blocks.slice(i);
+    const fp = antes.map(b => b.k).lastIndexOf('foto'), pp = antes.map(b => b.k).lastIndexOf('p');
+    if (fp !== -1 && pp < fp) return false;
+    const fn = despues.findIndex(b => b.k === 'foto'), pn = despues.findIndex(b => b.k === 'p');
+    return !(fn !== -1 && (pn === -1 || pn > fn));
+  };
+  if (!separaFoto(at)) {
+    let mejor = null;
+    for (let d = 1; d <= blocks.length && mejor == null; d++) {
+      if (at + d <= blocks.length && separaFoto(at + d)) mejor = at + d;
+      else if (at - d >= 0 && separaFoto(at - d)) mejor = at - d;
+    }
+    if (mejor != null) at = mejor;
+  }
+  const html = blocks.map(b => b.html);
+  html.splice(at, 0, video);
+  return html.join('');
 }
 function bloqueVideoPortada(){
   const v = VIDEO_DIA; if (!v) return '';
