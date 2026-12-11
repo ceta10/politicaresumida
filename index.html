@@ -99,7 +99,7 @@ dialog.ficha::backdrop{background:rgb(0 0 0/.55)}
 .video p{font:600 15px/1.35 "Source Serif 4",Georgia,serif;margin:10px 0 4px}
 .video .en{font:400 12px "Libre Franklin",sans-serif;color:var(--mut)}
 .video a.yt{font:400 12px "Libre Franklin",sans-serif;color:var(--mut)}
-/* Video del día: en la portada ocupa las dos primeras columnas de la misma grilla de 3 que la fila de arriba; la tercera lleva una nota. El reproductor dentro de la nota no cambia. No es una foto: no le aplica el tope de altura de las imágenes. */
+/* Video del día: en la portada ocupa las dos primeras columnas de la misma grilla de 3 que la fila de arriba; la tercera lleva una nota y, debajo del video, entra otra del pool. El reproductor dentro de la nota no cambia. No es una foto: no le aplica el tope de altura de las imágenes. */
 .h-vd-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;align-items:start}
 .h-vd-fila>.h-vd{grid-column:span 2;max-width:none;margin:0}
 .h-vd-fila>.h-vd-nota{display:block;grid-row:auto;grid-column:auto;grid-template-rows:none}
@@ -109,16 +109,37 @@ dialog.ficha::backdrop{background:rgb(0 0 0/.55)}
 .h-vd-cred{font:400 14px/1.4 "Libre Franklin",sans-serif;color:#666;margin:0;text-align:left}
 .h-vd-leer{margin:12px 0 0;text-align:left}
 .h-vd-leer a{font:700 15px/1 "Libre Franklin",sans-serif;color:#1f3f73;text-decoration:underline;text-underline-offset:3px}
+/* El título ocupa el ancho y el crédito va en la misma línea que «Leer la nota completa», para que la nota de abajo arranque cerca de la bajada de al lado. */
+.h-vd-pie{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:10px}
+.h-vd-pie h3{margin:0}
+.h-vd-meta{margin:0;max-width:none;text-align:left}
+.h-vd-pie .h-vd-cred,.h-vd-pie .h-vd-leer{display:inline;margin:0;text-align:left}
+.h-vd-pie .h-vd-leer{margin-left:16px;white-space:nowrap}
 .h-vd-nota .h-vd-baj{font:400 16.5px/1.45 "Source Serif 4",Georgia,serif;color:#333;margin:2px 0 0;max-width:none}
 .h-vd-nota .h-vd-rel{margin-top:16px;font-size:17px;line-height:1.32}
 .h-vd-nota .h-vd-foto{display:block;text-align:center;background:#f3f3f3}
 .h-vd-nota .h-vd-foto img{display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:var(--foto-max-portada)!important;margin:0 auto;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important}
+/* Debajo de «Leer la nota completa», en las dos columnas del video: nota horizontal (texto + foto entera) que rellena el hueco junto a la bajada de la columna 3. */
+.h-vd-fila>.h-vd-izq{grid-column:span 2;min-width:0;display:flex;flex-direction:column}
+.h-vd-extra{display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:26px;align-items:start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.h-vd-extra-txt{min-width:0}
+.h-vd-extra .h-k{margin:0 0 6px;font-size:13px}
+.h-vd-extra h3{font:600 22px/1.16 "Source Serif 4",Georgia,serif;margin:0 0 6px;color:#111}
+.h-vd-extra h3 a{color:#111}
+.h-vd-extra-baj{font:400 15.5px/1.4 "Source Serif 4",Georgia,serif;color:#333;margin:0}
+.h-vd-extra-foto{display:flex;align-items:center;justify-content:center;background:#f3f3f3;width:100%;max-width:270px;justify-self:end}
+.h-vd-extra-foto img{display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:210px!important;margin:0 auto;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important}
 .np-video{margin:4px 0 28px;clear:both}
 .np-video figcaption{font:400 14px/1.45 "Libre Franklin",sans-serif;color:#555;margin-top:8px;text-align:center}
 @media (max-width:760px){
   .h-vd-fila{grid-template-columns:minmax(0,1fr);gap:28px}
-  .h-vd-fila>.h-vd{grid-column:auto}
+  .h-vd-fila>.h-vd,.h-vd-fila>.h-vd-izq{grid-column:auto}
   .h-vd h3{font-size:22px}
+  .h-vd-pie{gap:6px;margin-top:12px}
+  .h-vd-extra{grid-template-columns:minmax(0,1fr);row-gap:12px;margin-top:20px}
+  .h-vd-extra-foto{order:-1;max-width:min(100%,280px);justify-self:center}
+  .h-vd-extra-foto img{max-height:220px!important}
+  .h-vd-extra h3{font-size:22px}
 }
 
 .redac{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
@@ -494,8 +515,10 @@ function cuerpoNota(n){
 function bloqueVideoPortada(){
   const v = VIDEO_DIA; if (!v) return '';
   const slug = v.notaSlug && PROPIAS.some(n => n.id === v.notaSlug) ? v.notaSlug : '';
-  const leer = slug ? `<p class="h-vd-leer"><a href="#nota/${esc(slug)}">Leer la nota completa</a></p>` : '';
-  return `<section class="h-vd" aria-label="Video del día"><p class="h-vd-k">Video del día</p><div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.titulo || 'Video del día')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>${v.titulo ? `<h3>${esc(v.titulo)}</h3>` : ''}${v.fuente ? `<p class="h-vd-cred">Video: ${esc(v.fuente)}</p>` : ''}${leer}</section>`;
+  const leer = slug ? `<span class="h-vd-leer"><a href="#nota/${esc(slug)}">Leer la nota completa</a></span>` : '';
+  const cred = v.fuente ? `<span class="h-vd-cred">Video: ${esc(v.fuente)}</span>` : '';
+  const pie = (v.titulo || cred || leer) ? `<div class="h-vd-pie">${v.titulo ? `<h3>${esc(v.titulo)}</h3>` : ''}${(cred || leer) ? `<p class="h-vd-meta">${cred}${leer}</p>` : ''}</div>` : '';
+  return `<section class="h-vd" aria-label="Video del día"><p class="h-vd-k">Video del día</p><div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.titulo || 'Video del día')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>${pie}</section>`;
 }
 function abrirPropia(n){
   dIn.innerHTML = `<button class="x" aria-label="Cerrar" onclick="ficha.close()">×</button>
@@ -686,10 +709,10 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
   const a = plana[0] || (normal && normal.principal) || fija(2) || toma(false, conFranja) || toma(); if (a) usadas.add(a.id); const aR = a && !(plana[0] || normal) ? rel(a) : null;
   const fila = []; for (let k = 0; k < 3; k++) { const n = fija(3 + k) || toma(true, conFranja); if (n) fila.push([n, rel(n)]); }
-  // Con video del día, la siguiente nota del pool (Argentina incluida) ocupa la columna 3, al lado del video, y no vuelve a salir en la fila de 4 ni más abajo. Sin video válido, esa nota sigue hacia la fila de 4 como antes.
+  // Con video del día, la siguiente nota del pool (Argentina incluida) ocupa la columna 3 y la que sigue va debajo del video. Las dos salen del pool antes de la fila de 4. Sin video válido, siguen hacia la fila de 4 como antes.
   const videoEnPortada = !!(conFranja && VIDEO_DIA);
-  let ladoVideo = null;
-  if (videoEnPortada) { const n = toma(true); if (n) ladoVideo = [n, rel(n)]; }
+  let ladoVideo = null, bajoVideo = null;
+  if (videoEnPortada) { const n = toma(true); if (n) ladoVideo = [n, rel(n)]; bajoVideo = toma() || null; }
   const fila2 = []; for (let k = 0; k < 4; k++) { const n = fija(6 + k) || toma(true); if (n) fila2.push([n, rel(n)]); }
   const g = fija(10) || toma(), lat = [fija(11) || toma(), fija(12) || toma()].filter(Boolean), mas = []; for (let k = 0; k < 8; k++) { const n = fija(13 + k) || toma(); if (n) mas.push(n); }
   const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
@@ -701,6 +724,7 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const relGris = x => `<p class="h-gris">${foto(x) ? `<a ${abre(x)} data-fx style="background-image:url('${esc(foto(x))}')"><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt"><span class="h-gp"><a href="#${slug(x.p)}">${esc(x.p)}</a></span>— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>`;
   const imgSuelta = n => { const f = fotoDeTarjeta(n); return f ? `<a ${abre(n)} class="h-vd-foto"><img src="${esc(f.src)}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`; };
   const artFila = ([n, x], extra) => `<article class="h-art${extra || ''}">${extra ? imgSuelta(n) : img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${extra && n.bajada ? `<p class="h-vd-baj">${esc(n.bajada)}</p>` : ''}${x ? (extra ? `<p class="h-rel3 h-vd-rel">— <a ${abre(x)}>${esc(x.titulo)}</a></p>` : relGris(x)) : (extra ? '' : '<p></p>')}</article>`;
+  const notaBajoVideo = n => { const f = fotoDeTarjeta(n); const foto = f ? `<a class="abre-p h-vd-extra-foto" role="button" tabindex="0" data-id="${esc(n.id)}"><img src="${esc(f.src)}" alt=""></a>` : ''; return `<article class="h-vd-extra"><div class="h-vd-extra-txt"><p class="h-k"><a href="#${slug(n.p)}">${esc(n.p)}</a></p><h3><a class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}">${esc(n.titulo)}</a></h3>${n.bajada ? `<p class="h-vd-extra-baj">${esc(n.bajada)}</p>` : ''}</div>${foto}</article>`; };
   const f1 = fila.map(par => artFila(par)).join('');
   const f2 = fila2.map(([n, x]) => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4>${x ? `<p class="h-rel3">— ${otroPais(n, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>` : '<p></p>'}</article>`).join('');
   const grande = g ? `<div class="h-grande"><article class="h-gmain">${img(g)}${pais(g)}<h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}</article>
@@ -708,7 +732,7 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const tira = mas.map(n => `<article class="h-pais">${pais(n)}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4></article>`).join('');
   const serie = plana.length > 1 ? `<hr class="h-dots"><div class="h-fila2">${plana.slice(1).map(n => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4></article>`).join('')}</div>` : '';
   const cima = plana.length ? `${lead}${serie}${banda ? `<hr class="h-dots">${banda}` : ''}` : `${banda ? `${banda}<hr class="h-dots">` : ''}${lead}`;
-  const videoPortada = videoEnPortada ? `<hr class="h-dots"><div class="h-vd-fila">${bloqueVideoPortada()}${ladoVideo ? artFila(ladoVideo, ' h-vd-nota') : ''}</div>` : '';
+  const videoPortada = videoEnPortada ? `<hr class="h-dots"><div class="h-vd-fila"><div class="h-vd-izq">${bloqueVideoPortada()}${bajoVideo ? notaBajoVideo(bajoVideo) : ''}</div>${ladoVideo ? artFila(ladoVideo, ' h-vd-nota') : ''}</div>` : '';
   return `<div class="opH">${cima}${f1 ? `<hr class="h-dots"><div class="h-fila">${f1}</div>` : ''}${videoPortada}${f2 ? `<hr class="h-dots"><div class="h-fila2">${f2}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}${tira ? `<hr class="h-dots"><div class="h-paises">${tira}</div>` : ''}</div>`;
 }
 function portadaPais(p, paises){
