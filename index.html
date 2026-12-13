@@ -728,6 +728,17 @@ const raizNota = w => { for (const suf of ['ciones','cion','es','s']) if (w.ends
 const clavesNota = n => { const sinTilde = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const pais = new Set((sinTilde(n.p).match(/[a-z0-9]{4,}/g) || []).map(raizNota)); const w = new Set([...(sinTilde(n.titulo).match(/[a-z0-9]{4,}/g) || []), ...sinTilde(n.id).split('-').filter(x => x.length >= 4)].map(raizNota)); [...PLANA_VACIAS, ...PLANA_VACIAS_EXTRA].forEach(x => w.delete(raizNota(x))); pais.forEach(x => w.delete(x)); return w; };
 const clavesComunes = (a, b) => { const A = clavesNota(a); let k = 0; clavesNota(b).forEach(w => { if (A.has(w)) k++; }); return k; };
 const restaDias = (f, k) => { const t = new Date((f || '1970-01-01') + 'T00:00:00'); t.setDate(t.getDate() - k); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+/* FRESCURA EN LAS MEJORES UBICACIONES (director, 13/12/2026): en la portada, ninguna nota de hace dos días o más puede quedar
+   por encima de notas más recientes en la apertura, la fila de 3, el bloque del Video del día (al lado y debajo) ni la fila de 4.
+   La frescura manda sobre la prioridad de país: primero el bloque reciente (hoy y ayer, según el día más nuevo entre hoy en Argentina
+   y la nota más nueva publicada), después las de hace 2 días o más. Dentro de cada bloque se mantiene el orden de siempre (intercalar:
+   prioridad de país y fecha). Las notas fijadas por el director desde el tablero (portada.json) no se tocan. */
+const hoyArgentina = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+const refFrescura = notas => { const hoy = hoyArgentina(); const nueva = notas.reduce((m, n) => (n.f || '') > m ? n.f : m, ''); return nueva > hoy ? nueva : hoy; };
+const esViejaPortada = (n, ref) => (n.f || '') < restaDias(ref, 1); // hace 2 días o más respecto de la referencia
+function ordenFrescura(lista, ref){
+  return [...intercalar(lista.filter(n => !esViejaPortada(n, ref))), ...intercalar(lista.filter(n => esViejaPortada(n, ref)))];
+}
 function primeraPlana(notas, fijas, extra){
   fijas = fijas || {}; extra = extra || {};
   const dia = n => n.f || '', pos = new Map(notas.map((n, i) => [n.id, i]));
@@ -742,7 +753,7 @@ function primeraPlana(notas, fijas, extra){
   if (!cand.length && !fijaPrincipal && !aperturaFija) return {};
   // Hermana de una nota: otra nota del MISMO país, de los últimos PLANA_HERMANA_DIAS, con >= PLANA_UMBRAL palabras clave compartidas. Sin candidatas así: null.
   const hermanaDe = a => {
-    const lim = restaDias(dia(a), PLANA_HERMANA_DIAS);
+    const lim = [restaDias(dia(a), PLANA_HERMANA_DIAS), restaDias(refFrescura(notas), 1)].sort().reverse()[0]; // y nunca de hace 2 días o más
     const lista = notas.filter(x => x.id !== a.id && x.p === a.p && x.p !== 'Argentina' && !otrasFijas.has(x.id) && dia(x) >= lim)
       .map(x => [x, clavesComunes(a, x)]).filter(([, k]) => k >= PLANA_UMBRAL)
       .sort((p, q) => q[1] - p[1] || rank(p[0], q[0]));
@@ -753,7 +764,9 @@ function primeraPlana(notas, fijas, extra){
   else if (fijaPrincipal) { principal = fijaPrincipal; hermana = hermanaDe(principal); }
   else {
     const masNuevo = [...new Set(cand.map(dia))].sort().reverse()[0];
-    const reciente = cand.filter(n => dia(n) >= restaDias(masNuevo, 1)).sort(rank); // día más nuevo y día anterior
+    let reciente = cand.filter(n => dia(n) >= restaDias(masNuevo, 1)).sort(rank); // día más nuevo y día anterior
+    const refAp = refFrescura(notas), frescas = reciente.filter(n => !esViejaPortada(n, refAp));
+    if (frescas.length) reciente = frescas; // la frescura manda: si hay notas de hoy o ayer, la apertura sale de ahí
     principal = reciente.find(n => hermanaDe(n));
     hermana = principal ? hermanaDe(principal) : null;
     if (!principal) principal = reciente[0];
@@ -787,16 +800,19 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
   const normal = conFranja && !breaking && auto.principal ? auto : null; // portada normal: la principal y su hermana salen de la selección automática (internacional, sin Argentina, por prioridad de países). La fila de 3 también excluye Argentina; desde ahí (nota al lado del video, fila de 4 y lo de abajo) sí puede aparecer.
   const plana = manual.length ? manual : (breaking && auto.principal) ? [auto.principal, ...auto.otras] : [], hermana = auto.hermana || null, hermanas = auto.hermanas || (hermana ? [hermana] : []);
   plana.forEach(n => usadas.add(n.id)); hermanas.forEach(x => usadas.add(x.id)); if (normal) usadas.add(normal.principal.id);
-  const pool = plana.length || normal ? intercalar(notas.filter(n => !usadas.has(n.id))) : [...notas];
+  const REF_FRESCURA = refFrescura(notas);
+  const vieja = n => conFranja && esViejaPortada(n, REF_FRESCURA);
+  let pool = plana.length || normal ? intercalar(notas.filter(n => !usadas.has(n.id))) : [...notas];
+  if (conFranja) pool = ordenFrescura(pool, REF_FRESCURA);
   const fija = k => { const n = fijas[k] && notas.find(x => x.id === fijas[k]); return n || null; };
   Object.values(fijas).forEach(id => usadas.add(id));
-  const tienePar = x => pool.some(y => y.id !== x.id && !usadas.has(y.id) && y.p === x.p);
+  const tienePar = x => pool.some(y => y.id !== x.id && !usadas.has(y.id) && y.p === x.p && !vieja(y));
   // sinArgentina: en la portada, la apertura automática y la primera fila de tres no eligen notas de Argentina. Siguen en el pool y pueden salir en la columna al lado del video, en la fila de cuatro o más abajo. Las fijas del director no pasan por acá.
-  const toma = (conPar, sinArgentina) => { const sirve = x => !usadas.has(x.id) && !(sinArgentina && x.p === 'Argentina'); const n = (conPar && pool.find(x => sirve(x) && tienePar(x))) || pool.find(sirve); if (n) usadas.add(n.id); return n; };
+  const toma = (conPar, sinArgentina) => { const sirve = x => !usadas.has(x.id) && !(sinArgentina && x.p === 'Argentina'); const primera = pool.find(sirve); const n = (conPar && pool.find(x => sirve(x) && tienePar(x) && !(primera && vieja(x) && !vieja(primera)))) || primera; if (n) usadas.add(n.id); return n; };
   const pal = n => new Set(((n.titulo || '') + ' ' + (n.bajada || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]{5,}/g) || []);
   const tema = n => (n.seccion || '').split('·')[1]?.trim().toLowerCase() || '';
   const parecido = (a, b) => { const A = pal(a); let k = 0; pal(b).forEach(w => { if (A.has(w)) k++; }); return k + (tema(a) && tema(a) === tema(b) ? 3 : 0); };
-  const rel = n => { const c = pool.filter(y => !usadas.has(y.id) && y.id !== n.id && y.p === n.p).sort((x, y) => parecido(n, y) - parecido(n, x)); const x = c[0]; if (x) usadas.add(x.id); return x; };
+  const rel = n => { const c = pool.filter(y => !usadas.has(y.id) && y.id !== n.id && y.p === n.p && !vieja(y)).sort((x, y) => parecido(n, y) - parecido(n, x)); const x = c[0]; if (x) usadas.add(x.id); return x; };
   const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
   const a = plana[0] || (normal && normal.principal) || fija(2) || toma(false, conFranja) || toma(); if (a) usadas.add(a.id); const aR = a && !(plana[0] || normal) ? rel(a) : null;
   const fila = []; for (let k = 0; k < 3; k++) { const n = fija(3 + k) || toma(true, conFranja); if (n) fila.push([n, rel(n)]); }
@@ -807,7 +823,8 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
   if (videoEnPortada) {
     const temaV = temaVideoPortada(notas);
     const sirveLado = x => !usadas.has(x.id) && x.id !== temaV.slug;
-    const n = pool.find(x => sirveLado(x) && tienePar(x)) || pool.find(sirveLado);
+    const primeraL = pool.find(sirveLado);
+    const n = pool.find(x => sirveLado(x) && tienePar(x) && !(primeraL && vieja(x) && !vieja(primeraL))) || primeraL;
     if (n) { usadas.add(n.id); ladoVideo = [n, rel(n)]; }
     let b = pool.find(x => !usadas.has(x.id) && !notaRepiteVideo(x, temaV));
     if (!b) b = pool.find(x => !usadas.has(x.id) && x.id !== temaV.slug);
