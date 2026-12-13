@@ -243,6 +243,7 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .np-cuerpo p{font:400 20px/1.7 "Source Serif 4",Georgia,serif;margin:0 0 22px;color:#1a1a1a}
 .np-cuerpo h6.sub{font:700 25px/1.25 "Source Serif 4",Georgia,serif;margin:36px 0 14px}
 .np-fuentes{border-top:3px solid #111;margin-top:36px;padding-top:12px}.np-fuentes h5{font:800 15px/1 "Libre Franklin",sans-serif;margin:0 0 10px}.np-fuentes li{font:400 14px/1.5 "Libre Franklin",sans-serif;color:#444;margin-bottom:6px}
+.mg{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 "Libre Franklin",sans-serif;color:#111;border:1px solid #ccc;background:#fff;padding:7px 12px;cursor:pointer}.mg svg{width:17px;height:17px;fill:none;stroke:#c62f2f;stroke-width:2;transition:transform .15s}.mg.dado svg{fill:#c62f2f}.mg.dado{border-color:#c62f2f;color:#c62f2f}.mg:active svg{transform:scale(1.25)}.mg:focus-visible{outline:2px solid #1f3f73;outline-offset:2px}.mg[hidden]{display:none}.mg-pie{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #e3e3e3;margin-top:28px;padding-top:18px;font:600 15px/1.3 "Libre Franklin",sans-serif;color:#333}.mg-pie .mg-q{flex-basis:100%}.mg-pie .mg-q[hidden]{display:none}.mg-pie .mg,.mg-copiar{font:600 14px/1 "Libre Franklin",sans-serif;padding:10px 16px}.mg-copiar{color:#111;border:1px solid #ccc;background:#fff;cursor:pointer}
 .np-tags a{display:inline-block;font:700 14px/1 "Libre Franklin",sans-serif;color:#1f3f73;border:1.5px solid #1f3f73;padding:9px 14px;margin-top:20px}
 .np-lat{align-self:start}
 .np-lat h4{font:800 18px/1 "Libre Franklin",sans-serif;border-top:3px solid #1f3f73;padding-top:10px;margin:0 0 6px;color:#1f3f73}
@@ -937,6 +938,33 @@ function lateral(idExcl, iExcl){
         })()}</section>
       </aside>`;
 }
+// Botón "Me gusta" de las notas propias. Los contadores viven en megusta.politicaresumida.com (Cloudflare).
+// Si ese servicio no responde, el botón no se muestra.
+const MG_API = 'https://megusta.politicaresumida.com/m';
+const mgLeer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const mgGuardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+function mgMarca(){ let t = mgLeer('pr-mg-t', ''); if (!/^[a-zA-Z0-9]{16,64}$/.test(t)) { t = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''); mgGuardar('pr-mg-t', t); } return t; }
+const mgDados = () => new Set(mgLeer('pr-mg-d', []));
+const MG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.5 8.2 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.7 4.5 6.9-1.8 4.5-9.3 9.1-9.3 9.1z"/></svg>';
+const botonMg = id => `<button type="button" class="mg" data-mg="${esc(id)}" aria-pressed="false" hidden>${MG_SVG}<span class="mg-n">0</span><span class="mg-l">Me gusta</span></button>`;
+function pintarMg(id, n, dado){
+  document.querySelectorAll('.mg').forEach(b => { if (b.dataset.mg !== id) return; b.hidden = false; b.classList.toggle('dado', dado); b.setAttribute('aria-pressed', dado ? 'true' : 'false'); b.querySelector('.mg-n').textContent = n; b.setAttribute('aria-label', (dado ? 'Ya te gusta esta nota' : 'Me gusta esta nota') + ' (' + n + ')'); });
+  document.querySelectorAll('.mg-q').forEach(p => { p.hidden = false; });
+}
+function cargarMg(id){
+  fetch(MG_API + '?ids=' + encodeURIComponent(id)).then(r => r.ok ? r.json() : Promise.reject()).then(j => pintarMg(id, j[id] || 0, mgDados().has(id))).catch(() => {});
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.mg'); if (!b || b.disabled) return;
+  const id = b.dataset.mg, d = mgDados(), dar = !d.has(id);
+  const antes = +b.querySelector('.mg-n').textContent || 0;
+  dar ? d.add(id) : d.delete(id); mgGuardar('pr-mg-d', [...d]);
+  pintarMg(id, Math.max(0, antes + (dar ? 1 : -1)), dar);
+  document.querySelectorAll('.mg').forEach(x => { x.disabled = true; });
+  fetch(MG_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, t: mgMarca(), dar }) })
+    .then(r => r.json()).then(j => { if (typeof j.n === 'number') pintarMg(id, j.n, dar); })
+    .catch(() => {}).finally(() => document.querySelectorAll('.mg').forEach(x => { x.disabled = false; }));
+});
 const RECOMENDADOS = ['Estados Unidos', 'Argentina', 'Brasil', 'España'];
 function notaPagina(n){
   sel.value = slug(n.p);
@@ -953,16 +981,17 @@ function notaPagina(n){
     <div class="np-migas"><a href="#portada">Portada</a> <span>›</span> <a href="#${slug(n.p)}">${esc(n.p)}</a>${n.seccion && n.seccion !== n.p ? ` <span>›</span> ${esc(n.seccion.replace(n.p + ' · ', ''))}` : ''}</div>
     <h1 class="np-t">${esc(n.titulo)}</h1>
     ${n.bajada ? `<p class="np-b">${esc(n.bajada)}</p>` : ''}
-    <div class="np-meta"><div><span class="np-autor">${n.autor ? 'Por ' + esc(n.autor) : 'Redacción Política Resumida'}</span><span class="np-f">${fecha(n.f)} · ${Math.max(1, Math.round(palabras / 220))} min de lectura</span></div>
-      <div class="np-comp" aria-label="Compartir"><a href="https://wa.me/?text=${t}" target="_blank" rel="noopener">WhatsApp</a><a href="https://twitter.com/intent/tweet?text=${t}" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">Facebook</a><button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText('${url}'); this.textContent='¡Copiado!'">Copiar enlace</button></div></div>
+    <div class="np-meta"><div><span class="np-autor">${n.autor ? 'Por ' + esc(n.autor) : 'Redacción Política Resumida'}</span><span class="np-f">${fecha(n.f)} · ${Math.max(1, Math.round(palabras / 220))} min de lectura</span></div></div>
     ${portadaF ? `<figure class="np-foto"><img src="${esc(portadaF.src)}" alt="${esc(portadaF.epi)}"><figcaption>${esc(portadaF.epi)}${portadaF.cred ? ` <span>${esc(portadaF.cred)}</span>` : ''}</figcaption></figure>` : ''}
     <div class="np-grid"><div class="np-cuerpo propia">${cuerpoNota(resto)}
       ${n.fuentes && n.fuentes.length ? `<div class="np-fuentes"><h5>Fuentes consultadas</h5><ul>${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      <div class="mg-pie"><span class="mg-q" hidden>¿Te gustó esta nota?</span>${botonMg(n.id)}<button type="button" class="mg-copiar" onclick="navigator.clipboard && navigator.clipboard.writeText('${url}'); this.textContent='¡Copiado!'">Copiar enlace</button></div>
       <p class="np-tags"><a href="#${slug(n.p)}">Más de ${esc(n.p)}</a></p></div>
       ${lateral(n.id)}</div>
     ${otras.length ? `<section class="np-mas"><h3>Seguí leyendo</h3><div class="np-mas-g">${otras.slice(0, 3).map(mini).join('')}</div></section>` : ''}
   </article>`;
   window.scrollTo({top: 0});
+  cargarMg(n.id);
 }
 function titularPagina(r){
   sel.value = slug(r.p);
