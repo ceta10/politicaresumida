@@ -33,6 +33,9 @@ h2{margin:0;font:700 18px/1.25 "Source Serif 4",Georgia,serif}
 .n:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
 .todo{display:block;margin:24px 0 0;padding:14px;text-align:center;font-weight:700;border:2px solid var(--ink);border-radius:3px}
 .todo:hover{background:var(--ink);color:var(--bg)}
+.ver{display:block;margin:14px 0 2px;padding:13px 16px;background:var(--azul);color:#fff;text-align:center;font:700 16px/1.2 "Libre Franklin",sans-serif;border-radius:3px}
+.ver:hover,.ver:focus-visible{filter:brightness(1.12)}
+.ver:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .vacio{padding:40px 0;text-align:center;color:var(--mut)}
 </style>
 </head>
@@ -44,9 +47,10 @@ h2{margin:0;font:700 18px/1.25 "Source Serif 4",Georgia,serif}
     <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r)"><rect width="32" height="64" fill="#1f5fbf"/><rect x="32" width="32" height="64" fill="#c62f2f"/></g><rect x="13" y="17" width="38" height="6" rx="3" fill="#fff"/><rect x="13" y="29" width="30" height="6" rx="3" fill="#fff"/><rect x="13" y="41" width="20" height="6" rx="3" fill="#fff"/></svg>
   </a>
   <p>Las últimas notas. Tocá una para leerla completa.</p>
+  <a class="ver" href="/">Ver portada original →</a>
 </header>
 <main id="lista"><p class="vacio">Cargando las últimas notas…</p></main>
-<a class="todo" href="/">Ver la portada completa</a>
+<a class="todo" href="/">Ver portada original</a>
 </div>
 <script>
 const BASE = 'https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/';
