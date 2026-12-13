@@ -27,12 +27,12 @@ jobs:
         run: |
           git config user.name "Páginas de notas"
           git config user.email "actions@users.noreply.github.com"
-          git add n
+          git add n sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "cambios=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -q -m "Páginas de notas para redes"
+          git commit -q -m "Páginas de notas y mapa del sitio al día"
           for i in 1 2 3; do
             git pull -q --rebase && git push -q && break
             sleep 5
