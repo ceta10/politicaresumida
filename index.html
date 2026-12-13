@@ -352,7 +352,7 @@ a[data-fx] img,.h-art .h-gris a[data-fx] img.h-lat,a[data-fx][data-vert] img{wid
 .np-foto img,.np-cuerpo figure img,.propia figure img{display:block!important;margin:0 auto!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:var(--foto-max-nota)!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important}
 .np-foto figcaption,.np-cuerpo figure figcaption{text-align:center}
 /* Primera plana: la nota hermana va en negrita, centrada, debajo de la principal. */
-.h-lead .h-hermana{margin:18px auto 0;font-weight:700}.h-lead .h-hermana a{font-weight:700}
+.h-lead .h-hermana{margin:18px auto 0;font-weight:700}.h-lead .h-hermana a{font-weight:700}.h-lead .h-hermana + .h-hermana{margin-top:8px}
 </style>
 </head>
 <body>
@@ -727,14 +727,18 @@ const raizNota = w => { for (const suf of ['ciones','cion','es','s']) if (w.ends
 const clavesNota = n => { const sinTilde = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const pais = new Set((sinTilde(n.p).match(/[a-z0-9]{4,}/g) || []).map(raizNota)); const w = new Set([...(sinTilde(n.titulo).match(/[a-z0-9]{4,}/g) || []), ...sinTilde(n.id).split('-').filter(x => x.length >= 4)].map(raizNota)); [...PLANA_VACIAS, ...PLANA_VACIAS_EXTRA].forEach(x => w.delete(raizNota(x))); pais.forEach(x => w.delete(x)); return w; };
 const clavesComunes = (a, b) => { const A = clavesNota(a); let k = 0; clavesNota(b).forEach(w => { if (A.has(w)) k++; }); return k; };
 const restaDias = (f, k) => { const t = new Date((f || '1970-01-01') + 'T00:00:00'); t.setDate(t.getDate() - k); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
-function primeraPlana(notas, fijas){
-  fijas = fijas || {};
+function primeraPlana(notas, fijas, extra){
+  fijas = fijas || {}; extra = extra || {};
   const dia = n => n.f || '', pos = new Map(notas.map((n, i) => [n.id, i]));
   const rank = (x, y) => dia(y).localeCompare(dia(x)) || prioPlana(x.p) - prioPlana(y.p) || pos.get(x.id) - pos.get(y.id);
   const fijaPrincipal = fijas[2] && notas.find(x => x.id === fijas[2]);
   const otrasFijas = new Set(Object.entries(fijas).filter(([k]) => +k !== 2).map(([, id]) => id));
-  const cand = notas.filter(n => n.p !== 'Argentina' && !otrasFijas.has(n.id) && (!fijaPrincipal || n.id !== fijaPrincipal.id));
-  if (!cand.length && !fijaPrincipal) return {};
+  // Apertura fijada por el director SIN activar la primera plana de breaking news (portada.json → «apertura» + «relacionadasApertura»). Si el campo no existe, o el slug no existe en propias.json, no hace nada.
+  const aperturaFija = !fijaPrincipal && extra.apertura ? notas.find(x => x.id === extra.apertura) : null;
+  const relFijas = aperturaFija ? [...new Set(Array.isArray(extra.relacionadas) ? extra.relacionadas : [])].map(id => notas.find(x => x.id === id)).filter(x => x && x.id !== aperturaFija.id).slice(0, 2) : [];
+  const idsAper = new Set(aperturaFija ? [aperturaFija.id, ...relFijas.map(x => x.id)] : []);
+  const cand = notas.filter(n => n.p !== 'Argentina' && !otrasFijas.has(n.id) && !idsAper.has(n.id) && (!fijaPrincipal || n.id !== fijaPrincipal.id));
+  if (!cand.length && !fijaPrincipal && !aperturaFija) return {};
   // Hermana de una nota: otra nota del MISMO país, de los últimos PLANA_HERMANA_DIAS, con >= PLANA_UMBRAL palabras clave compartidas. Sin candidatas así: null.
   const hermanaDe = a => {
     const lim = restaDias(dia(a), PLANA_HERMANA_DIAS);
@@ -743,8 +747,9 @@ function primeraPlana(notas, fijas){
       .sort((p, q) => q[1] - p[1] || rank(p[0], q[0]));
     return lista.length ? lista[0][0] : null;
   };
-  let principal, hermana;
-  if (fijaPrincipal) { principal = fijaPrincipal; hermana = hermanaDe(principal); }
+  let principal, hermana, hermanas = null;
+  if (aperturaFija) { principal = aperturaFija; hermanas = relFijas.length ? relFijas : (hermanaDe(principal) ? [hermanaDe(principal)] : []); hermana = hermanas[0] || null; }
+  else if (fijaPrincipal) { principal = fijaPrincipal; hermana = hermanaDe(principal); }
   else {
     const masNuevo = [...new Set(cand.map(dia))].sort().reverse()[0];
     const reciente = cand.filter(n => dia(n) >= restaDias(masNuevo, 1)).sort(rank); // día más nuevo y día anterior
@@ -757,13 +762,14 @@ function primeraPlana(notas, fijas){
   let ventana = cand;
   for (const d of dias) { const v = cand.filter(n => dia(n) >= d); ventana = v; if (new Set(v.map(n => n.p)).size >= PLANA_PAISES) break; }
   ventana = [...ventana].sort(rank);
-  const usados = new Set([principal.p, hermana && hermana.p]), otras = [];
-  for (const n of ventana) { if (otras.length >= PLANA_OTRAS) break; if (n.id === principal.id || n.id === (hermana && hermana.id) || usados.has(n.p)) continue; usados.add(n.p); otras.push(n); }
-  return { principal, hermana, otras };
+  if (!hermanas) hermanas = hermana ? [hermana] : [];
+  const usados = new Set([principal.p, ...hermanas.map(x => x.p)]), idsH = new Set(hermanas.map(x => x.id)), otras = [];
+  for (const n of ventana) { if (otras.length >= PLANA_OTRAS) break; if (n.id === principal.id || idsH.has(n.id) || usados.has(n.p)) continue; usados.add(n.p); otras.push(n); }
+  return { principal, hermana, hermanas, otras };
 }
 function intercalar(lista){ const orden = [...lista].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
   const listas = Object.values(grupos).sort((x, y) => prioridad(x[0].p) - prioridad(y[0].p)), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; }
-function armarPropias(notas, conFranja, vacio, fijas){
+function armarPropias(notas, conFranja, vacio, fijas, extra){
   fijas = fijas || {};
   const foto = n => { const f = fotoDeTarjeta(n); return f ? f.src : ''; };
   const abre = n => `class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"`;
@@ -776,10 +782,10 @@ function armarPropias(notas, conFranja, vacio, fijas){
   // una nota en el lugar 2 («Apertura») desde el tablero (portada.json → fijas["2"]); o si PRIMERA_PLANA (que debe quedar vacía) trajera slugs. Sin eso, diseño normal.
   const manual = (conFranja ? PRIMERA_PLANA : []).map(id => notas.find(x => x.id === id)).filter(Boolean);
   const breaking = !!(conFranja && (manual.length || (fijas[2] && notas.some(x => x.id === fijas[2]))));
-  const auto = conFranja && !manual.length ? primeraPlana(notas, fijas) : {};
+  const auto = conFranja && !manual.length ? primeraPlana(notas, fijas, extra) : {};
   const normal = conFranja && !breaking && auto.principal ? auto : null; // portada normal: la principal y su hermana salen de la selección automática (internacional, sin Argentina, por prioridad de países). La fila de 3 también excluye Argentina; desde ahí (nota al lado del video, fila de 4 y lo de abajo) sí puede aparecer.
-  const plana = manual.length ? manual : (breaking && auto.principal) ? [auto.principal, ...auto.otras] : [], hermana = auto.hermana || null;
-  plana.forEach(n => usadas.add(n.id)); if (hermana) usadas.add(hermana.id); if (normal) usadas.add(normal.principal.id);
+  const plana = manual.length ? manual : (breaking && auto.principal) ? [auto.principal, ...auto.otras] : [], hermana = auto.hermana || null, hermanas = auto.hermanas || (hermana ? [hermana] : []);
+  plana.forEach(n => usadas.add(n.id)); hermanas.forEach(x => usadas.add(x.id)); if (normal) usadas.add(normal.principal.id);
   const pool = plana.length || normal ? intercalar(notas.filter(n => !usadas.has(n.id))) : [...notas];
   const fija = k => { const n = fijas[k] && notas.find(x => x.id === fijas[k]); return n || null; };
   Object.values(fijas).forEach(id => usadas.add(id));
@@ -812,8 +818,8 @@ function armarPropias(notas, conFranja, vacio, fijas){
   const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
   const banda = conFranja ? `<div class="h-banda"><p class="h-bt h-vivo">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div>` : '';
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
-  const leadBreaking = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}${hermana ? `<p class="h-rel h-hermana">— ${otroPais(a, hermana)}<a ${abre(hermana)}>${esc(hermana.titulo)}</a></p>` : ''}</section>`;
-  const leadNormal = `<section class="h-lead">${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${hermana ? `<p class="h-rel h-hermana">— <a ${abre(hermana)}>${esc(hermana.titulo)}</a></p>` : a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}</section>`;
+  const leadBreaking = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}${hermanas.map(x => `<p class="h-rel h-hermana">— ${otroPais(a, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>`).join('')}</section>`;
+  const leadNormal = `<section class="h-lead">${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${hermanas.length ? hermanas.map(x => `<p class="h-rel h-hermana">— <a ${abre(x)}>${esc(x.titulo)}</a></p>`).join('') : a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}</section>`;
   const lead = normal ? leadNormal : leadBreaking;
   const relGris = x => `<p class="h-gris">${foto(x) ? `<a ${abre(x)} data-fx style="background-image:url('${esc(foto(x))}')"><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt"><span class="h-gp"><a href="#${slug(x.p)}">${esc(x.p)}</a></span>— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>`;
   const imgSuelta = n => { const f = fotoDeTarjeta(n); return f ? `<a class="abre-p h-vd-foto" role="button" tabindex="0" data-id="${esc(n.id)}"><img src="${esc(f.src)}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`; };
@@ -872,7 +878,7 @@ function portadaPais(p, paises){
 function portada(){
   sel.value = 'portada';
   marcar('Portada');
-  if (SOLO_PROPIAS) { document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS), true, 'Estamos preparando las primeras notas.', PORTADA_FIJAS); return; }
+  if (SOLO_PROPIAS) { document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS), true, 'Estamos preparando las primeras notas.', PORTADA_FIJAS, PORTADA_APERTURA); return; }
   // notas de la redacción intercaladas por país, para que la portada no quede de un solo país
   const notas = (() => { const orden = [...PROPIAS].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
     const listas = Object.values(grupos).sort((x, y) => prioridad(x[0].p) - prioridad(y[0].p)), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; })();
@@ -1063,8 +1069,8 @@ function show(){
 }
 window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); });
 show();
-var PORTADA_FIJAS = window.PR_FIJAS || {}, PORTADA_SECCIONES = window.PR_SECC || {};
-if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; PORTADA_SECCIONES = (j && j.secciones) || {}; if (propiasCargadas && !location.hash.startsWith('#nota/')) show(); }).catch(() => {});
+var PORTADA_FIJAS = window.PR_FIJAS || {}, PORTADA_SECCIONES = window.PR_SECC || {}, PORTADA_APERTURA = window.PR_APERTURA || {};
+if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; PORTADA_SECCIONES = (j && j.secciones) || {}; PORTADA_APERTURA = (j && typeof j.apertura === 'string' && j.apertura) ? { apertura: j.apertura, relacionadas: Array.isArray(j.relacionadasApertura) ? j.relacionadasApertura : [] } : {}; if (propiasCargadas && !location.hash.startsWith('#nota/')) show(); }).catch(() => {});
 function refrescarTrasVideos(){
   if (!propiasCargadas) return;
   const h = location.hash.slice(1);
