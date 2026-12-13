@@ -206,6 +206,7 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .h-gris{background:#f1f1f1;padding:14px 16px;margin:18px 0 0;font:700 17px/1.3 "Libre Franklin",sans-serif}
 .h-paises{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 30px}
 .h-pais{border-bottom:2px dotted #d0d0d0;padding-bottom:20px}
+.h-op{display:inline-block;margin-left:8px;padding:2px 6px;border:1px solid #8a1f1f;border-radius:2px;color:#8a1f1f;font:700 10.5px/1.2 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}.np-op{display:inline-block;margin:0 0 10px;padding:3px 8px;border:1px solid #8a1f1f;border-radius:2px;color:#8a1f1f;font:700 12px/1.2 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase}.np-k .h-op{margin-left:6px;font-size:9.5px;padding:1px 4px}
 .h-k{font:700 14px/1 "Libre Franklin",sans-serif;margin:0 0 8px}.h-k a{color:#1f3f73}
 .h-pais h4{font:400 22px/1.22 "Source Serif 4",Georgia,serif;margin:0 0 8px}.h-pais h4 a{color:#111}
 .h-rel2{font:700 15px/1.3 "Libre Franklin",sans-serif;margin:12px 0 0}
@@ -390,6 +391,8 @@ const NOTAS = {
 const M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fecha = f => { const [y,m,d] = f.split('-'); return +d + ' ' + M[+m-1]; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esOp = n => !!n && /nota de opinion/.test(String((n.seccion || '') + ' ' + (n.volanta || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+const opTag = n => esOp(n) ? '<span class="h-op">Nota de opinión</span>' : '';
 const slug = p => p.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-');
 const L = {der:'Derecha', izq:'Izquierda'};
 const byDate = (a,b) => b.f.localeCompare(a.f);
@@ -607,7 +610,7 @@ function bloqueVideoPortada(){
 }
 function abrirPropia(n){
   dIn.innerHTML = `<button class="x" aria-label="Cerrar" onclick="ficha.close()">×</button>
-   <div class="lado sin">${esc(n.seccion || n.p)}</div><h2>${esc(n.titulo)}</h2>
+   <div class="lado sin">${esc(n.seccion || n.p)}</div>${esOp(n) ? '<p class="np-op">Nota de opinión</p>' : ''}<h2>${esc(n.titulo)}</h2>
    ${n.bajada ? `<p class="bajada">${esc(n.bajada)}</p>` : ''}<span class="firma"><b>Nota de la redacción</b> | <span>${fecha(n.f)}</span></span>
    <div class="propia">${cuerpo(n)}</div>
    ${n.fuentes && n.fuentes.length ? `<h5>Fuentes consultadas</h5><ul class="fuentes">${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
@@ -617,7 +620,7 @@ function abrirPropia(n){
 function destacadas(p){
   return PROPIAS.filter(n => n.p === p).map((n, i) => { const f = fotoDeTarjeta(n);
     return `<article class="destacada">${f ? `<a class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"><img src="${esc(f.src)}" alt="${esc(f.epi)}"></a>` : ''}
-    <div><div class="lado">Nota de la redacción · ${esc(n.seccion || n.p)}</div><h2><a class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}">${esc(n.titulo)}</a></h2>${n.bajada ? `<p class="bajada">${esc(n.bajada)}</p>` : ''}<span class="firma">${fecha(n.f)}</span></div></article>`; }).join('');
+    <div><div class="lado">${esOp(n) ? 'Nota de opinión · ' + esc(n.seccion || n.p) : 'Nota de la redacción · ' + esc(n.seccion || n.p)}</div><h2><a class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}">${esc(n.titulo)}</a></h2>${n.bajada ? `<p class="bajada">${esc(n.bajada)}</p>` : ''}<span class="firma">${fecha(n.f)}</span></div></article>`; }).join('');
 }
 document.addEventListener('click', e => { const a = e.target.closest('.abre-p'); if (!a) return; e.preventDefault(); const n = PROPIAS.find(x => x.id === a.dataset.id); if (n) location.hash = 'nota/' + n.id; });
 document.addEventListener('keydown', e => { const a = e.target.closest && e.target.closest('.abre-p'); if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const n = PROPIAS.find(x => x.id === a.dataset.id); if (n) location.hash = 'nota/' + n.id; } });
@@ -659,7 +662,7 @@ function llenarDrop(it){
   const tits = DATA.filter(r => paises.includes(r.p)).sort(byDate);
   const vistos = new Set(); const tits1 = tits.filter(r => !vistos.has(r.p) && vistos.add(r.p)); // uno por país primero
   const cards = props.slice(0, 3).map(n => { const f = fotoDeTarjeta(n);
-      return `<a class="mm-c abre-p" role="button" tabindex="0" data-id="${esc(n.id)}">${f ? `<img src="${esc(f.src)}" alt="">` : `<span class="np-ph">Foto</span>`}<span class="np-k">${esc(n.p)}</span><b>${esc(n.titulo)}</b></a>`; })
+      return `<a class="mm-c abre-p" role="button" tabindex="0" data-id="${esc(n.id)}">${f ? `<img src="${esc(f.src)}" alt="">` : `<span class="np-ph">Foto</span>`}<span class="np-k">${esc(n.p)}${opTag(n)}</span><b>${esc(n.titulo)}</b></a>`; })
     .concat(tits1.concat(tits.filter(r => !tits1.includes(r))).slice(0, Math.max(0, 3 - props.length)).map(r =>
       `<a ${link(r).replace('class="abre"', 'class="mm-c abre"')}><span class="np-ph">Foto de ${esc(r.m)}</span><span class="np-k">${esc(r.p)}</span><b>${T(r)}</b></a>`));
   it.querySelector('.drop').innerHTML = `<div class="mm"><div class="mm-l"><a class="mm-t" href="#${slug(g)}" data-d="${esc(g)}">${esc(g)}</a>${GRUPOS[g] ? `<div class="mm-ps${paises.length > 6 ? ' dos' : ''}">${paises.map(x => `<a href="#${slug(x)}" data-d="${esc(x)}">${esc(x)}</a>`).join('')}</div>` : ''}</div><div class="mm-g">${cards.join('')}</div></div>`;
@@ -787,7 +790,7 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
   fijas = fijas || {};
   const foto = n => { const f = fotoDeTarjeta(n); return f ? f.src : ''; };
   const abre = n => `class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}"`;
-  const pais = (n, c) => `<p class="h-k${c ? ' ' + c : ''}"><a href="#${slug(n.p)}">${esc(n.p)}</a></p>`;
+  const pais = (n, c) => `<p class="h-k${c ? ' ' + c : ''}"><a href="#${slug(n.p)}">${esc(n.p)}</a>${opTag(n)}</p>`;
   const img = n => { const f = fotoDeTarjeta(n); return f ? `<a ${abre(n)} data-fx${f.vertical ? ' data-vert' : ''} style="background-image:url('${esc(f.src)}')"><img src="${esc(f.src)}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`; };
   if (!notas.length) return `<div class="opH"><p class="h-vacio">${vacio}</p></div>`;
   const usadas = new Set();
@@ -842,7 +845,7 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
   const relGris = x => `<p class="h-gris">${foto(x) ? `<a ${abre(x)} data-fx style="background-image:url('${esc(foto(x))}')"><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt"><span class="h-gp"><a href="#${slug(x.p)}">${esc(x.p)}</a></span>— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>`;
   const imgSuelta = n => { const f = fotoDeTarjeta(n); return f ? `<a class="abre-p h-vd-foto" role="button" tabindex="0" data-id="${esc(n.id)}"><img src="${esc(f.src)}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`; };
   const artFila = ([n, x], extra) => `<article class="h-art${extra || ''}">${extra ? imgSuelta(n) : img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${extra && n.bajada ? `<p class="h-vd-baj">${esc(n.bajada)}</p>` : ''}${x ? (extra ? `<p class="h-rel3 h-vd-rel">— <a ${abre(x)}>${esc(x.titulo)}</a></p>` : relGris(x)) : (extra ? '' : '<p></p>')}</article>`;
-  const notaBajoVideo = n => { const f = fotoDeTarjeta(n); const foto = f ? `<a class="abre-p h-vd-extra-foto" role="button" tabindex="0" data-id="${esc(n.id)}"><img src="${esc(f.src)}" alt=""></a>` : ''; return `<article class="h-vd-extra"><div class="h-vd-extra-txt"><p class="h-k"><a href="#${slug(n.p)}">${esc(n.p)}</a></p><h3><a class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}">${esc(n.titulo)}</a></h3>${n.bajada ? `<p class="h-vd-extra-baj">${esc(n.bajada)}</p>` : ''}</div>${foto}</article>`; };
+  const notaBajoVideo = n => { const f = fotoDeTarjeta(n); const foto = f ? `<a class="abre-p h-vd-extra-foto" role="button" tabindex="0" data-id="${esc(n.id)}"><img src="${esc(f.src)}" alt=""></a>` : ''; return `<article class="h-vd-extra"><div class="h-vd-extra-txt"><p class="h-k"><a href="#${slug(n.p)}">${esc(n.p)}</a>${opTag(n)}</p><h3><a class="abre-p" role="button" tabindex="0" data-id="${esc(n.id)}">${esc(n.titulo)}</a></h3>${n.bajada ? `<p class="h-vd-extra-baj">${esc(n.bajada)}</p>` : ''}</div>${foto}</article>`; };
   const f1 = fila.map(par => artFila(par)).join('');
   const f2 = fila2.map(([n, x]) => `<article class="h-chica">${img(n)}${pais(n, 'h-kf')}<h4><a ${abre(n)}>${esc(n.titulo)}</a></h4>${x ? `<p class="h-rel3">— ${otroPais(n, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>` : '<p></p>'}</article>`).join('');
   const grande = g ? `<div class="h-grande"><article class="h-gmain">${img(g)}${pais(g)}<h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}</article>
@@ -885,7 +888,7 @@ function portadaPais(p, paises){
   const g = notas[3] || null; const gr = g ? null : toma();
   const lat = [toma(), toma()].filter(Boolean);
   const gf = g ? fotoDeTarjeta(g) : null;
-  const gmain = g ? `<a ${abre(g)}><img src="${esc(gf ? gf.src : '')}" alt=""></a><p class="h-k">${esc(g.p)}</p><h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}<p class="h-by">Redacción</p>`
+  const gmain = g ? `<a ${abre(g)}><img src="${esc(gf ? gf.src : '')}" alt=""></a><p class="h-k">${esc(g.p)}${opTag(g)}</p><h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}<p class="h-by">Redacción</p>`
              : gr ? `<a ${link(gr)}><span class="h-ph h-ph4">Foto de ${esc(gr.m)}</span></a><p class="h-k">${esc(gr.p)}</p><h3><a ${link(gr)}>${T(gr)}</a></h3>${gr.r ? `<p class="h-baj">${esc(gr.r)}</p>` : ''}<p class="h-by">${esc(gr.m)}${dp(gr)} ${tagL(gr)}</p>` : '';
   const grande = gmain ? `<div class="h-grande"><article class="h-gmain">${gmain}</article>
      <aside class="h-glat">${lat.map(r => `<article><a ${link(r)}><span class="h-ph h-ph2">Foto de ${esc(r.m)}</span></a><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)}${dp(r)} ${tagL(r)}</p></article>`).join('<hr class="h-dots">')}</aside></div>` : '';
@@ -927,7 +930,7 @@ function portada(){
   const g = notas.length > 3 ? notas[3] : (notas[1] || notas[0]);
   const gf = g ? fotoDeTarjeta(g) : null;
   const lat = rec.filter(r => !usados.has(r) && r.p !== 'Argentina').slice(0, 2); lat.forEach(r => usados.add(r));
-  const grande = g ? `<div class="h-grande"><article class="h-gmain"><a ${abre(g)}><img src="${esc(gf ? gf.src : '')}" alt=""></a><p class="h-k">${esc(g.p)}</p><h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}<p class="h-by">Redacción</p></article>
+  const grande = g ? `<div class="h-grande"><article class="h-gmain"><a ${abre(g)}><img src="${esc(gf ? gf.src : '')}" alt=""></a><p class="h-k">${esc(g.p)}${opTag(g)}</p><h3><a ${abre(g)}>${esc(g.titulo)}</a></h3>${g.bajada ? `<p class="h-baj">${esc(g.bajada)}</p>` : ''}<p class="h-by">Redacción</p></article>
      <aside class="h-glat">${lat.map(r => `<article><a ${link(r)}><span class="h-ph h-ph2">Foto de ${esc(r.m)}</span></a><h4><a ${link(r)}>${T(r)}</a></h4><p class="h-by">${esc(r.m)} · ${esc(r.p)} ${tagL(r)}</p></article>`).join('<hr class="h-dots">')}</aside></div>` : '';
 document.getElementById('main').innerHTML = `<div class="opH">${banda}<hr class="h-dots">${lead}<hr class="h-dots"><div class="h-fila">${fila}</div>${fila2 ? `<hr class="h-dots"><div class="h-fila2">${fila2}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}<hr class="h-dots"><div class="h-paises">${paises}</div></div>`;
 }
@@ -938,7 +941,7 @@ function lateral(idExcl, iExcl){
   const DATAx = SOLO_PROPIAS ? [] : DATA.filter(x => x.i !== iExcl);
   return `<aside class="np-lat">
         <section class="np-ult"><h4>Lo último</h4><ol>${(() => {
-          const propias = otras.slice(0, 5).map(x => `<li><a class="abre-p" role="button" tabindex="0" data-id="${esc(x.id)}"><span class="np-k">${esc(x.p)} <i>${fecha(x.f)}</i></span>${esc(x.titulo)}</a></li>`);
+          const propias = otras.slice(0, 5).map(x => `<li><a class="abre-p" role="button" tabindex="0" data-id="${esc(x.id)}"><span class="np-k">${esc(x.p)}${opTag(x)} <i>${fecha(x.f)}</i></span>${esc(x.titulo)}</a></li>`);
           const tit = [...DATAx].sort((a, b) => (b.f||'').localeCompare(a.f||'')).slice(0, 5 - propias.length).map(r => `<li><a ${link(r)}><span class="np-k">${esc(r.p)} <i>${fecha(r.f)}</i></span>${T(r)}</a></li>`);
           return propias.concat(tit).join('');
         })()}</ol></section>
@@ -947,7 +950,7 @@ function lateral(idExcl, iExcl){
           for (let vuelta = 0; vuelta < 5 && items.length < 5; vuelta++) for (const pais of RECOMENDADOS) {
             if (items.length >= 5) break;
             const pr = PROPIAS.filter(x => x.p === pais && !usadas.has(x.id)).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
-            if (pr) { usadas.add(pr.id); const f = fotoDeTarjeta(pr); items.push(`<a class="np-r abre-p" role="button" tabindex="0" data-id="${esc(pr.id)}">${f ? `<span class="np-th" style="background-image:url('${esc(f.src)}')"><img src="${esc(f.src)}" alt=""></span>` : `<span class="np-ph">Foto</span>`}<span><span class="np-k">${esc(pais)}</span><b>${esc(pr.titulo)}</b></span></a>`); continue; }
+            if (pr) { usadas.add(pr.id); const f = fotoDeTarjeta(pr); items.push(`<a class="np-r abre-p" role="button" tabindex="0" data-id="${esc(pr.id)}">${f ? `<span class="np-th" style="background-image:url('${esc(f.src)}')"><img src="${esc(f.src)}" alt=""></span>` : `<span class="np-ph">Foto</span>`}<span><span class="np-k">${esc(pais)}${opTag(pr)}</span><b>${esc(pr.titulo)}</b></span></a>`); continue; }
             const r = DATAx.filter(x => x.p === pais && !usadosT.has(x.i)).sort((a, b) => (b.f||'').localeCompare(a.f||''))[0];
             if (r) { usadosT.add(r.i); items.push(`<a ${link(r).replace('class="abre"', 'class="np-r abre"')}><span class="np-ph">Foto de ${esc(r.m)}</span><span><span class="np-k">${esc(pais)}</span><b>${T(r)}</b></span></a>`); }
           }
@@ -993,10 +996,10 @@ function notaPagina(n){
   const url = location.origin + location.pathname + '#nota/' + n.id;
   const t = encodeURIComponent(n.titulo + ' ' + url);
   const otras = [...PROPIAS].filter(x => x.id !== n.id).sort((a, b) => (b.f||'').localeCompare(a.f||''));
-  const mini = x => { const f = fotoDeTarjeta(x); return `<a class="np-mini abre-p" role="button" tabindex="0" data-id="${esc(x.id)}">${f ? `<img src="${esc(f.src)}" alt="">` : ''}<span class="np-k">${esc(x.p)}</span><b>${esc(x.titulo)}</b></a>`; };
+  const mini = x => { const f = fotoDeTarjeta(x); return `<a class="np-mini abre-p" role="button" tabindex="0" data-id="${esc(x.id)}">${f ? `<img src="${esc(f.src)}" alt="">` : ''}<span class="np-k">${esc(x.p)}${opTag(x)}</span><b>${esc(x.titulo)}</b></a>`; };
   document.getElementById('main').innerHTML = `<article class="np">
     <div class="np-migas"><a href="#portada">Portada</a> <span>›</span> <a href="#${slug(n.p)}">${esc(n.p)}</a>${n.seccion && n.seccion !== n.p ? ` <span>›</span> ${esc(n.seccion.replace(n.p + ' · ', ''))}` : ''}</div>
-    <h1 class="np-t">${esc(n.titulo)}</h1>
+    ${esOp(n) ? '<p class="np-op">Nota de opinión</p>' : ''}<h1 class="np-t">${esc(n.titulo)}</h1>
     ${n.bajada ? `<p class="np-b">${esc(n.bajada)}</p>` : ''}
     <div class="np-meta"><div><span class="np-autor">${n.autor ? 'Por ' + esc(n.autor) : 'Redacción Política Resumida'}</span><span class="np-f">${fecha(n.f)} · ${Math.max(1, Math.round(palabras / 220))} min de lectura</span></div></div>
     ${portadaF ? `<figure class="np-foto"><img src="${esc(portadaF.src)}" alt="${esc(portadaF.epi)}"><figcaption>${esc(portadaF.epi)}${portadaF.cred ? ` <span>${esc(portadaF.cred)}</span>` : ''}</figcaption></figure>` : ''}
