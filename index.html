@@ -816,9 +816,19 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
   const tema = n => (n.seccion || '').split('·')[1]?.trim().toLowerCase() || '';
   const parecido = (a, b) => { const A = pal(a); let k = 0; pal(b).forEach(w => { if (A.has(w)) k++; }); return k + (tema(a) && tema(a) === tema(b) ? 3 : 0); };
   const rel = n => { const c = pool.filter(y => !usadas.has(y.id) && y.id !== n.id && y.p === n.p && !vieja(y)).sort((x, y) => parecido(n, y) - parecido(n, x)); const x = c[0]; if (x) usadas.add(x.id); return x; };
+  // RESPALDO DE LA NOTA GRIS DEBAJO DE CADA TARJETA DE LA FILA DE 3 (director, 14/12/2026): si la tarjeta no tiene otra nota disponible
+  // del mismo país (p. ej. la única otra nota de Cuba ya está en la apertura), el lugar no queda vacío: va la siguiente nota reciente
+  // que no esté ya en la portada, de la misma región si hay, si no cualquiera; nunca de hace 2 días o más si hay una más reciente,
+  // y nunca de Argentina. Si no hay ninguna candidata, queda sin nota gris (como antes).
+  const regionDe = p => (LATAM.includes(p) || p === 'Argentina') ? 'latam' : EUROPA.includes(p) ? 'europa' : MEDIO_ORIENTE.includes(p) ? 'medio-oriente' : p;
+  const relFila3 = n => { const x = rel(n); if (x || !conFranja) return x;
+    const libres = pool.filter(y => !usadas.has(y.id) && y.id !== n.id && y.p !== 'Argentina');
+    const frescas = libres.filter(y => !vieja(y)); const base = frescas.length ? frescas : libres;
+    const misma = base.filter(y => regionDe(y.p) === regionDe(n.p));
+    const y = (misma.length ? misma : base)[0]; if (y) usadas.add(y.id); return y; };
   const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
   const a = plana[0] || (normal && normal.principal) || fija(2) || toma(false, conFranja) || toma(); if (a) usadas.add(a.id); const aR = a && !(plana[0] || normal) ? rel(a) : null;
-  const fila = []; for (let k = 0; k < 3; k++) { const n = fija(3 + k) || toma(true, conFranja); if (n) fila.push([n, rel(n)]); }
+  const fila = []; for (let k = 0; k < 3; k++) { const n = fija(3 + k) || toma(true, conFranja); if (n) fila.push([n, relFila3(n)]); }
   // Columna derecha: la primera nota elegible del pool (Argentina incluida). Si fuera exactamente la nota del video, se salta y queda en el pool.
   // Debajo del video: la primera del pool que no sea esa nota, ni del mismo país, ni del mismo tema. Solo esa sale del pool; las salteadas siguen (fila de 4 y más abajo). Si el filtro no deja ninguna, va la primera cuyo slug no es el del video.
   const videoEnPortada = !!(conFranja && VIDEO_DIA);
