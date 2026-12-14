@@ -846,7 +846,7 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
   }
   const fila2 = []; for (let k = 0; k < 4; k++) { const n = fija(6 + k) || toma(true); if (n) fila2.push([n, rel(n)]); }
   const g = fija(10) || toma(), lat = [fija(11) || toma(), fija(12) || toma()].filter(Boolean), mas = []; for (let k = 0; k < 8; k++) { const n = fija(13 + k) || toma(); if (n) mas.push(n); }
-  const recientes = [...notas].sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3);
+  const recientes = [...notas].filter(x => !(normal && x.id === normal.principal.id)).sort((x, y) => (y.f || '').localeCompare(x.f || '')).slice(0, 3); // «Lo último» no repite la nota de SECCIÓN 1
   const banda = conFranja ? `<div class="h-banda"><p class="h-bt h-vivo">Lo último</p>${recientes.map(n => `<a ${abre(n)}><span class="h-ico" aria-hidden="true">›</span>${esc(n.p)}: ${esc(n.titulo)}</a>`).join('')}</div>` : '';
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
   const leadBreaking = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}${hermanas.map(x => `<p class="h-rel h-hermana">— ${otroPais(a, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>`).join('')}</section>`;
