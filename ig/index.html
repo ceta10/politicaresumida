@@ -66,9 +66,10 @@ function foto(n){
 const v = Math.floor(Date.now() / 60000);
 Promise.all([
   fetch(BASE + 'propias.json?v=' + v).then(r => r.json()),
-  fetch(BASE + 'instagram/publicadas.json?v=' + v).then(r => r.ok ? r.json() : []).catch(() => [])
+  fetch(BASE + 'instagram/publicadas.json?v=' + v).then(r => r.ok ? r.json() : []).catch(() => []),
+  fetch(BASE + 'portada.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 ])
-  .then(([notas, ig]) => {
+  .then(([notas, ig, portada]) => {
     const todas = (Array.isArray(notas) ? notas : notas.notas || []).slice()
       .sort((a, b) => (b.f || '').localeCompare(a.f || ''));
     const porId = new Map(todas.map(n => [n.id, n]));
@@ -76,8 +77,10 @@ Promise.all([
     const enIg = (Array.isArray(ig) ? ig : ig.publicadas || []).slice()
       .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')))
       .map(x => porId.get(x.nota)).filter(Boolean);
+    // Arriba de todo, la misma nota que abre la portada del sitio (apertura de portada.json).
+    const apertura = portada && portada.apertura ? porId.get(portada.apertura) : null;
     const vistas = new Set();
-    const lista = [...enIg, ...todas].filter(n => !vistas.has(n.id) && vistas.add(n.id)).slice(0, 30);
+    const lista = [...(apertura ? [apertura] : []), ...enIg, ...todas].filter(n => !vistas.has(n.id) && vistas.add(n.id)).slice(0, 30);
     if (!lista.length) throw 0;
     document.getElementById('lista').innerHTML = lista.map(n => {
       const src = foto(n);
