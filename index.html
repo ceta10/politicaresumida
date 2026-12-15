@@ -355,6 +355,7 @@ a[data-fx] img,.h-art .h-gris a[data-fx] img.h-lat,a[data-fx][data-vert] img{wid
 .np-foto figcaption,.np-cuerpo figure figcaption{text-align:center}
 /* Primera plana: la nota hermana va en negrita, centrada, debajo de la principal. */
 .h-lead .h-hermana{margin:18px auto 0;font-weight:700}.h-lead .h-hermana a{font-weight:700}.h-lead .h-hermana + .h-hermana{margin-top:8px}
+.h-emerg .h-efoto{max-width:1100px!important;margin:0 auto 14px!important}.h-emerg .h-efoto img{max-height:620px!important;width:auto!important;max-width:100%!important;object-fit:contain!important}
 </style>
 </head>
 <body>
@@ -865,7 +866,9 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
   const otroPais = (n, x) => x.p !== n.p ? `<span class="h-k2">${esc(x.p)}</span>` : '';
   const leadBreaking = `<section class="h-lead">${plana[0] ? `<p class="h-pp">Primera plana</p>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${aR ? `<p class="h-rel">— ${otroPais(a, aR)}<a ${abre(aR)}>${esc(aR.titulo)}</a></p>` : `${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${foto(a) ? `<div class="h-lfoto${(fotoDeTarjeta(a)||{}).vertical ? ' h-vert' : ''}"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}`}${hermanas.map(x => `<p class="h-rel h-hermana">— ${otroPais(a, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>`).join('')}</section>`;
   const leadNormal = `<section class="h-lead">${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${hermanas.length ? hermanas.map(x => `<p class="h-rel h-hermana">— <a ${abre(x)}>${esc(x.titulo)}</a></p>`).join('') : a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}</section>`;
-  const lead = normal ? leadNormal : leadBreaking;
+  // DIAGRAMA DE EMERGENCIA (portada.json -> "diagrama": "emergencia"): solo cambia la SECCION 1. Para volver al clasico: "diagrama": "clasico" (o borrar el campo).
+  const leadEmergencia = `<section class="h-lead h-emerg">${foto(a) ? `<div class="h-lfoto h-efoto"><a ${abre(a)}><img src="${esc(foto(a))}" alt=""></a></div>` : ''}${pais(a)}<h2><a ${abre(a)}>${esc(a.titulo)}</a></h2>${a.bajada ? `<p class="h-baj h-lbaj">${esc(a.bajada)}</p>` : ''}${hermanas.map(x => `<p class="h-rel h-hermana">— ${otroPais(a, x)}<a ${abre(x)}>${esc(x.titulo)}</a></p>`).join('')}</section>`;
+  const lead = normal ? (PORTADA_DIAGRAMA === 'emergencia' ? leadEmergencia : leadNormal) : leadBreaking;
   const relGris = x => `<p class="h-gris">${foto(x) ? `<a ${abre(x)} data-fx style="background-image:url('${esc(foto(x))}')"><img class="h-lat" src="${esc(foto(x))}" alt=""></a>` : ''}<span class="h-gt"><span class="h-gp"><a href="#${slug(x.p)}">${esc(x.p)}</a></span>— <a ${abre(x)}>${esc(x.titulo)}</a></span></p>`;
   const imgSuelta = n => { const f = fotoDeTarjeta(n); return f ? `<a class="abre-p h-vd-foto" role="button" tabindex="0" data-id="${esc(n.id)}"><img src="${esc(f.src)}" alt=""></a>` : `<a ${abre(n)}><span class="h-ph h-ph2">${esc(n.p)}</span></a>`; };
   const artFila = ([n, x], extra) => `<article class="h-art${extra || ''}">${extra ? imgSuelta(n) : img(n)}${pais(n, 'h-kf')}<h3><a ${abre(n)}>${esc(n.titulo)}</a></h3>${extra && n.bajada ? `<p class="h-vd-baj">${esc(n.bajada)}</p>` : ''}${x ? (extra ? `<p class="h-rel3 h-vd-rel">— <a ${abre(x)}>${esc(x.titulo)}</a></p>` : relGris(x)) : (extra ? '' : '<p></p>')}</article>`;
@@ -1143,7 +1146,9 @@ function show(){
 window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); });
 show();
 var PORTADA_FIJAS = window.PR_FIJAS || {}, PORTADA_SECCIONES = window.PR_SECC || {}, PORTADA_APERTURA = window.PR_APERTURA || {};
-if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; PORTADA_SECCIONES = (j && j.secciones) || {}; PORTADA_APERTURA = (j && typeof j.apertura === 'string' && j.apertura) ? { apertura: j.apertura, relacionadas: Array.isArray(j.relacionadasApertura) ? j.relacionadasApertura : [] } : {}; if (propiasCargadas && !location.hash.startsWith('#nota/')) show(); }).catch(() => {});
+// DIAGRAMA DE LA PORTADA (director, 15/12/2026): portada.json -> "diagrama": "emergencia" | "clasico". emergencia = la nota de SECCION 1 con su foto grande arriba del titular; todo lo demas igual. Sin el campo, o con "clasico", diseno clasico (titular grande centrado).
+var PORTADA_DIAGRAMA = window.PR_DIAGRAMA || 'clasico';
+if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; PORTADA_DIAGRAMA = (j && j.diagrama === 'emergencia') ? 'emergencia' : 'clasico'; PORTADA_SECCIONES = (j && j.secciones) || {}; PORTADA_APERTURA = (j && typeof j.apertura === 'string' && j.apertura) ? { apertura: j.apertura, relacionadas: Array.isArray(j.relacionadasApertura) ? j.relacionadasApertura : [] } : {}; if (propiasCargadas && !location.hash.startsWith('#nota/')) show(); }).catch(() => {});
 function refrescarTrasVideos(){
   if (!propiasCargadas) return;
   const h = location.hash.slice(1);
