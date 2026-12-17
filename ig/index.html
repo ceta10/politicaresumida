@@ -33,7 +33,9 @@ h2{margin:0;font:700 18px/1.25 "Source Serif 4",Georgia,serif}
 .n:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
 .todo{display:block;margin:24px 0 0;padding:14px;text-align:center;font-weight:700;border:2px solid var(--ink);border-radius:3px}
 .todo:hover{background:var(--ink);color:var(--bg)}
-.ver{display:block;margin:14px 0 2px;padding:13px 16px;background:var(--azul);color:#fff;text-align:center;font:700 16px/1.2 "Libre Franklin",sans-serif;border-radius:3px}
+.acc{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 20px;margin:14px 0 2px}
+.port{font:600 15px/1.2 "Libre Franklin",sans-serif;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.ver{display:inline-block;padding:13px 20px;background:var(--azul);color:#fff;text-align:center;font:700 16px/1.2 "Libre Franklin",sans-serif;border-radius:3px}
 .ver:hover,.ver:focus-visible{filter:brightness(1.12)}
 .ver:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .vacio{padding:40px 0;text-align:center;color:var(--mut)}
@@ -46,11 +48,11 @@ h2{margin:0;font:700 18px/1.25 "Source Serif 4",Georgia,serif}
     <b>Política Resumida</b>
     <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#r)"><rect width="32" height="64" fill="#1f5fbf"/><rect x="32" width="32" height="64" fill="#c62f2f"/></g><rect x="13" y="17" width="38" height="6" rx="3" fill="#fff"/><rect x="13" y="29" width="30" height="6" rx="3" fill="#fff"/><rect x="13" y="41" width="20" height="6" rx="3" fill="#fff"/></svg>
   </a>
-  <p>Las últimas notas. Tocá una para leerla completa.</p>
-  <a class="ver" href="/">Ver portada original →</a>
+  <p>Tocá la noticia que viste en Instagram para leerla completa.</p>
+  <div class="acc"><a class="ver" href="https://www.instagram.com/politicaresumidaok/" target="_blank" rel="noopener">Seguinos en Instagram</a><a class="port" href="/">Ver la portada</a></div>
 </header>
 <main id="lista"><p class="vacio">Cargando las últimas notas…</p></main>
-<a class="todo" href="/">Ver portada original</a>
+<a class="todo" href="/">Ver la portada</a>
 </div>
 <script>
 const BASE = 'https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/';
@@ -73,14 +75,15 @@ Promise.all([
     const todas = (Array.isArray(notas) ? notas : notas.notas || []).slice()
       .sort((a, b) => (b.f || '').localeCompare(a.f || ''));
     const porId = new Map(todas.map(n => [n.id, n]));
-    // Primero, las notas que Roger publicó en Instagram (la más reciente arriba); después, el resto.
+    // Primero, lo que Roger publicó en Instagram (feed, carrusel, historia o reel; lo más reciente arriba); después, el resto.
+    // "nota" puede ser un id o, en los carruseles, una lista de ids.
     const enIg = (Array.isArray(ig) ? ig : ig.publicadas || []).slice()
       .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')))
-      .map(x => porId.get(x.nota)).filter(Boolean);
-    // Arriba de todo, la misma nota que abre la portada del sitio (apertura de portada.json).
+      .flatMap(x => [].concat(x.nota)).map(id => porId.get(id)).filter(Boolean);
+    // En segundo lugar, la nota que abre la portada del sitio (apertura de portada.json).
     const apertura = portada && portada.apertura ? porId.get(portada.apertura) : null;
     const vistas = new Set();
-    const lista = [...(apertura ? [apertura] : []), ...enIg, ...todas].filter(n => !vistas.has(n.id) && vistas.add(n.id)).slice(0, 30);
+    const lista = [...enIg.slice(0, 1), ...(apertura ? [apertura] : []), ...enIg, ...todas].filter(n => !vistas.has(n.id) && vistas.add(n.id)).slice(0, 30);
     if (!lista.length) throw 0;
     document.getElementById('lista').innerHTML = lista.map(n => {
       const src = foto(n);
