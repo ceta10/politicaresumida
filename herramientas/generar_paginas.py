@@ -269,7 +269,7 @@ def pagina(n, viejo=None):
 <p class="portada"><a href="/">Ver la portada completa</a></p>
 </main>
 <footer class="w">Política Resumida publica notas de su propia redacción sobre la política de cada país.
-<div class="pie-enlaces"><a href="/quienes-somos/">Quiénes somos</a> · <a href="mailto:contacto@politicaresumida.com">contacto@politicaresumida.com</a> · <a href="https://www.instagram.com/politicaresumidaok/" target="_blank" rel="noopener">Instagram</a></div></footer>
+<div class="pie-enlaces"><a href="/quienes-somos/">Quiénes somos</a> · Contacto: <a href="mailto:contacto@politicaresumida.com">contacto@politicaresumida.com</a> · <a href="https://www.instagram.com/politicaresumidaok/" target="_blank" rel="noopener">Instagram</a></div></footer>
 {SCRIPT_MG}
 {ANALYTICS}
 </body>
