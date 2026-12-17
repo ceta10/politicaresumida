@@ -46,3 +46,5 @@ figcaption span{display:block;font-size:12.5px;margin-top:2px}
 footer.w{margin-top:48px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font:400 14px/1.5 "Libre Franklin",sans-serif;color:var(--mut);text-align:center}
 @media (max-width:760px){.np-t{font-size:31px}.np-b{font-size:19px}.np-cuerpo p,.np-cuerpo ul{font-size:18px}.np-mas-g{grid-template-columns:1fr}}
+.pie-enlaces{margin-top:10px;line-height:1.9;font-weight:600}
+.pie-enlaces a,.qs a{text-decoration:underline;text-underline-offset:3px}

@@ -268,7 +268,8 @@ def pagina(n, viejo=None):
 {seguir_leyendo(n, e)}
 <p class="portada"><a href="/">Ver la portada completa</a></p>
 </main>
-<footer class="w">Política Resumida publica notas de su propia redacción sobre la política de cada país.</footer>
+<footer class="w">Política Resumida publica notas de su propia redacción sobre la política de cada país.
+<div class="pie-enlaces"><a href="/quienes-somos/">Quiénes somos</a> · <a href="mailto:contacto@politicaresumida.com">contacto@politicaresumida.com</a> · <a href="https://www.instagram.com/politicaresumidaok/" target="_blank" rel="noopener">Instagram</a></div></footer>
 {SCRIPT_MG}
 {ANALYTICS}
 </body>
@@ -278,7 +279,8 @@ def pagina(n, viejo=None):
 
 def mapa_del_sitio(notas):
     """sitemap.xml con la portada, /ig y todas las notas; robots.txt que lo anuncia."""
-    filas = [f"<url><loc>{SITIO}/</loc><changefreq>hourly</changefreq></url>"]
+    filas = [f"<url><loc>{SITIO}/</loc><changefreq>hourly</changefreq></url>",
+             f"<url><loc>{SITIO}/quienes-somos/</loc></url>"]
     for n in sorted(notas, key=lambda x: x.get("f", ""), reverse=True):
         lm = f"<lastmod>{n['f'][:10]}</lastmod>" if re.match(r"^\d{4}-\d{2}-\d{2}", n.get("f", "")) else ""
         filas.append(f"<url><loc>{SITIO}/n/{n['id']}/</loc>{lm}</url>")
