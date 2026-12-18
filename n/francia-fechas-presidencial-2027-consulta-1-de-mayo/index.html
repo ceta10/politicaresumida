@@ -62,7 +62,7 @@
 <h2>Qué viene</h2>
 <p>La decisión formal llegará con el decreto de convocatoria, a fines de enero o principios de febrero. Según Les Echos, el tema volverá al Consejo de Ministros a comienzos de 2027. Si el Gobierno pasa al 11 y 25 de abril, sería, según Sud Ouest, la primera vez en la V República que se adelantan fechas presidenciales ya anunciadas. Si mantiene el 2 de mayo, la oposición de la mayoría de los candidatos y un eventual fallo del Consejo Constitucional pesarán sobre una campaña que ya se anticipa tensa.</p>
 </div>
-<div class="mg-pie"><span class="mg-q" hidden>¿Te gustó esta nota?</span><button type="button" class="mg" data-mg="francia-fechas-presidencial-2027-consulta-1-de-mayo" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.5 8.2 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.7 4.5 6.9-1.8 4.5-9.3 9.1-9.3 9.1z"/></svg><span class="mg-n">0</span><span>Me gusta</span></button><button type="button" class="mg-copiar">Copiar enlace</button></div>
+<div class="mg-pie"><button type="button" class="mg-copiar">Copiar enlace</button></div>
 <p class="np-tags"><a href="/#francia">Más de Francia</a></p>
 </article>
 <section class="np-mas"><h3>Seguí leyendo</h3><div class="np-mas-g"><a class="np-mini" href="/n/francia-cuatro-mociones-rechazadas-ingresos-presupuesto-2027/"><img src="https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/img/francia-cuatro-mociones-rechazadas-ingresos-presupuesto-2027-1.jpg" alt="" loading="lazy"><span class="np-k">Francia</span><b>La Asamblea francesa rechaza otras cuatro mociones de censura y da por aprobados los ingresos del presupuesto</b></a><a class="np-mini" href="/n/francia-ecologistas-aliados-melenchon-tondelier-se-retira/"><img src="https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/img/francia-ecologistas-aliados-melenchon-tondelier-se-retira-1.jpg" alt="" loading="lazy"><span class="np-k">Francia</span><b>Los ecologistas franceses apoyan a Mélenchon y su líder, Tondelier, se retira de la carrera presidencial</b></a><a class="np-mini" href="/n/estados-unidos-g20-declaracion-doral-sin-brasil/"><img src="https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/img/estados-unidos-g20-declaracion-doral-sin-brasil-1.jpg" alt="" loading="lazy"><span class="np-k">Estados Unidos</span><b>El G20 de Trump cierra con una declaración firmada por todos menos Brasil y sin mencionar el clima ni Ucrania</b></a></div></section>
@@ -71,19 +71,7 @@
 <footer class="w">Política Resumida publica notas de su propia redacción sobre la política de cada país.
 <div class="pie-enlaces"><a href="/quienes-somos/">Quiénes somos</a> · Contacto: <a href="mailto:contacto@politicaresumida.com">contacto@politicaresumida.com</a> · <a href="https://www.instagram.com/politicaresumidaok/" target="_blank" rel="noopener">Instagram</a></div></footer>
 <script>
-(function(){
-var API='https://megusta.politicaresumida.com/m',b=document.querySelector('.mg'),q=document.querySelector('.mg-q');
-function leer(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function marca(){var t=leer('pr-mg-t','');if(!/^[a-zA-Z0-9]{16,64}$/.test(t)){t=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(x){return x.toString(16).padStart(2,'0')}).join('');guardar('pr-mg-t',t)}return t}
-function pintar(n,dado){b.hidden=false;q.hidden=false;b.classList.toggle('dado',dado);b.setAttribute('aria-pressed',dado?'true':'false');b.querySelector('.mg-n').textContent=n}
-if(b){var id=b.dataset.mg;
-fetch(API+'?ids='+encodeURIComponent(id)).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){pintar(j[id]||0,leer('pr-mg-d',[]).indexOf(id)>=0)}).catch(function(){});
-b.addEventListener('click',function(){if(b.disabled)return;var d=leer('pr-mg-d',[]),dar=d.indexOf(id)<0,antes=+b.querySelector('.mg-n').textContent||0;
-d=dar?d.concat([id]):d.filter(function(x){return x!==id});guardar('pr-mg-d',d);pintar(Math.max(0,antes+(dar?1:-1)),dar);b.disabled=true;
-fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id,t:marca(),dar:dar})}).then(function(r){return r.json()}).then(function(j){if(typeof j.n==='number')pintar(j.n,dar)}).catch(function(){}).then(function(){b.disabled=false})})}
-var c=document.querySelector('.mg-copiar');if(c)c.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(location.origin+location.pathname);c.textContent='¡Copiado!'});
-})();
+(function(){var c=document.querySelector('.mg-copiar');if(c)c.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(location.origin+location.pathname);c.textContent='¡Copiado!'});})();
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "be354e57230547288ff11411b76c6ecf"}'></script>
 </body>

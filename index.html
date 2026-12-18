@@ -1032,13 +1032,12 @@ function notaPagina(n){
     ${portadaF ? `<figure class="np-foto"><img src="${esc(portadaF.src)}" alt="${esc(portadaF.epi)}"><figcaption>${esc(portadaF.epi)}${portadaF.cred ? ` <span>${esc(portadaF.cred)}</span>` : ''}</figcaption></figure>` : ''}
     <div class="np-grid"><div class="np-cuerpo propia">${cuerpoNota(resto)}
       ${n.fuentes && n.fuentes.length ? `<div class="np-fuentes"><h5>Fuentes consultadas</h5><ul>${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-      <div class="mg-pie"><span class="mg-q" hidden>¿Te gustó esta nota?</span>${botonMg(n.id)}<button type="button" class="mg-copiar" onclick="navigator.clipboard && navigator.clipboard.writeText('${url}'); this.textContent='¡Copiado!'">Copiar enlace</button></div>
+      <div class="mg-pie"><button type="button" class="mg-copiar" onclick="navigator.clipboard && navigator.clipboard.writeText('${url}'); this.textContent='¡Copiado!'">Copiar enlace</button></div>
       <p class="np-tags"><a href="#${slug(n.p)}">Más de ${esc(n.p)}</a></p></div>
       ${lateral(n.id)}</div>
     ${otras.length ? `<section class="np-mas"><h3>Seguí leyendo</h3><div class="np-mas-g">${otras.slice(0, 3).map(mini).join('')}</div></section>` : ''}
   </article>`;
   window.scrollTo({top: 0});
-  cargarMg(n.id);
 }
 function titularPagina(r){
   sel.value = slug(r.p);
