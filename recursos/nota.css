@@ -25,6 +25,12 @@ figcaption span{display:block;font-size:12.5px;margin-top:2px}
 .np-cuerpo p{font:400 20px/1.7 "Source Serif 4",Georgia,serif;margin:0 0 22px;color:var(--txt)}
 .np-cuerpo h2{font:700 25px/1.25 "Source Serif 4",Georgia,serif;margin:36px 0 14px}
 .np-cuerpo ul{font:400 20px/1.6 "Source Serif 4",Georgia,serif;color:var(--txt);margin:0 0 22px;padding-left:24px}
+.np-30{background:light-dark(#f2f3f5,#1c1e22);border:1px solid light-dark(#e0e3e8,#2e323a);border-left:4px solid var(--az);border-radius:4px;padding:18px 22px;margin:0 0 28px}
+.np-30-t{font:800 13px/1.2 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--az);margin:0 0 12px}
+.np-30 ul,.np-cuerpo .np-30 ul{margin:0;padding-left:20px;font:400 17.5px/1.55 "Source Serif 4",Georgia,serif;color:var(--txt)}
+.np-30 li{margin:0 0 8px}.np-30 li:last-child{margin-bottom:0}
+.np-30 p,.np-cuerpo .np-30 p{margin:0 0 10px;font:400 17.5px/1.55 "Source Serif 4",Georgia,serif;color:var(--txt)}
+.np-30 p:last-child,.np-cuerpo .np-30 p:last-child{margin-bottom:0}
 .np-video{margin:0 0 28px}
 .np-video a{display:block;border:1px solid var(--line);padding:14px 16px;font:600 15px/1.4 "Libre Franklin",sans-serif}
 .mg-pie{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:28px;padding-top:18px;font:600 15px/1.3 "Libre Franklin",sans-serif}
@@ -45,6 +51,6 @@ figcaption span{display:block;font-size:12.5px;margin-top:2px}
 .portada a{display:inline-block;border:1px solid var(--rule);padding:12px 20px}
 footer.w{margin-top:48px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font:400 14px/1.5 "Libre Franklin",sans-serif;color:var(--mut);text-align:center}
-@media (max-width:760px){.np-t{font-size:31px}.np-b{font-size:19px}.np-cuerpo p,.np-cuerpo ul{font-size:18px}.np-mas-g{grid-template-columns:1fr}}
+@media (max-width:760px){.np-t{font-size:31px}.np-b{font-size:19px}.np-cuerpo p,.np-cuerpo ul{font-size:18px}.np-30{padding:15px 16px;margin:0 0 24px}.np-30 ul,.np-cuerpo .np-30 ul,.np-30 p,.np-cuerpo .np-30 p{font-size:16.5px}.np-mas-g{grid-template-columns:1fr}}
 .pie-enlaces{margin-top:10px;line-height:1.9;font-weight:600}
 .pie-enlaces a,.qs a{text-decoration:underline;text-underline-offset:3px}

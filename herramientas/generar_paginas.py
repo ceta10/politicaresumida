@@ -125,6 +125,23 @@ def figura(f, e, carga="lazy"):
             f'<figcaption>{e(f.get("epi"))}{cred}</figcaption></figure>')
 
 
+def en_30_html(n, e):
+    raw = n.get("en_30_segundos")
+    if isinstance(raw, list):
+        items = [str(x).strip() for x in raw if str(x or "").strip()]
+    elif isinstance(raw, str) and raw.strip():
+        items = [raw.strip()]
+    else:
+        items = []
+    if not items:
+        return ""
+    if len(items) == 1:
+        cuerpo = f"<p>{e(items[0])}</p>"
+    else:
+        cuerpo = "<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
+    return f'<aside class="np-30" aria-label="En 30 segundos"><div class="np-30-t">EN 30 SEGUNDOS</div>{cuerpo}</aside>'
+
+
 def cuerpo_html(n, principal, e):
     """El texto de la nota en HTML: párrafos, subtítulos (## ), listas (- ), fotos ([[foto:N]]) y videos."""
     fotos = n.get("fotos") or []
@@ -248,6 +265,7 @@ def pagina(n, viejo=None):
 <div class="np-meta"><span class="np-autor">{('Por ' + e(n['autor'])) if n.get('autor') else 'Redacción Política Resumida'}</span><span class="np-f"><time datetime="{e(n.get('f', ''))}">{fecha_larga(n.get('f'))}</time> · {max(1, round(palabras / 220))} min de lectura</span></div>
 {figura(principal, e, "eager")}
 <div class="np-cuerpo">
+{en_30_html(n, e)}
 {cuerpo_html(n, principal, e)}
 </div>
 <div class="mg-pie"><button type="button" class="mg-copiar">Copiar enlace</button></div>

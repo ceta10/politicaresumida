@@ -244,6 +244,13 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 .np-grid{display:grid;grid-template-columns:minmax(0,700px) 300px;gap:70px;justify-content:space-between}
 .np-cuerpo p{font:400 20px/1.7 "Source Serif 4",Georgia,serif;margin:0 0 22px;color:#1a1a1a}
 .np-cuerpo h6.sub{font:700 25px/1.25 "Source Serif 4",Georgia,serif;margin:36px 0 14px}
+.np-30{background:light-dark(#f2f3f5,#1c1e22);border:1px solid light-dark(#e0e3e8,#2e323a);border-left:4px solid light-dark(#1f3f73,#9db8e8);border-radius:4px;padding:18px 22px;margin:0 0 28px}
+.np-30-t{font:800 13px/1.2 "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#1f3f73,#9db8e8);margin:0 0 12px}
+.np-30 ul,.np-cuerpo .np-30 ul{margin:0;padding-left:20px;font:400 17.5px/1.55 "Source Serif 4",Georgia,serif;color:light-dark(#1a1a1a,#e2e2e2)}
+.np-30 li{margin:0 0 8px}.np-30 li:last-child{margin-bottom:0}
+.np-30 p,.np-cuerpo .np-30 p{margin:0 0 10px;font:400 17.5px/1.55 "Source Serif 4",Georgia,serif;color:light-dark(#1a1a1a,#e2e2e2)}
+.np-30 p:last-child,.np-cuerpo .np-30 p:last-child{margin-bottom:0}
+@media (max-width:760px){.np-30{padding:15px 16px;margin:0 0 24px}.np-30 ul,.np-cuerpo .np-30 ul,.np-30 p,.np-cuerpo .np-30 p{font-size:16.5px}}
 .np-fuentes{border-top:3px solid #111;margin-top:36px;padding-top:12px}.np-fuentes h5{font:800 15px/1 "Libre Franklin",sans-serif;margin:0 0 10px}.np-fuentes li{font:400 14px/1.5 "Libre Franklin",sans-serif;color:#444;margin-bottom:6px}
 .mg{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 "Libre Franklin",sans-serif;color:#111;border:1px solid #ccc;background:#fff;padding:7px 12px;cursor:pointer}.mg svg{width:17px;height:17px;fill:none;stroke:#c62f2f;stroke-width:2;transition:transform .15s}.mg.dado svg{fill:#c62f2f}.mg.dado{border-color:#c62f2f;color:#c62f2f}.mg:active svg{transform:scale(1.25)}.mg:focus-visible{outline:2px solid #1f3f73;outline-offset:2px}.mg[hidden]{display:none}.mg-pie{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #e3e3e3;margin-top:28px;padding-top:18px;font:600 15px/1.3 "Libre Franklin",sans-serif;color:#333}.mg-pie .mg-q{flex-basis:100%}.mg-pie .mg-q[hidden]{display:none}.mg-pie .mg,.mg-copiar{font:600 14px/1 "Libre Franklin",sans-serif;padding:10px 16px}.mg-copiar{color:#111;border:1px solid #ccc;background:#fff;cursor:pointer}
 .np-tags a{display:inline-block;font:700 14px/1 "Libre Franklin",sans-serif;color:#1f3f73;border:1.5px solid #1f3f73;padding:9px 14px;margin-top:20px}
@@ -1013,6 +1020,13 @@ document.addEventListener('click', e => {
     .catch(() => {}).finally(() => document.querySelectorAll('.mg').forEach(x => { x.disabled = false; }));
 });
 const RECOMENDADOS = ['Estados Unidos', 'Argentina', 'Brasil', 'España'];
+function en30HTML(n){
+  const raw = n && n.en_30_segundos;
+  const items = Array.isArray(raw) ? raw.map(x => String(x || '').trim()).filter(Boolean) : (typeof raw === 'string' && raw.trim() ? [raw.trim()] : []);
+  if (!items.length) return '';
+  const body = items.length === 1 ? `<p>${esc(items[0])}</p>` : `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<aside class="np-30" aria-label="En 30 segundos"><div class="np-30-t">EN 30 SEGUNDOS</div>${body}</aside>`;
+}
 function notaPagina(n){
   sel.value = slug(n.p);
   marcar(n.p);
@@ -1030,7 +1044,7 @@ function notaPagina(n){
     ${n.bajada ? `<p class="np-b">${esc(n.bajada)}</p>` : ''}
     <div class="np-meta"><div><span class="np-autor">${n.autor ? 'Por ' + esc(n.autor) : 'Redacción Política Resumida'}</span><span class="np-f">${fecha(n.f)} · ${Math.max(1, Math.round(palabras / 220))} min de lectura</span></div></div>
     ${portadaF ? `<figure class="np-foto"><img src="${esc(portadaF.src)}" alt="${esc(portadaF.epi)}"><figcaption>${esc(portadaF.epi)}${portadaF.cred ? ` <span>${esc(portadaF.cred)}</span>` : ''}</figcaption></figure>` : ''}
-    <div class="np-grid"><div class="np-cuerpo propia">${cuerpoNota(resto)}
+    <div class="np-grid"><div class="np-cuerpo propia">${en30HTML(n)}${cuerpoNota(resto)}
       ${n.fuentes && n.fuentes.length ? `<div class="np-fuentes"><h5>Fuentes consultadas</h5><ul>${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <div class="mg-pie"><button type="button" class="mg-copiar" onclick="navigator.clipboard && navigator.clipboard.writeText('${url}'); this.textContent='¡Copiado!'">Copiar enlace</button></div>
       <p class="np-tags"><a href="#${slug(n.p)}">Más de ${esc(n.p)}</a></p></div>
