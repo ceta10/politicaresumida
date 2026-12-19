@@ -253,6 +253,7 @@ nav .menu a[aria-current=true]{border-bottom-color:#fff;font-weight:700}
 @media (max-width:760px){.np-30{padding:15px 16px;margin:0 0 24px}.np-30 ul,.np-cuerpo .np-30 ul,.np-30 p,.np-cuerpo .np-30 p{font-size:16.5px}}
 .np-fuentes{border-top:3px solid #111;margin-top:36px;padding-top:12px}.np-fuentes h5{font:800 15px/1 "Libre Franklin",sans-serif;margin:0 0 10px}.np-fuentes li{font:400 14px/1.5 "Libre Franklin",sans-serif;color:#444;margin-bottom:6px}
 .mg{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 "Libre Franklin",sans-serif;color:#111;border:1px solid #ccc;background:#fff;padding:7px 12px;cursor:pointer}.mg svg{width:17px;height:17px;fill:none;stroke:#c62f2f;stroke-width:2;transition:transform .15s}.mg.dado svg{fill:#c62f2f}.mg.dado{border-color:#c62f2f;color:#c62f2f}.mg:active svg{transform:scale(1.25)}.mg:focus-visible{outline:2px solid #1f3f73;outline-offset:2px}.mg[hidden]{display:none}.mg-pie{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #e3e3e3;margin-top:28px;padding-top:18px;font:600 15px/1.3 "Libre Franklin",sans-serif;color:#333}.mg-pie .mg-q{flex-basis:100%}.mg-pie .mg-q[hidden]{display:none}.mg-pie .mg,.mg-copiar{font:600 14px/1 "Libre Franklin",sans-serif;padding:10px 16px}.mg-copiar{color:#111;border:1px solid #ccc;background:#fff;cursor:pointer}
+.np-audio{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;font:600 14px/1 "Libre Franklin",sans-serif;color:#fff;background:#1f3f73;border:0;padding:11px 18px;border-radius:999px;cursor:pointer}.np-audio:hover{background:#163059}.np-audio:focus-visible{outline:2px solid #c62f2f;outline-offset:2px}.np-audio .ic{font-size:12px}
 .np-tags a{display:inline-block;font:700 14px/1 "Libre Franklin",sans-serif;color:#1f3f73;border:1.5px solid #1f3f73;padding:9px 14px;margin-top:20px}
 .np-lat{align-self:start}
 .np-lat h4{font:800 18px/1 "Libre Franklin",sans-serif;border-top:3px solid #1f3f73;padding-top:10px;margin:0 0 6px;color:#1f3f73}
@@ -835,7 +836,7 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
     const misma = base.filter(y => regionDe(y.p) === regionDe(n.p));
     const y = (misma.length ? misma : base)[0]; if (y) usadas.add(y.id); return y; };
   const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
-  const a = plana[0] || (normal && normal.principal) || fija(2) || toma(false, conFranja) || toma(); if (a) usadas.add(a.id); const aR = a && !(plana[0] || normal) ? rel(a) : null;
+  const a = plana[0] || (normal && normal.principal) || fija(2) || toma(false, conFranja) || toma(); if (a) { usadas.add(a.id); window.PR_PRINCIPAL = a.id; } const aR = a && !(plana[0] || normal) ? rel(a) : null;
   // MISMO PAÍS EN NO MÁS DE DOS SECCIONES (director, 14/12/2026): si el país de la nota gris del mismo país que elegiría rel()
   // ya aparece dos o más veces en la SECCIÓN 1 (principal y hermanas) o en la SECCIÓN 2 (las tres tarjetas de la fila de 3),
   // no se usa esa nota y se pasa al respaldo relFila3, que además descarta países que ya estén dos o más veces en esas secciones.
@@ -1027,6 +1028,29 @@ function en30HTML(n){
   const body = items.length === 1 ? `<p>${esc(items[0])}</p>` : `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   return `<aside class="np-30" aria-label="En 30 segundos"><div class="np-30-t">EN 30 SEGUNDOS</div>${body}</aside>`;
 }
+/* AUDIO DE PRUEBA (director, 19/12/2026): botón «Escuchar resumen» SOLO en la nota principal de la portada.
+   Usa la voz del propio dispositivo del lector (speechSynthesis): no graba ni guarda nada. */
+function textoAudio(n){
+  const limpio = t => (t||'').replace(/\[\[foto:\d+\]\]/g,'').replace(/\[video-youtube:[^\]]*\]/g,'').replace(/\*\*/g,'').trim();
+  const bloques = limpio(n.texto).split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+  const i = bloques.findIndex(b => /^##\s*lo esencial/i.test(b));
+  let cuerpo;
+  if (i >= 0) { cuerpo = []; for (let k = i + 1; k < bloques.length && !/^##/.test(bloques[k]); k++) cuerpo.push(bloques[k].replace(/^-\s*/gm, '')); cuerpo = cuerpo.join('. '); }
+  else { cuerpo = ''; for (const b of bloques) { if (/^##/.test(b)) continue; if ((cuerpo + ' ' + b).length > 900 && cuerpo) break; cuerpo += (cuerpo ? ' ' : '') + b.replace(/^-\s*/gm, ''); } }
+  return [n.titulo, n.bajada, cuerpo].filter(Boolean).join('. ').replace(/\.\s*\./g, '.');
+}
+function vozEs(){ const v = speechSynthesis.getVoices().filter(x => /^es/i.test(x.lang)); return v.find(x => /es-AR/i.test(x.lang)) || v.find(x => /es-(MX|US|419)/i.test(x.lang)) || v.find(x => /es-ES/i.test(x.lang)) || v[0] || null; }
+const botonAudio = n => ('speechSynthesis' in window && n.id === window.PR_PRINCIPAL) ? `<button type="button" class="np-audio" data-audio="${esc(n.id)}" aria-pressed="false"><span class="ic" aria-hidden="true">▶</span><span class="tx">Escuchar resumen</span></button>` : '';
+document.addEventListener('click', e => {
+  const b = e.target.closest('.np-audio'); if (!b) return;
+  const pintar = on => { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.ic').textContent = on ? '■' : '▶'; b.querySelector('.tx').textContent = on ? 'Detener' : 'Escuchar resumen'; };
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); pintar(false); return; }
+  const n = PROPIAS.find(x => x.id === b.dataset.audio); if (!n) return;
+  const u = new SpeechSynthesisUtterance(textoAudio(n)); const v = vozEs(); if (v) u.voice = v; u.lang = v ? v.lang : 'es-AR'; u.rate = 0.95;
+  u.onend = u.onerror = () => pintar(false);
+  speechSynthesis.cancel(); speechSynthesis.speak(u); pintar(true);
+});
+window.addEventListener('hashchange', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
 function notaPagina(n){
   sel.value = slug(n.p);
   marcar(n.p);
@@ -1043,6 +1067,7 @@ function notaPagina(n){
     ${esOp(n) ? '<p class="np-op">Nota de opinión</p>' : ''}<h1 class="np-t">${esc(n.titulo)}</h1>
     ${n.bajada ? `<p class="np-b">${esc(n.bajada)}</p>` : ''}
     <div class="np-meta"><div><span class="np-autor">${n.autor ? 'Por ' + esc(n.autor) : 'Redacción Política Resumida'}</span><span class="np-f">${fecha(n.f)} · ${Math.max(1, Math.round(palabras / 220))} min de lectura</span></div></div>
+    ${botonAudio(n)}
     ${portadaF ? `<figure class="np-foto"><img src="${esc(portadaF.src)}" alt="${esc(portadaF.epi)}"><figcaption>${esc(portadaF.epi)}${portadaF.cred ? ` <span>${esc(portadaF.cred)}</span>` : ''}</figcaption></figure>` : ''}
     <div class="np-grid"><div class="np-cuerpo propia">${en30HTML(n)}${cuerpoNota(resto)}
       ${n.fuentes && n.fuentes.length ? `<div class="np-fuentes"><h5>Fuentes consultadas</h5><ul>${n.fuentes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
