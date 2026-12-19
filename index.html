@@ -836,7 +836,7 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
     const misma = base.filter(y => regionDe(y.p) === regionDe(n.p));
     const y = (misma.length ? misma : base)[0]; if (y) usadas.add(y.id); return y; };
   const mejor = n => Math.max(0, ...pool.filter(y => y.id !== n.id && y.p === n.p).map(y => parecido(n, y)));
-  const a = plana[0] || (normal && normal.principal) || fija(2) || toma(false, conFranja) || toma(); if (a) { usadas.add(a.id); window.PR_PRINCIPAL = a.id; } const aR = a && !(plana[0] || normal) ? rel(a) : null;
+  const a = plana[0] || (normal && normal.principal) || fija(2) || toma(false, conFranja) || toma(); if (a) usadas.add(a.id); PR_LEAD = a ? a.id : null; const aR = a && !(plana[0] || normal) ? rel(a) : null;
   // MISMO PAÍS EN NO MÁS DE DOS SECCIONES (director, 14/12/2026): si el país de la nota gris del mismo país que elegiría rel()
   // ya aparece dos o más veces en la SECCIÓN 1 (principal y hermanas) o en la SECCIÓN 2 (las tres tarjetas de la fila de 3),
   // no se usa esa nota y se pasa al respaldo relFila3, que además descarta países que ya estén dos o más veces en esas secciones.
@@ -1028,9 +1028,11 @@ function en30HTML(n){
   const body = items.length === 1 ? `<p>${esc(items[0])}</p>` : `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   return `<aside class="np-30" aria-label="En 30 segundos"><div class="np-30-t">EN 30 SEGUNDOS</div>${body}</aside>`;
 }
-/* AUDIO DE PRUEBA (director, 19/12/2026): botón «Escuchar resumen» SOLO en la nota principal de la portada.
+/* AUDIO DE PRUEBA (director, 19/12/2026): botón «Escuchar resumen» SOLO en la nota principal de la portada (se calcula igual que la portada, también si se entra directo a la nota).
    Usa la voz del propio dispositivo del lector (speechSynthesis): no graba ni guarda nada. */
 function textoAudio(n){
+  const r30 = Array.isArray(n.en_30_segundos) ? n.en_30_segundos.filter(Boolean).join('. ') : (n.en_30_segundos || '');
+  if (r30) return [n.titulo, r30].join('. ').replace(/\.\s*\./g, '.');
   const limpio = t => (t||'').replace(/\[\[foto:\d+\]\]/g,'').replace(/\[video-youtube:[^\]]*\]/g,'').replace(/\*\*/g,'').trim();
   const bloques = limpio(n.texto).split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
   const i = bloques.findIndex(b => /^##\s*lo esencial/i.test(b));
@@ -1040,7 +1042,14 @@ function textoAudio(n){
   return [n.titulo, n.bajada, cuerpo].filter(Boolean).join('. ').replace(/\.\s*\./g, '.');
 }
 function vozEs(){ const v = speechSynthesis.getVoices().filter(x => /^es/i.test(x.lang)); return v.find(x => /es-AR/i.test(x.lang)) || v.find(x => /es-(MX|US|419)/i.test(x.lang)) || v.find(x => /es-ES/i.test(x.lang)) || v[0] || null; }
-const botonAudio = n => ('speechSynthesis' in window && n.id === window.PR_PRINCIPAL) ? `<button type="button" class="np-audio" data-audio="${esc(n.id)}" aria-pressed="false"><span class="ic" aria-hidden="true">▶</span><span class="tx">Escuchar resumen</span></button>` : '';
+var PR_LEAD = null;
+function principalPortada(){ try { armarPropias(intercalar(PROPIAS), true, '', PORTADA_FIJAS, PORTADA_APERTURA); return PR_LEAD; } catch (e) { return null; } }
+function ponerAudio(){
+  const s = document.querySelector('.np-audio-slot'); if (!s) return;
+  const ok = 'speechSynthesis' in window && s.dataset.id === principalPortada();
+  s.innerHTML = ok ? `<button type="button" class="np-audio" data-audio="${esc(s.dataset.id)}" aria-pressed="false"><span class="ic" aria-hidden="true">▶</span><span class="tx">Escuchar resumen</span></button>` : '';
+}
+const botonAudio = n => { setTimeout(ponerAudio, 0); return `<div class="np-audio-slot" data-id="${esc(n.id)}"></div>`; };
 document.addEventListener('click', e => {
   const b = e.target.closest('.np-audio'); if (!b) return;
   const pintar = on => { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.ic').textContent = on ? '■' : '▶'; b.querySelector('.tx').textContent = on ? 'Detener' : 'Escuchar resumen'; };
@@ -1186,7 +1195,7 @@ show();
 var PORTADA_FIJAS = window.PR_FIJAS || {}, PORTADA_SECCIONES = window.PR_SECC || {}, PORTADA_APERTURA = window.PR_APERTURA || {};
 // DIAGRAMA DE LA PORTADA (director, 15/12/2026): portada.json -> "diagrama": "emergencia" | "clasico". emergencia = la nota de SECCION 1 con su foto grande arriba del titular; todo lo demas igual. Sin el campo, o con "clasico", diseno clasico (titular grande centrado).
 var PORTADA_DIAGRAMA = window.PR_DIAGRAMA || 'clasico';
-if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; PORTADA_DIAGRAMA = (j && j.diagrama === 'emergencia') ? 'emergencia' : 'clasico'; PORTADA_SECCIONES = (j && j.secciones) || {}; PORTADA_APERTURA = (j && typeof j.apertura === 'string' && j.apertura) ? { apertura: j.apertura, relacionadas: Array.isArray(j.relacionadasApertura) ? j.relacionadasApertura : [] } : {}; if (propiasCargadas && !location.hash.startsWith('#nota/')) show(); }).catch(() => {});
+if (!window.PR_FIJAS) fetch(NOTAS_URL + 'portada.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : {}).then(j => { PORTADA_FIJAS = (j && j.fijas) || {}; PORTADA_DIAGRAMA = (j && j.diagrama === 'emergencia') ? 'emergencia' : 'clasico'; PORTADA_SECCIONES = (j && j.secciones) || {}; PORTADA_APERTURA = (j && typeof j.apertura === 'string' && j.apertura) ? { apertura: j.apertura, relacionadas: Array.isArray(j.relacionadasApertura) ? j.relacionadasApertura : [] } : {}; if (propiasCargadas && !location.hash.startsWith('#nota/')) show(); if (propiasCargadas) ponerAudio(); }).catch(() => {});
 function refrescarTrasVideos(){
   if (!propiasCargadas) return;
   const h = location.hash.slice(1);
