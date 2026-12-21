@@ -66,34 +66,44 @@ function foto(n){
   return f ? url(f.src) : '';
 }
 const v = Math.floor(Date.now() / 60000);
+// Carga rápida: /ig/datos.json (liviano, mismo dominio, lo actualiza el sitio cada 10 min) + la lista de Instagram al día.
+// Si alguna nota publicada en Instagram todavía no está en datos.json, se trae propias.json completo en segundo plano.
+const caja = document.getElementById('lista');
+function pintar(notas, ig, apertura){
+  const todas = notas.slice().sort((a, b) => (b.f || '').localeCompare(a.f || ''));
+  const porId = new Map(todas.map(n => [n.id, n]));
+  const enIg = (Array.isArray(ig) ? ig : ig.publicadas || []).slice()
+    .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')))
+    .flatMap(x => [].concat(x.nota)).map(id => porId.get(id)).filter(Boolean);
+  const ap = apertura ? porId.get(apertura) : null;
+  const vistas = new Set();
+  const lista = [...enIg.slice(0, 1), ...(ap ? [ap] : []), ...enIg, ...todas].filter(n => !vistas.has(n.id) && vistas.add(n.id)).slice(0, 30);
+  if (!lista.length) return false;
+  caja.innerHTML = lista.map(n => {
+    const src = foto(n);
+    return `<a class="n" href="/#nota/${encodeURIComponent(n.id)}">
+      ${src ? `<span class="f" style="background-image:url('${esc(src)}')"><img src="${esc(src)}" alt="" loading="lazy"></span>` : '<span></span>'}
+      <span><div class="k">${esc(n.p)}</div><h2>${esc(n.titulo)}</h2><div class="d">${fecha(n.f)}</div></span>
+    </a>`;
+  }).join('');
+  return true;
+}
+const error = () => { caja.innerHTML = '<p class="vacio">No se pudieron cargar las notas. <a href="/" style="text-decoration:underline">Ir a la portada</a></p>'; };
+const completo = (ig) => fetch(BASE + 'propias.json?v=' + v).then(r => r.json())
+  .then(d => { const p = Array.isArray(d) ? d : d.notas || []; return fetch(BASE + 'portada.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+    .then(po => { if (!pintar(p, ig, po && po.apertura)) error(); }); });
 Promise.all([
-  fetch(BASE + 'propias.json?v=' + v).then(r => r.json()),
-  fetch(BASE + 'instagram/publicadas.json?v=' + v).then(r => r.ok ? r.json() : []).catch(() => []),
-  fetch(BASE + 'portada.json?v=' + v).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+  fetch('/ig/datos.json?v=' + v).then(r => { if (!r.ok) throw 0; return r.json(); }),
+  fetch(BASE + 'instagram/publicadas.json?v=' + v).then(r => r.ok ? r.json() : null).catch(() => null)
 ])
-  .then(([notas, ig, portada]) => {
-    const todas = (Array.isArray(notas) ? notas : notas.notas || []).slice()
-      .sort((a, b) => (b.f || '').localeCompare(a.f || ''));
-    const porId = new Map(todas.map(n => [n.id, n]));
-    // Primero, lo que Roger publicó en Instagram (feed, carrusel, historia o reel; lo más reciente arriba); después, el resto.
-    // "nota" puede ser un id o, en los carruseles, una lista de ids.
-    const enIg = (Array.isArray(ig) ? ig : ig.publicadas || []).slice()
-      .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')))
-      .flatMap(x => [].concat(x.nota)).map(id => porId.get(id)).filter(Boolean);
-    // En segundo lugar, la nota que abre la portada del sitio (apertura de portada.json).
-    const apertura = portada && portada.apertura ? porId.get(portada.apertura) : null;
-    const vistas = new Set();
-    const lista = [...enIg.slice(0, 1), ...(apertura ? [apertura] : []), ...enIg, ...todas].filter(n => !vistas.has(n.id) && vistas.add(n.id)).slice(0, 30);
-    if (!lista.length) throw 0;
-    document.getElementById('lista').innerHTML = lista.map(n => {
-      const src = foto(n);
-      return `<a class="n" href="/#nota/${encodeURIComponent(n.id)}">
-        ${src ? `<span class="f" style="background-image:url('${esc(src)}')"><img src="${esc(src)}" alt="" loading="lazy"></span>` : '<span></span>'}
-        <span><div class="k">${esc(n.p)}</div><h2>${esc(n.titulo)}</h2><div class="d">${fecha(n.f)}</div></span>
-      </a>`;
-    }).join('');
+  .then(([d, igVivo]) => {
+    const ig = igVivo || d.publicadas || [];
+    if (!pintar(d.notas || [], ig, d.apertura)) throw 0;
+    const ids = new Set((d.notas || []).map(n => n.id));
+    const falta = (Array.isArray(ig) ? ig : []).slice().sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || ''))).slice(0, 10).flatMap(x => [].concat(x.nota)).some(id => id && !ids.has(id));
+    if (falta) completo(ig).catch(() => {});
   })
-  .catch(() => { document.getElementById('lista').innerHTML = '<p class="vacio">No se pudieron cargar las notas. <a href="/" style="text-decoration:underline">Ir a la portada</a></p>'; });
+  .catch(() => completo([]).catch(error));
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "be354e57230547288ff11411b76c6ecf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

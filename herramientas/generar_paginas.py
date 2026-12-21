@@ -301,6 +301,43 @@ def mapa_del_sitio(notas):
                 f.write(contenido)
 
 
+def datos_ig(validas):
+    """Archivo liviano para la página /ig (la que se abre desde Instagram): ~30 KB en vez de los 3 MB de propias.json,
+    servido desde el propio dominio. Incluye las notas más nuevas, las que Roger publicó en Instagram y la apertura."""
+    def bajar(nombre, vacio):
+        try:
+            with urllib.request.urlopen(BASE + nombre, timeout=30) as r:
+                return json.load(r)
+        except Exception:
+            return vacio
+    ig = bajar("instagram/publicadas.json", [])
+    ig = ig if isinstance(ig, list) else ig.get("publicadas", [])
+    portada = bajar("portada.json", {})
+    orden = sorted(validas, key=lambda n: n.get("f") or "", reverse=True)
+    elegidas = [n["id"] for n in orden[:40]]
+    recientes = sorted(ig, key=lambda x: str(x.get("fecha") or ""), reverse=True)[:60]
+    for x in recientes:
+        notas_x = x.get("nota")
+        elegidas += notas_x if isinstance(notas_x, list) else [notas_x]
+    if isinstance(portada, dict) and isinstance(portada.get("apertura"), str):
+        elegidas.append(portada["apertura"])
+    por_id = {n["id"]: n for n in validas}
+    vistas, salida = set(), []
+    for i in elegidas:
+        if i in por_id and i not in vistas:
+            vistas.add(i)
+            n = por_id[i]
+            fotos = [{"src": f.get("src"), "vertical": bool(f.get("vertical"))} for f in (n.get("fotos") or [])[:3] if f.get("src")]
+            salida.append({"id": i, "p": n.get("p", ""), "f": n.get("f", ""), "titulo": n.get("titulo", ""), "fotos": fotos})
+    datos = {"notas": salida, "publicadas": recientes,
+             "apertura": portada.get("apertura") if isinstance(portada, dict) else None}
+    texto = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
+    ruta = os.path.join(RAIZ, "ig", "datos.json")
+    if not os.path.exists(ruta) or open(ruta, encoding="utf-8").read() != texto:
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(texto)
+
+
 def main():
     origen = sys.argv[1] if len(sys.argv) > 1 else BASE + "propias.json"
     datos = cargar(origen)
@@ -325,6 +362,7 @@ def main():
         if nombre not in ids and ID_VALIDO.match(nombre):
             shutil.rmtree(os.path.join(CARPETA, nombre))
     mapa_del_sitio(validas)
+    datos_ig(validas)
     print(f"{len(ids)} páginas de notas al día.")
 
 
