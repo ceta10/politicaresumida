@@ -290,6 +290,7 @@ nav .menu .mm-g a.mm-c{display:block;padding:0;cursor:pointer}
 .mm-c .np-k{display:block;font:700 13px/1 "Libre Franklin",sans-serif;color:#1f3f73;text-transform:uppercase;margin-bottom:6px}
 .mm-c b{font:400 19px/1.25 "Source Serif 4",Georgia,serif;color:#111}nav .menu .mm-g a.mm-c:hover b{color:#1f3f73}
 @media (hover:none),(max-width:700px){.drop{display:none!important}}
+.pchips{display:none}@media (hover:none),(max-width:700px){.pchips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 6px;margin:0 -16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pchips::-webkit-scrollbar{display:none}.pchips .pchip{flex:none;background:#fff;font:600 14px/1 "Libre Franklin",sans-serif;color:#1f3f73;border:1.5px solid #1f3f73;border-radius:999px;padding:9px 14px;text-decoration:none;white-space:nowrap}.pchips .pchip[aria-current="true"]{background:#1f3f73;color:#fff}}
 @media (max-width:700px){nav .menu{justify-content:flex-start}nav .menu a{padding:16px 14px;font-size:15px}}
 .g-pag{max-width:1180px;margin:0 auto}.g-t{font:700 44px/1.1 "Source Serif 4",Georgia,serif;margin:28px 0 22px}
 .g-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px;margin-top:10px}
@@ -891,9 +892,19 @@ function armarPropias(notas, conFranja, vacio, fijas, extra){
   const videoPortada = videoEnPortada ? `<hr class="h-dots"><div class="h-vd-fila"><div class="h-vd-izq">${bloqueVideoPortada()}${bajoVideo ? notaBajoVideo(bajoVideo) : ''}</div>${ladoVideo ? artFila(ladoVideo, ' h-vd-nota') : ''}</div>` : '';
   return `<div class="opH">${cima}${f1 ? `<hr class="h-dots"><div class="h-fila">${f1}</div>` : ''}${videoPortada}${f2 ? `<hr class="h-dots"><div class="h-fila2">${f2}</div>` : ''}${grande ? `<hr class="h-dots">${grande}` : ''}${tira ? `<hr class="h-dots"><div class="h-paises">${tira}</div>` : ''}</div>`;
 }
+// PAÍSES EN CELULAR (director, 21/12/2026): en el celular el menú desplegable no existe, así que en las páginas de
+// América Latina, Europa y Medio Oriente (y en cada país de esas regiones) va una fila de botones con los países.
+function chipsPaises(p){
+  const g = GRUPOS[p] ? p : grupoDe(p); if (!g) return '';
+  const con = new Set(PROPIAS.map(n => n.p));
+  const lista = GRUPOS[g].filter(x => con.has(x));
+  if (!lista.length) return '';
+  const chip = (x, txt) => `<a class="pchip"${x === p ? ' aria-current="true"' : ''} href="#${slug(x)}">${esc(txt)}</a>`;
+  return `<div class="pchips" role="navigation" aria-label="Países de ${esc(g)}">${chip(g, 'Todo ' + g)}${lista.map(x => chip(x, x)).join('')}</div>`;
+}
 function portadaPais(p, paises){
   paises = paises || [p];
-  if (SOLO_PROPIAS) { sel.value = slug(p); marcar(p); document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS.filter(n => paises.includes(n.p))), false, `Todavía no hay notas de ${esc(p)}. Pronto vas a encontrarlas acá.`, (PORTADA_SECCIONES || {})[slug(p)] || {}); return; }
+  if (SOLO_PROPIAS) { sel.value = slug(p); marcar(p); document.getElementById('main').innerHTML = chipsPaises(p) + armarPropias(intercalar(PROPIAS.filter(n => paises.includes(n.p))), false, `Todavía no hay notas de ${esc(p)}. Pronto vas a encontrarlas acá.`, (PORTADA_SECCIONES || {})[slug(p)] || {}); return; }
  const varios = paises.length > 1;
   sel.value = slug(p); marcar(p);
   const dp = r => varios ? ` · ${esc(r.p)}` : '';
