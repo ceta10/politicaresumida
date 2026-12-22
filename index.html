@@ -423,6 +423,7 @@ function marcar(p){
 DATA.forEach((r,i) => { r.i = i; r.id = (slug(r.m) + '-' + slug(r.t)).replace(/^-+|-+$/g,'').slice(0, 90); });
 const link = r => `role="button" tabindex="0" class="abre" data-i="${r.i}"`;
 let PROPIAS = [];
+let PROPIAS_COMPLETO = false, CARGA_FALLO = false;
 let VIDEO_DIA = null;
 let VIDEOS_NOTAS = {};
 const NOTAS_URL = 'https://raw.githubusercontent.com/ceta10/politicaresumida-notas/main/';
@@ -945,7 +946,7 @@ function portadaPais(p, paises){
 function portada(){
   sel.value = 'portada';
   marcar('Portada');
-  if (SOLO_PROPIAS) { document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS), true, 'Estamos preparando las primeras notas.', PORTADA_FIJAS, PORTADA_APERTURA); return; }
+  if (SOLO_PROPIAS) { document.getElementById('main').innerHTML = armarPropias(intercalar(PROPIAS), true, CARGA_FALLO ? 'No pudimos cargar las notas. <a href="javascript:location.reload()" style="text-decoration:underline">Tocá acá para reintentar</a>.' : (propiasCargadas ? 'Estamos preparando las primeras notas.' : 'Cargando las notas…'), PORTADA_FIJAS, PORTADA_APERTURA); return; }
   // notas de la redacción intercaladas por país, para que la portada no quede de un solo país
   const notas = (() => { const orden = [...PROPIAS].sort((a, b) => (b.f || '').localeCompare(a.f || '')); const grupos = {}; orden.forEach(n => (grupos[n.p] = grupos[n.p] || []).push(n));
     const listas = Object.values(grupos).sort((x, y) => prioridad(x[0].p) - prioridad(y[0].p)), out = []; for (let k = 0; out.length < orden.length; k++) listas.forEach(l => { if (l[k]) out.push(l[k]); }); return out; })();
@@ -1184,7 +1185,7 @@ function show(){
   const gr = Object.keys(GRUPOS).find(g => slug(g) === h); if (gr) return portadaPais(gr, GRUPOS[gr]);
   if (h === slug(RESTO)) return portadaPais(RESTO, PAISES.filter(enResto));
   if (h.startsWith('titular/')) { const r = DATA.find(x => x.id === h.slice(8)); if (r) return titularPagina(r); }
-  if (h.startsWith('nota/')) { const n = PROPIAS.find(x => x.id === h.slice(5)); if (n) return notaPagina(n); if (!propiasCargadas) { document.getElementById('main').innerHTML = '<p class="nota">Cargando la nota…</p>'; return; } }
+  if (h.startsWith('nota/')) { const n = PROPIAS.find(x => x.id === h.slice(5)); if (n && (n.texto !== undefined || PROPIAS_COMPLETO)) return notaPagina(n); if (n && !PROPIAS_COMPLETO) { document.getElementById('main').innerHTML = '<p class="nota">Cargando la nota…</p>'; return; } if (!propiasCargadas) { document.getElementById('main').innerHTML = '<p class="nota">Cargando la nota…</p>'; return; } }
   const p = PAISES.find(x => slug(x) === h) || PAISES[0];
   portadaPais(p); ponerVideo(p); return;
   sel.value = slug(p);
@@ -1229,15 +1230,29 @@ fetch('videos-notas.json?v=' + cacheVideos).then(r => r.ok ? r.json() : {}).then
   VIDEOS_NOTAS = tomarVideosNotas(j);
   refrescarTrasVideos();
 }).catch(() => { VIDEOS_NOTAS = {}; });
-fetch(NOTAS_URL + 'propias.json?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : []).then(lista => {
-  if (!Array.isArray(lista)) return;
+// CARGA EN DOS PASOS (22/12/2026): primero /datos/livianas.json (las notas sin el texto, ~130 KB, desde el propio sitio),
+// así la portada aparece rápido también en el navegador de Instagram; después propias.json completo (3 MB) en segundo plano.
+// Si el completo falla, se reintenta una vez; las notas abiertas esperan al texto completo.
+// (PROPIAS_COMPLETO y CARGA_FALLO se declaran arriba, junto a PROPIAS: show() se llama antes de esta línea)
+function cargarPropias(lista, completo){
+  if (!Array.isArray(lista) || !lista.length) return false;
+  if (PROPIAS_COMPLETO && !completo) return false;
   PROPIAS = lista.filter(n => n && n.id && n.p && n.titulo).map(n => ({...n, fotos: (n.fotos||[]).map(f => ({...f, src: urlFoto(f)}))}));
+  if (completo) PROPIAS_COMPLETO = true;
   let nuevos = false;
   PROPIAS.forEach(n => { if (!PAISES.includes(n.p)) { PAISES.push(n.p); nuevos = true; } });
   if (nuevos) armarMenu();
   propiasCargadas = true;
-  show();
-}).catch(() => { propiasCargadas = true; if (!location.hash.slice(1) || location.hash === '#portada') show(); });
+  const h = location.hash.slice(1);
+  if (completo || !h.startsWith('nota/')) show();
+  return true;
+}
+const vMin = Math.floor(Date.now() / 60000);
+fetch('datos/livianas.json?v=' + vMin).then(r => r.ok ? r.json() : null).then(l => { if (l) cargarPropias(l, false); }).catch(() => {});
+const bajarCompleto = intento => fetch(NOTAS_URL + 'propias.json?v=' + vMin + (intento ? '&r=' + intento : '')).then(r => { if (!r.ok) throw 0; return r.json(); });
+bajarCompleto(0).catch(() => new Promise(ok => setTimeout(ok, 2500)).then(() => bajarCompleto(1)))
+  .then(lista => { cargarPropias(lista, true); })
+  .catch(() => { const h = location.hash.slice(1); if (h.startsWith('nota/') && PROPIAS.length) { location.replace('n/' + encodeURIComponent(h.slice(5)) + '/'); return; } CARGA_FALLO = !PROPIAS.length; propiasCargadas = true; show(); });
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "be354e57230547288ff11411b76c6ecf"}'></script><!-- End Cloudflare Web Analytics -->
