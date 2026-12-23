@@ -1248,7 +1248,10 @@ function cargarPropias(lista, completo){
   return true;
 }
 const vMin = Math.floor(Date.now() / 60000);
-fetch('datos/livianas.json?v=' + vMin).then(r => r.ok ? r.json() : null).then(l => { if (l) cargarPropias(l, false); }).catch(() => {});
+const bajarLivianas = intento => fetch('datos/livianas.json?v=' + vMin + (intento ? '&r=' + intento : '')).then(r => r.ok ? r.json() : null).then(l => { if (l) cargarPropias(l, false); });
+bajarLivianas(0).catch(() => new Promise(ok => setTimeout(ok, 2000)).then(() => bajarLivianas(1))).catch(() => {});
+// Si a los 20 segundos todavía no llegó nada (conexión muy lenta), se avisa con un botón para reintentar en vez de quedar en «Cargando».
+setTimeout(() => { if (!propiasCargadas) { CARGA_FALLO = true; propiasCargadas = true; show(); } }, 20000);
 const bajarCompleto = intento => fetch(NOTAS_URL + 'propias.json?v=' + vMin + (intento ? '&r=' + intento : '')).then(r => { if (!r.ok) throw 0; return r.json(); });
 bajarCompleto(0).catch(() => new Promise(ok => setTimeout(ok, 2500)).then(() => bajarCompleto(1)))
   .then(lista => { cargarPropias(lista, true); })

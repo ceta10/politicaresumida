@@ -301,6 +301,18 @@ def mapa_del_sitio(notas):
                 f.write(contenido)
 
 
+def datos_livianos(validas):
+    """datos/livianas.json: todas las notas SIN el texto (~0,5 MB en vez de 3 MB). La portada lo carga primero
+    para aparecer rápido en el navegador de Instagram; el texto completo llega después. Se rehace en cada corrida."""
+    livianas = [{k: v for k, v in n.items() if k != "texto"} for n in validas]
+    texto = json.dumps(livianas, ensure_ascii=False, separators=(",", ":"))
+    os.makedirs(os.path.join(RAIZ, "datos"), exist_ok=True)
+    ruta = os.path.join(RAIZ, "datos", "livianas.json")
+    if not os.path.exists(ruta) or open(ruta, encoding="utf-8").read() != texto:
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(texto)
+
+
 def datos_ig(validas):
     """Archivo liviano para la página /ig (la que se abre desde Instagram): ~30 KB en vez de los 3 MB de propias.json,
     servido desde el propio dominio. Incluye las notas más nuevas, las que Roger publicó en Instagram y la apertura."""
@@ -363,6 +375,7 @@ def main():
             shutil.rmtree(os.path.join(CARPETA, nombre))
     mapa_del_sitio(validas)
     datos_ig(validas)
+    datos_livianos(validas)
     print(f"{len(ids)} páginas de notas al día.")
 
 
